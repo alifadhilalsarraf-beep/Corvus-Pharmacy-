@@ -61,13 +61,11 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 4px;t
 /* ================= الإعدادات الثابتة ================= */
 // Client ID عام (لا يُضاف Client Secret هنا أبداً)
 const CLIENT_ID='765083597836-45587hperaj86u0atou2itt0skkjbngr.apps.googleusercontent.com';
-const PROJECT_NUMBER='765083597836';
-// مفتاح API لـ Google Picker (اختياري هنا، أو يُدخل من شاشة الإعداد). يُقيَّد بنطاق الموقع.
-const API_KEY_DEFAULT='';
-const SCOPES='openid email profile https://www.googleapis.com/auth/drive.file';
-const DRIVE_SCOPE='https://www.googleapis.com/auth/drive.file';
-const DATA_NAME='AFS_Timesheet_Data.json';
-const LS_DEV='afs-ts-device-v3',LS_PENDING='afs-ts-pending-v3';
+// رابط خادم Apps Script (Web app URL المنتهي بـ /exec). ضعه هنا ليعمل لجميع الموظفين مباشرة.
+const SCRIPT_URL_DEFAULT='';
+const SCOPES='openid email profile';
+const URL_RE=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_\-]+\/exec$/;
+const LS_DEV='afs-ts-device-v4',LS_PENDING='afs-ts-pending-v4';
 
 /* ================= أدوات عامة ================= */
 const $=s=>document.querySelector(s);
@@ -96,15 +94,14 @@ const WIDGET_DEFAULT=['hours','ot','annual','pend'];
 /* ================= الحالة ================= */
 let dev={};try{dev=JSON.parse(localStorage.getItem(LS_DEV))||{}}catch{}
 const saveDev=()=>localStorage.setItem(LS_DEV,JSON.stringify(dev));
-const apiKey=()=>API_KEY_DEFAULT||dev.apiKey||'';
-let db=null,me='',myName='',tok={v:'',exp:0},loadError='';
+const scriptUrl=()=>SCRIPT_URL_DEFAULT||dev.scriptUrl||'';
+let db=null,me='',myName='',tok={v:'',exp:0},loadError='',denied=false;
 let ui={page:'home',month:today().slice(0,7),view:''};
-let syncSt={state:'idle',msg:''},timer=null,rev=0,syncing=false,again=false,tmpLogo=null;
+let syncSt={state:'idle',msg:''},timer=null,syncing=false,again=false,tmpLogo=null,ops=[];
 
-/* ================= نموذج البيانات والدمج ================= */
-function newDb(email,name){const t=Date.now();return normalize({v:3,developer:email,settings:{u:t},people:[{id:email,email,name:name||email,title:'Developer',role:'developer',monthly:160,annual:30,start:today(),carry:0,openingOT:0,active:true,widgets:WIDGET_DEFAULT.slice(),u:t}],entries:[],months:[],requests:[]})}
+/* ================= نموذج البيانات ================= */
 function normalize(x){
-  if(!x||typeof x!=='object'||!Array.isArray(x.people)||!x.developer)throw Error('ملف البيانات غير صالح أو ليس ملف AFS Timesheet');
+  if(!x||typeof x!=='object'||!Array.isArray(x.people))throw Error('رد غير صالح من الخادم');
   for(const k of ['people','entries','months','requests'])if(!Array.isArray(x[k]))x[k]=[];
   const s=x.settings=Object.assign({u:0},x.settings||{});
   s.brand=Object.assign({name:'AFS Timesheet',logo:'',color:'#103c47'},s.brand||{});
@@ -112,12 +109,6 @@ function normalize(x){
   s.defaults=Object.assign({monthly:160,annual:30,daily:8},s.defaults||{});
   if(!Array.isArray(s.holidays))s.holidays=[];
   return x}
-function mergeList(a,b){const m=new Map();for(const x of [...(b||[]),...(a||[])]){const o=m.get(x.id);if(!o||(x.u||0)>(o.u||0))m.set(x.id,x)}return [...m.values()]}
-function merge(a,b){ // a=محلي ، b=بعيد : الأحدث لكل سجل يفوز
-  const r={v:3,developer:b.developer||a.developer};
-  for(const k of ['people','entries','months','requests'])r[k]=mergeList(a[k],b[k]);
-  r.settings=((a.settings?.u||0)>(b.settings?.u||0))?a.settings:b.settings;
-  return normalize(r)}
 
 /* ================= مساعدات البيانات ================= */
 const act=l=>db&&Array.isArray(db[l])?db[l].filter(x=>!x.del):[];
@@ -148,77 +139,68 @@ const annualAvail=e=>annualBal(e)-leaveDays(e,'annual','pending');
 function sickYear(e){const y=String(new Date().getFullYear());return act('requests').filter(r=>r.email===e&&r.type==='sick'&&r.status==='approved').reduce((n,r)=>n+reqDays(r).filter(d=>d.startsWith(y)).length,0)}
 function leaveOk(e,type,n){if(type==='annual'&&annualBal(e)-n<0)return 'الرصيد السنوي غير كافٍ ('+fmt(annualBal(e))+' يوم)';if(type==='comp'&&otBalance(e)-n*D()<0)return 'رصيد الساعات الإضافية لا يكفي لأيام التعويض';return ''}
 
-/* ================= الحفظ والمزامنة مع Google Drive ================= */
-function put(list,rec){rec.u=Date.now();const a=db[list],i=a.findIndex(x=>x.id===rec.id);if(i<0)a.push(rec);else a[i]=rec;commit()}
-function putSettings(fn){fn(db.settings);db.settings.u=Date.now();commit()}
-function commit(){rev++;try{localStorage.setItem(LS_PENDING,JSON.stringify({fileId:dev.fileId,email:me,db}))}catch{}setSync('dirty');clearTimeout(timer);timer=setTimeout(pushNow,1500)}
-function setSync(state,msg){syncSt={state,msg:msg||''};const b=$('#syncpill');if(!b)return;const t={ok:'✓ تم الحفظ',saving:'… جارٍ الحفظ',dirty:'● غير محفوظ',error:'⚠ تعذّر الحفظ - أعد المحاولة',expired:'⚠ انتهت الجلسة - اضغط للمتابعة',loading:'… جارٍ التحميل',idle:''}[state]||'';b.hidden=!t||!db;b.textContent=t;b.title=msg||''}
+/* ================= الاتصال بالخادم (Apps Script) ================= */
+// كل تعديل يُطبَّق محلياً فوراً ثم يُرسل كعملية للخادم، والخادم يتحقق من الصلاحية ويحفظ في Drive الأدمن.
+function localPut(list,rec){const a=db[list],i=a.findIndex(x=>x.id===rec.id);if(i<0)a.push(rec);else a[i]=rec}
+function put(list,rec){rec.u=Date.now();localPut(list,rec);ops.push({t:'rec',list,rec:JSON.parse(JSON.stringify(rec))});commit()}
+function putSettings(key,val){db.settings[key]=val;db.settings.u=Date.now();ops.push({t:'set',key,val:JSON.parse(JSON.stringify(val))});commit()}
+function applyLocal(op){if(op.t==='set')db.settings[op.key]=op.val;else localPut(op.list,JSON.parse(JSON.stringify(op.rec)))}
+function persistOps(){try{if(ops.length)localStorage.setItem(LS_PENDING,JSON.stringify({url:scriptUrl(),email:me,ops}));else localStorage.removeItem(LS_PENDING)}catch{}}
+function commit(){persistOps();setSync('dirty');clearTimeout(timer);timer=setTimeout(pushNow,1200)}
+function setSync(state,msg){syncSt={state,msg:msg||''};const b=$('#syncpill');if(!b)return;const t={ok:'✓ تم الحفظ',saving:'… جارٍ الحفظ',dirty:'● غير محفوظ',error:'⚠ تعذّر الحفظ - اضغط لإعادة المحاولة',expired:'⚠ انتهت الجلسة - اضغط للمتابعة',loading:'… جارٍ التحميل',idle:''}[state]||'';b.hidden=!t||!db;b.textContent=t;b.title=msg||''}
 function getToken(interactive){return new Promise((res,rej)=>{
   if(tok.v&&Date.now()<tok.exp-60000)return res(tok.v);if(!interactive)return res('');
   if(!window.google?.accounts?.oauth2)return rej(Error('تعذّر تحميل خدمة تسجيل الدخول من Google. تحقق من الاتصال بالإنترنت وأعد المحاولة.'));
   const c=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPES,hint:dev.email||undefined,prompt:dev.consented?'':'consent',
     callback:r=>{if(r.error||!r.access_token)return rej(Error('لم يتم تسجيل الدخول: '+(r.error_description||r.error||'')));
-      if(!google.accounts.oauth2.hasGrantedAllScopes(r,DRIVE_SCOPE))return rej(Error('يجب الموافقة على صلاحية الوصول لملفات Google Drive الخاصة بالتطبيق.'));
       tok={v:r.access_token,exp:Date.now()+(+r.expires_in||3500)*1000};dev.consented=true;saveDev();res(tok.v)},
     error_callback:e=>rej(Error(e&&e.type==='popup_closed'?'أُغلقت نافذة تسجيل الدخول':'تعذّر فتح نافذة تسجيل الدخول (تأكد من السماح بالنوافذ المنبثقة)'))});
   c.requestAccessToken()})}
-async function gfetch(url,opt={}){const t=await getToken(false);if(!t){const e=Error('انتهت الجلسة، سجّل الدخول من جديد');e.code='expired';throw e}
-  const r=await fetch(url,{...opt,headers:{Authorization:'Bearer '+t,...(opt.headers||{})}});
-  if(!r.ok){const e=Error('Google Drive '+r.status);e.status=r.status;try{e.message+=': '+(await r.text()).slice(0,140)}catch{}throw e}return r}
-async function pullRemote(){try{const r=await gfetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(dev.fileId)}?alt=media`);return normalize(await r.json())}catch(e){if(e.status===404||e.status===403){e.code='nofile';e.message='الملف غير متاح لحسابك. اطلب من المطوّر مشاركته معك (صلاحية Editor) ثم اخترْه من جديد.'}throw e}}
-async function loadDb(){setSync('loading');loadError='';const remote=await pullRemote();let local=null;
-  try{const p=JSON.parse(localStorage.getItem(LS_PENDING)||'null');if(p&&p.fileId===dev.fileId&&p.email===me)local=normalize(p.db)}catch{}
-  db=local?merge(local,remote):remote;setSync(local?'dirty':'ok');if(local)await pushNow()}
-async function pushNow(){if(!db||!dev.fileId)return;if(syncing){again=true;return}syncing=true;setSync('saving');
-  try{const remote=await pullRemote();db=merge(db,remote);const my=rev;
-    await gfetch(`https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(dev.fileId)}?uploadType=media`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(db)});
-    if(my===rev){localStorage.removeItem(LS_PENDING);setSync('ok')}else setSync('dirty');
+function apiErr(msg,code){const e=Error(msg);e.code=code;return e}
+async function api(action,extra={}){
+  const url=scriptUrl();if(!url)throw apiErr('لم يُضبط رابط الخادم','nourl');
+  const t=await getToken(false);if(!t)throw apiErr('انتهت الجلسة، سجّل الدخول من جديد','auth');
+  let r;try{r=await fetch(url,{method:'POST',body:JSON.stringify({token:t,action,...extra}),redirect:'follow'})}
+  catch{throw apiErr('تعذّر الاتصال بالخادم. تحقق من الإنترنت، ومن أن نشر Apps Script بصلاحية «Anyone».','net')}
+  let j;try{j=await r.json()}catch{throw apiErr('رد غير متوقع من الخادم ('+r.status+'). تحقق من رابط /exec ومن نشره بصلاحية «Anyone».','net')}
+  if(!j.ok){if(j.code==='auth')tok={v:'',exp:0};throw apiErr(j.error||'خطأ في الخادم',j.code||'server')}
+  return j}
+async function loadDb(){setSync('loading');loadError='';denied=false;
+  try{const j=await api('get');db=normalize(j.db)}
+  catch(e){db=null;if(e.code==='denied')denied=true;else loadError=e.message;setSync('idle');throw e}
+  try{const p=JSON.parse(localStorage.getItem(LS_PENDING)||'null');if(p&&p.url===scriptUrl()&&p.email===me&&Array.isArray(p.ops)&&p.ops.length){ops=p.ops;ops.forEach(applyLocal)}}catch{}
+  if(ops.length){setSync('dirty');await pushNow()}else setSync('ok')}
+async function pushNow(){if(!db||!scriptUrl()||!ops.length){if(db&&!ops.length&&syncSt.state==='dirty')setSync('ok');return}
+  if(syncing){again=true;return}syncing=true;setSync('saving');const sent=ops.length;
+  try{const j=await api('apply',{ops:ops.slice(0,sent)});ops=ops.slice(sent);persistOps();
+    db=normalize(j.db);ops.forEach(applyLocal);setSync(ops.length?'dirty':'ok');
+    if(j.errors&&j.errors.length)alert('لم يقبل الخادم بعض التعديلات:\n• '+j.errors.join('\n• '));
     if(!$('#modalhost').innerHTML)render()}
-  catch(e){setSync(e.code==='expired'?'expired':'error',e.message)}
-  finally{syncing=false;if(again){again=false;clearTimeout(timer);timer=setTimeout(pushNow,500)}}}
-async function manualSync(){try{await getToken(true);await pushNow();if(syncSt.state==='error')alert(syncSt.msg)}catch(e){alert(e.message)}}
-async function refreshQuiet(){if(!db||syncing||syncSt.state==='dirty'||!tok.v||Date.now()>tok.exp-60000||$('#modalhost').innerHTML)return;try{db=merge(db,await pullRemote());render()}catch{}}
+  catch(e){if(e.code==='denied'){ops=[];persistOps();db=null;denied=true;render()}else setSync(e.code==='auth'?'expired':'error',e.message)}
+  finally{syncing=false;if(again){again=false;clearTimeout(timer);timer=setTimeout(pushNow,400)}}}
+async function manualSync(){try{await getToken(true);if(ops.length)await pushNow();else{await loadDb();render()}if(syncSt.state==='error')alert(syncSt.msg)}catch(e){alert(e.message)}}
+async function refreshQuiet(){if(!db||syncing||ops.length||!tok.v||Date.now()>tok.exp-60000||$('#modalhost').innerHTML)return;try{db=normalize((await api('get')).db);render()}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshQuiet()});
+setInterval(refreshQuiet,120000);
 
-/* ================= تسجيل الدخول وإعداد الملف ================= */
+/* ================= تسجيل الدخول ================= */
 async function signIn(){try{await getToken(true);
-  const u=await (await gfetch('https://www.googleapis.com/oauth2/v3/userinfo')).json();
+  const u=await (await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+tok.v}})).json();
   if(!u.email||u.email_verified===false)throw Error('تعذّر التحقق من بريد حساب Google');
   me=u.email.toLowerCase();myName=u.name||'';
-  if(dev.email&&dev.email!==me){dev.fileId='';db=null}dev.email=me;saveDev();
-  if(dev.fileId){try{await loadDb()}catch(e){loadError=e.message;if(e.code==='nofile'){dev.fileId='';saveDev()}db=null}}
+  if(dev.email&&dev.email!==me){ops=[];localStorage.removeItem(LS_PENDING)}dev.email=me;saveDev();
+  if(scriptUrl()){try{await loadDb()}catch{}}
   render()}catch(e){alert(e.message)}}
-function signOut(){if(syncSt.state==='dirty'&&!confirm('توجد تغييرات لم تُحفظ بعد على Google Drive. ستبقى على هذا الجهاز وتُدمج عند تسجيل دخولك التالي. متابعة؟'))return;
+function signOut(){if(ops.length&&!confirm('توجد تغييرات لم تُحفظ بعد على الخادم. ستبقى على هذا الجهاز وتُرسل عند دخولك التالي. متابعة؟'))return;
   try{if(tok.v&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(tok.v,()=>{})}catch{}
-  tok={v:'',exp:0};me='';db=null;ui.page='home';setSync('idle');render()}
-function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(Error('تعذّر تحميل '+src));document.head.appendChild(s)})}
-async function pickFile(){try{
-  if(!apiKey())return askApiKey();if(!/^AIza[0-9A-Za-z_\-]{35}$/.test(apiKey()))return askApiKey('المفتاح المحفوظ غير صالح. صحّحه أو احذفه.');
-  await getToken(true);await loadScript('https://apis.google.com/js/api.js');await new Promise(r=>gapi.load('picker',r));
-  const mine=new google.picker.DocsView().setIncludeFolders(false).setMimeTypes('application/json');
-  const shared=new google.picker.DocsView().setIncludeFolders(false).setOwnedByMe(false).setMimeTypes('application/json');
-  new google.picker.PickerBuilder().setAppId(PROJECT_NUMBER).setOAuthToken(tok.v).setDeveloperKey(apiKey()).setLocale('ar').addView(mine).addView(shared).setTitle('اختر ملف بيانات AFS Timesheet')
-   .setCallback(async d=>{if(d.action!==google.picker.Action.PICKED)return;const f=d.docs[0];dev.fileId=f.id;saveDev();db=null;loadError='';
-     try{await loadDb()}catch(e){loadError=e.message;if(e.code==='nofile'){dev.fileId='';saveDev()}db=null}render()}).build().setVisible(true)
- }catch(e){alert(e.message)}}
-function askApiKey(msg){showModal(`<h2>مفتاح Google Picker (API Key)</h2>
-  ${msg?`<div class="notice red">${esc(msg)}</div>`:''}
-  <p class="muted">يُستخدم فقط لنافذة اختيار الملف من Google Drive. هذا المفتاح <b>ليس</b> الـ Client ID.</p>
-  <div class="notice">المفتاح الصحيح يبدأ بـ <b dir="ltr">AIza</b> وطوله 39 حرفاً.<br>الـ Client ID (المنتهي بـ <span dir="ltr">.apps.googleusercontent.com</span>) <b>غير مقبول هنا</b>.</div>
-  <label class="field">API Key<input id="akey" dir="ltr" style="text-align:left" placeholder="AIza..." value="${esc(dev.apiKey||'')}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-  <div class="row"><button class="btn" onclick="saveApiKey()">حفظ ومتابعة</button>${dev.apiKey?'<button class="btn danger" onclick="clearApiKey()">حذف المفتاح المحفوظ</button>':''}</div>`)}
-function saveApiKey(){const k=$('#akey').value.trim();
-  if(/googleusercontent\.com/i.test(k))return askApiKey('أدخلت الـ Client ID. المطلوب هو API Key الذي يبدأ بـ AIza.');
-  if(!/^AIza[0-9A-Za-z_\-]{35}$/.test(k))return askApiKey('صيغة المفتاح غير صحيحة. يجب أن يبدأ بـ AIza وطوله 39 حرفاً بدون مسافات.');
-  dev.apiKey=k;saveDev();closeModal();pickFile()}
-function clearApiKey(){if(!confirm('حذف مفتاح API المحفوظ على هذا الجهاز؟'))return;delete dev.apiKey;saveDev();closeModal();render()}
-async function createFile(){
-  if(!confirm('سيتم إنشاء ملف بيانات جديد على Google Drive الخاص بحسابك ('+me+') وستصبح أنت المطوّر (Super Admin) لهذا الملف.\nلا تفعل ذلك إذا كان المطوّر قد أنشأ الملف مسبقاً - اختر الملف الموجود بدلاً من ذلك. متابعة؟'))return;
-  try{await getToken(true);const d=newDb(me,myName),b='afs'+Date.now();
-    const body=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:DATA_NAME,mimeType:'application/json'})}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(d)}\r\n--${b}--`;
-    const r=await gfetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body});
-    dev.fileId=(await r.json()).id;saveDev();db=d;setSync('ok');render();alert('تم إنشاء الملف "'+DATA_NAME+'" في Google Drive.\nشاركه الآن مع بريد كل موظف بصلاحية Editor.')}
-  catch(e){alert(e.message)}}
+  tok={v:'',exp:0};me='';db=null;denied=false;ops=[];ui.page='home';ui.view='';setSync('idle');render()}
+function askUrl(msg){showModal(`<h2>رابط الخادم (Apps Script)</h2>${msg?`<div class="notice red">${esc(msg)}</div>`:''}
+  <p class="muted">الصق رابط Web app الذي ظهر بعد نشر Apps Script.</p><div class="notice">الشكل الصحيح:<br><span dir="ltr">https://script.google.com/macros/s/…/exec</span></div>
+  <label class="field">Web app URL<input id="surl" dir="ltr" style="text-align:left" value="${esc(dev.scriptUrl||'')}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <div class="row"><button class="btn" onclick="saveUrl()">حفظ واتصال</button>${dev.scriptUrl?'<button class="btn danger" onclick="clearUrl()">حذف الرابط</button>':''}</div>`)}
+async function saveUrl(){const u=$('#surl').value.trim();if(!URL_RE.test(u))return askUrl('الرابط غير صحيح. يجب أن يبدأ بـ https://script.google.com/macros/s/ وينتهي بـ /exec');
+  dev.scriptUrl=u;saveDev();closeModal();ops=[];localStorage.removeItem(LS_PENDING);try{await getToken(true);await loadDb()}catch{}render()}
+function clearUrl(){if(!confirm('حذف رابط الخادم المحفوظ على هذا الجهاز؟'))return;delete dev.scriptUrl;saveDev();db=null;closeModal();render()}
 
 /* ================= الهوية والعرض العام ================= */
 function lighten(hex){const n=parseInt(hex.slice(1),16);const f=c=>Math.round(c+(255-c)*.28);return '#'+[(n>>16)&255,(n>>8)&255,n&255].map(f).map(v=>pad(v.toString(16))).join('')}
@@ -228,7 +210,7 @@ function applyBrand(){const b=brand(),c=/^#[0-9a-f]{6}$/i.test(b.color)?b.color:
   $('#themecolor').content=c;document.title=b.name;$('#bname').textContent=b.name;$('#logo').innerHTML=logoHtml();
   if(b.logo){$('#favicon').href=b.logo;$('#favicon').type='image/png';$('#touchicon').href=b.logo}
   $('#who').textContent=me?(person(me)?`${person(me).name} • ${ROLE_LABEL[person(me).role]}`:me):'AFS • WORKSPACE';
-  $('#foot').textContent=b.name+' • v3.2'}
+  $('#foot').textContent=b.name+' • v4'}
 function showModal(html){$('#modalhost').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="spread"><span class="muted">${esc(brand().name)}</span><button class="btn secondary small" onclick="closeModal()">إغلاق ✕</button></div>${html}</div></div>`}
 function closeModal(){$('#modalhost').innerHTML=''}
 function go(p){ui.page=p;render();scrollTo({top:0})}
@@ -237,23 +219,22 @@ function go(p){ui.page=p;render();scrollTo({top:0})}
 function render(){
   applyBrand();const app=$('#app'),nav=$('#nav');
   if(!me){nav.innerHTML='';app.innerHTML=loginView();return}
-  if(!dev.fileId){nav.innerHTML='';app.innerHTML=setupView();return}
-  if(!db){nav.innerHTML='';app.innerHTML=loadErrView();return}
+  if(!scriptUrl()){nav.innerHTML='';app.innerHTML=setupView();return}
+  if(!db){nav.innerHTML='';app.innerHTML=denied?deniedView():loadErrView();return}
   const p=person(me);if(!p||p.active===false){nav.innerHTML='';app.innerHTML=deniedView();return}
   setSync(syncSt.state,syncSt.msg);drawNav();app.innerHTML=({home:homeView,time:timeView,leave:leaveView,approvals:approvalsView,settings:settingsView})[ui.page]()}
 function drawNav(){const n=pendingForMe().total;const a=[['home','⌂','الرئيسية'],['time','▦','التايم شيت'],['leave','☀','الإجازات'],['approvals','✓','الموافقات'],['settings','⚙','الإعدادات']];
   $('#nav').innerHTML=a.map(([k,i,t])=>`<button class="${ui.page===k?'active':''}" onclick="go('${k}')"><span>${i}</span>${t}${k==='approvals'&&n?`<i>${n}</i>`:''}</button>`).join('')}
 function loginView(){return `<div class="card center section"><div class="biglogo">${logoHtml()}</div><h2>${esc(brand().name)}</h2>
-  <p class="muted">سجّل الدخول بحساب Google (Gmail) الخاص بك. الدخول متاح فقط للبريد الذي أضافه المسؤول.</p>
+  <p class="muted">سجّل الدخول بحساب Google (Gmail) الخاص بك. الدخول متاح فقط للبريد الذي أضافه المطوّر أو المسؤول.</p>
   <button class="btn block" onclick="signIn()">تسجيل الدخول بحساب Google</button>
   ${dev.email?`<p class="muted">آخر حساب على هذا الجهاز: <span dir="ltr">${esc(dev.email)}</span></p>`:''}</div>`}
-function setupView(){return `<div class="card section"><h2>اختيار ملف البيانات</h2><p class="muted">الحساب: <span dir="ltr">${esc(me)}</span></p>
-  <p>جميع البيانات تُحفظ في ملف واحد على Google Drive يحدده المطوّر.</p>
-  <div class="item"><strong>موظف / Admin</strong><small>اختر الملف الذي شاركه المطوّر معك (من «تمت مشاركته معي»).</small><div class="row" style="margin-top:8px"><button class="btn" onclick="pickFile()">اختيار ملف البيانات</button>${dev.apiKey?`<button class="btn secondary small" onclick="askApiKey()">تعديل / حذف مفتاح API</button>`:''}</div></div>
-  <div class="item"><strong>المطوّر - أول إعداد فقط</strong><small>إنشاء ملف بيانات جديد، وتصبح أنت Super Admin. <b>لا يحتاج API Key.</b></small><p><button class="btn secondary" onclick="createFile()">إنشاء ملف جديد</button></p></div>
-  ${loadError?`<div class="notice red">${esc(loadError)}</div>`:''}<p><button class="btn danger small" onclick="signOut()">تسجيل الخروج</button></p></div>`}
-function loadErrView(){return `<div class="card section center"><h2>تعذّر تحميل البيانات</h2><p class="muted">${esc(loadError||'تعذّر الاتصال بملف البيانات')}</p><div class="row" style="justify-content:center"><button class="btn" onclick="retryLoad()">إعادة المحاولة</button><button class="btn secondary" onclick="dev.fileId='';saveDev();render()">اختيار ملف آخر</button><button class="btn danger" onclick="signOut()">خروج</button></div></div>`}
-async function retryLoad(){try{await getToken(true);await loadDb()}catch(e){loadError=e.message;if(e.code==='nofile'){dev.fileId='';saveDev()}db=null}render()}
+function setupView(){return `<div class="card section"><h2>ربط الخادم</h2><p class="muted">الحساب: <span dir="ltr">${esc(me)}</span></p>
+  <p>البيانات محفوظة في Google Drive الخاص بالمطوّر عبر خادم Apps Script. هذه الخطوة تُضبط مرة واحدة.</p>
+  <button class="btn" onclick="askUrl()">إدخال رابط الخادم</button>
+  ${loadError?`<div class="notice red section">${esc(loadError)}</div>`:''}<p><button class="btn danger small" onclick="signOut()">تسجيل الخروج</button></p></div>`}
+function loadErrView(){return `<div class="card section center"><h2>تعذّر تحميل البيانات</h2><p class="muted">${esc(loadError||'تعذّر الاتصال بالخادم')}</p><div class="row" style="justify-content:center"><button class="btn" onclick="retryLoad()">إعادة المحاولة</button>${SCRIPT_URL_DEFAULT?'':'<button class="btn secondary" onclick="askUrl()">تعديل رابط الخادم</button>'}<button class="btn danger" onclick="signOut()">خروج</button></div></div>`}
+async function retryLoad(){try{await getToken(true);await loadDb()}catch{}render()}
 function deniedView(){return `<div class="card section center"><h2>غير مصرّح</h2><p>الحساب <span dir="ltr">${esc(me)}</span> غير مضاف إلى النظام أو تم إيقافه.</p><p class="muted">تواصل مع المطوّر/المسؤول لإضافة بريدك.</p><button class="btn danger" onclick="signOut()">تسجيل الخروج</button></div>`}
 
 /* ---- الرئيسية ---- */
@@ -392,7 +373,7 @@ function saveProp(id){const r=db.requests.find(x=>x.id===id);const a=$('#pf').va
 /* ---- الإعدادات ---- */
 function settingsView(){const p=person(me),dv=role()==='developer';let h=`<div class="pagehead"><h2>الإعدادات</h2><span class="pill">${ROLE_LABEL[p.role]}</span></div>
   <div class="card"><b>حسابي</b><p class="muted"><span dir="ltr">${esc(me)}</span><br>${esc(p.title||'')} • ساعات شهرية ${fmt(p.monthly)} • سنوية ${fmt(p.annual)} يوم • مباشرة ${esc(p.start||'-')}</p><button class="btn danger small" onclick="signOut()">تسجيل الخروج</button></div>
-  <div class="card section"><b>ملف البيانات (Google Drive)</b><p class="muted">${syncSt.state==='ok'?'متصل ومحفوظ':'الحالة: '+esc(syncSt.state)}${dev.fileId?' • معرّف الملف …'+esc(dev.fileId.slice(-6)):''}</p><div class="row"><button class="btn secondary" onclick="manualSync()">مزامنة الآن</button>${dv?`<button class="btn secondary" onclick="changeFile()">تغيير ملف البيانات</button>`:''}<button class="btn secondary" onclick="askApiKey()">مفتاح API</button></div>${dv?'<p class="muted">يحدد المطوّر الملف، ويشاركه من Google Drive مع بريد كل موظف (Editor)، ثم يختاره كل موظف مرة واحدة.</p>':''}</div>`;
+  <div class="card section"><b>الخادم والمزامنة</b><p class="muted">${{ok:'متصل ومحفوظ',dirty:'توجد تغييرات بانتظار الإرسال',saving:'جارٍ الحفظ',error:'تعذّر الحفظ',expired:'انتهت الجلسة'}[syncSt.state]||esc(syncSt.state)}</p><div class="row"><button class="btn secondary" onclick="manualSync()">مزامنة الآن</button>${dv&&!SCRIPT_URL_DEFAULT?'<button class="btn secondary" onclick="askUrl()">رابط الخادم</button>':''}</div>${dv?'<p class="muted">البيانات في ملف AFS_Timesheet_Data.json على Google Drive الخاص بك، ولا تحتاج مشاركته مع أحد.</p>':''}</div>`;
   if(can('manageUsers'))h+=`<div class="card section"><div class="spread"><b>الأشخاص</b><button class="btn small" onclick="openPerson('')">+ إضافة</button></div>${db.people.filter(x=>!x.del).map(x=>`<div class="item"><div class="spread"><div><strong>${esc(x.name)} ${x.active===false?'<span class="pill no">موقوف</span>':''}</strong><small>${esc(x.title||'')} • <span dir="ltr">${esc(x.email)}</span><br>${ROLE_LABEL[x.role]} • ${fmt(x.monthly)} س/شهر • ${fmt(x.annual)} يوم/سنة</small></div>${x.role==='developer'&&!dv?'':`<button class="btn secondary small" onclick="openPerson('${esc(x.id)}')">تعديل</button>`}</div></div>`).join('')}</div>`;
   if(can('editSettings')){const s=db.settings;h+=`<div class="card section"><b>القواعد والعطل الرسمية</b><div class="formgrid"><label class="field">ساعات اليوم المدفوع<input id="sd" type="number" step="0.5" min="1" value="${s.defaults.daily}"></label><label class="field">الساعات الشهرية الافتراضية للموظف الجديد<input id="sm" type="number" min="1" value="${s.defaults.monthly}"></label><label class="field">الإجازة السنوية الافتراضية (أيام)<input id="sa" type="number" min="0" step="0.5" value="${s.defaults.annual}"></label></div><button class="btn small" onclick="saveRules()">حفظ القواعد</button>
    <p><b>العطل الرسمية</b></p>${s.holidays.sort((a,b)=>a.date.localeCompare(b.date)).map((x,i)=>`<div class="spread item"><span>${x.date} - ${esc(x.name)}</span><button class="btn danger small" onclick="delHoliday(${i})">حذف</button></div>`).join('')||'<p class="muted">لا توجد عطل مضافة (تُستثنى السبت والأحد فقط).</p>'}
@@ -400,12 +381,11 @@ function settingsView(){const p=person(me),dv=role()==='developer';let h=`<div c
   if(can('editBrand'))h+=`<div class="card section"><b>هوية التطبيق</b><div class="row" style="margin:10px 0">${logoHtml()}<span>${esc(brand().name)}</span></div><button class="btn secondary" onclick="openBrand()">تغيير الشعار والاسم واللون</button></div>`;
   if(dv){h+=`<div class="card section"><b>صلاحيات Admin</b><p class="muted">المطوّر يملك كل الصلاحيات دائماً. فعّل أو عطّل ما يستطيع الـ Admin فعله:</p>${Object.entries(PERMS).map(([k,l])=>`<label class="chk"><input type="checkbox" ${db.settings.perms.admin[k]?'checked':''} onchange="setPerm('${k}',this.checked)">${l}</label>`).join('')}</div>
    <div class="card section"><b>نسخة احتياطية</b><button class="btn secondary" onclick="download(JSON.stringify(db,null,2),'afs-timesheet-backup-'+today()+'.json','application/json')">تصدير JSON</button></div>`}
-  h+=`<div class="notice section">الصلاحيات هنا تُطبَّق داخل التطبيق فقط. أي شخص لديه صلاحية تعديل على ملف Drive يستطيع تقنياً قراءة بيانات الجميع أو تعديلها خارج التطبيق، لذا شارك الملف مع أشخاص موثوقين فقط.</div>`;return h}
-function changeFile(){if(!confirm('سيتم اختيار ملف بيانات آخر. متابعة؟'))return;dev.fileId='';saveDev();db=null;localStorage.removeItem(LS_PENDING);render()}
-function setPerm(k,v){if(role()!=='developer')return;putSettings(s=>{s.perms.admin[k]=v})}
-function saveRules(){const d=+$('#sd').value,m=+$('#sm').value,a=+$('#sa').value;if(!(d>0&&d<=24&&m>0&&a>=0))return alert('قيم غير صالحة');putSettings(s=>{s.defaults={daily:d,monthly:m,annual:a}});render();alert('تم الحفظ')}
-function addHoliday(){const d=$('#hd').value,n=$('#hn').value.trim();if(!d||!n)return alert('أدخل التاريخ والاسم');if(db.settings.holidays.some(x=>x.date===d))return alert('التاريخ مضاف مسبقاً');putSettings(s=>{s.holidays.push({date:d,name:n})});render()}
-function delHoliday(i){putSettings(s=>{s.holidays.sort((a,b)=>a.date.localeCompare(b.date));s.holidays.splice(i,1)});render()}
+  h+=`<div class="notice section">الصلاحيات يتحقق منها الخادم قبل حفظ أي تعديل، والموظف يستلم بياناته فقط. لا تشارك ملف البيانات في Drive مع أحد.</div>`;return h}
+function setPerm(k,v){if(role()!=='developer')return;putSettings('perms',{admin:{...db.settings.perms.admin,[k]:v}})}
+function saveRules(){const d=+$('#sd').value,m=+$('#sm').value,a=+$('#sa').value;if(!(d>0&&d<=24&&m>0&&a>=0))return alert('قيم غير صالحة');putSettings('defaults',{daily:d,monthly:m,annual:a});render();alert('تم الحفظ')}
+function addHoliday(){const d=$('#hd').value,n=$('#hn').value.trim();if(!d||!n)return alert('أدخل التاريخ والاسم');if(db.settings.holidays.some(x=>x.date===d))return alert('التاريخ مضاف مسبقاً');putSettings('holidays',[...db.settings.holidays,{date:d,name:n}]);render()}
+function delHoliday(i){const h=[...db.settings.holidays].sort((a,b)=>a.date.localeCompare(b.date));h.splice(i,1);putSettings('holidays',h);render()}
 function openPerson(id){const x=id?person(id):null,dv=role()==='developer',d=db.settings.defaults;
   if(x&&x.role==='developer'&&!dv)return;if(x&&x.role==='admin'&&!dv)return alert('تعديل بيانات Admin متاح للمطوّر فقط');
   showModal(`<h2>${x?'تعديل بيانات':'إضافة شخص'}</h2><label class="field">الاسم الكامل<input id="pn" value="${esc(x?.name||'')}"></label>
@@ -427,7 +407,7 @@ function openBrand(){tmpLogo=null;const b=brand();showModal(`<h2>هوية الت
   <div class="row" style="margin:10px 0"><img id="lp" class="logo" ${b.logo?`src="${b.logo}"`:''} style="${b.logo?'':'display:none'}"><label class="btn secondary">اختيار شعار<input type="file" accept="image/*" hidden onchange="pickLogo(event)"></label><button class="btn danger small" onclick="tmpLogo='';$('#lp').style.display='none'">إزالة الشعار</button></div>
   <div class="notice">يظهر الشعار داخل التطبيق وفي تبويب المتصفح. أيقونة الشاشة الرئيسية للهاتف تُحدَّد عند «إضافة إلى الشاشة الرئيسية» وقد تحتاج إلى إعادة إضافتها.</div><button class="btn block" style="margin-top:12px" onclick="saveBrand()">حفظ</button>`)}
 function pickLogo(ev){const f=ev.target.files[0];if(!f)return;const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=192;const s=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,192,192);tmpLogo=c.toDataURL('image/png');URL.revokeObjectURL(u);const p=$('#lp');p.src=tmpLogo;p.style.display=''};img.onerror=()=>alert('تعذّر قراءة الصورة');img.src=u}
-function saveBrand(){const n=$('#bn').value.trim();if(!n)return alert('أدخل اسم التطبيق');if(!can('editBrand'))return;putSettings(s=>{s.brand.name=n;s.brand.color=$('#bc').value;if(tmpLogo!==null)s.brand.logo=tmpLogo});closeModal();render()}
+function saveBrand(){const n=$('#bn').value.trim();if(!n)return alert('أدخل اسم التطبيق');if(!can('editBrand'))return;const b={...db.settings.brand,name:n,color:$('#bc').value};if(tmpLogo!==null)b.logo=tmpLogo;putSettings('brand',b);closeModal();render()}
 
 /* ================= التشغيل ================= */
 function boot(){render();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
