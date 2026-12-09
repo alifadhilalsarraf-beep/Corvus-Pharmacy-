@@ -120,8 +120,8 @@ function merge(a,b){ // a=محلي ، b=بعيد : الأحدث لكل سجل ي
   return normalize(r)}
 
 /* ================= مساعدات البيانات ================= */
-const act=l=>db[l].filter(x=>!x.del);
-const person=e=>db.people.find(p=>p.id===e&&!p.del);
+const act=l=>db&&Array.isArray(db[l])?db[l].filter(x=>!x.del):[];
+const person=e=>db&&Array.isArray(db.people)?db.people.find(p=>p.id===e&&!p.del):undefined;
 const role=()=>person(me)?.role;
 const can=perm=>{const r=role();if(r==='developer')return true;if(r==='admin')return !!db.settings.perms.admin[perm];return false};
 const canOn=(email,perm)=>can(perm)&&(email!==me||role()==='developer');
@@ -218,7 +218,7 @@ function applyBrand(){const b=brand(),c=/^#[0-9a-f]{6}$/i.test(b.color)?b.color:
   $('#themecolor').content=c;document.title=b.name;$('#bname').textContent=b.name;$('#logo').innerHTML=logoHtml();
   if(b.logo){$('#favicon').href=b.logo;$('#favicon').type='image/png';$('#touchicon').href=b.logo}
   $('#who').textContent=me?(person(me)?`${person(me).name} • ${ROLE_LABEL[person(me).role]}`:me):'AFS • WORKSPACE';
-  $('#foot').textContent=b.name+' • v3'}
+  $('#foot').textContent=b.name+' • v3.1'}
 function showModal(html){$('#modalhost').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="spread"><span class="muted">${esc(brand().name)}</span><button class="btn secondary small" onclick="closeModal()">إغلاق ✕</button></div>${html}</div></div>`}
 function closeModal(){$('#modalhost').innerHTML=''}
 function go(p){ui.page=p;render();scrollTo({top:0})}
