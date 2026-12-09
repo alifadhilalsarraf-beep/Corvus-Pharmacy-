@@ -77,6 +77,12 @@ table.t select{height:36px;font-size:13px}
 .emp{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd);cursor:pointer}.emp:last-child{border:0}.emp .nm{flex:1;min-width:0}.emp .nm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .login{text-align:center;padding-top:14vh}.login img{width:92px;height:92px;border-radius:24px}
 .sec{display:flex;align-items:center;justify-content:space-between;margin:18px 0 8px}.sec h3{margin:0}
+.d .sn{display:block;font-size:8.5px;font-weight:700;line-height:1.15;max-width:100%;overflow:hidden;white-space:nowrap}
+.d.gap{border-color:var(--er);box-shadow:inset 0 0 0 1px var(--er)}
+.pk{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;margin:0 0 6px;background:var(--card);cursor:pointer}
+.pk.on{border-color:var(--pr);background:var(--pr2)}.pk.dim{opacity:.45;cursor:not-allowed;background:color-mix(in srgb,var(--mu) 8%,var(--card))}
+.pk .nm{flex:1;min-width:0}.pk .tag{font-size:11.5px;color:var(--mu)}
+.hint{font-size:12.5px;padding:8px 10px;border-radius:10px;margin:-2px 0 10px;background:var(--pr2)}.hint.er{background:color-mix(in srgb,var(--er) 12%,var(--card));color:var(--er)}
 </style>
 </head>
 <body>
@@ -93,7 +99,7 @@ all:['الكل','All','Alle'],
 k_work:['دوام كامل','Full day','Voller Tag'],k_short:['أقل من 8 ساعات','Under 8 h','Unter 8 Std.'],k_absent:['غياب / بدون تسجيل','Absent / not logged','Abwesend / fehlt'],
 k_annual:['إجازة سنوية','Annual leave','Jahresurlaub'],k_comp:['من الساعات المتراكمة','From overtime','Aus Überstunden'],k_sick:['إجازة مرضية','Sick leave','Krankheit'],k_hol:['عطلة رسمية','Public holiday','Feiertag'],
 k_unpaid:['إجازة غير مغطاة (0 ساعة)','Uncovered leave (0 h)','Nicht gedeckt (0 Std.)'],k_pre:['قبل بدء الحساب','Before tracking start','Vor Erfassungsbeginn'],k_review:['بانتظار تدقيق الموظف','Awaiting employee review','Wartet auf Prüfung'],
-lt_regular:['إجازة اعتيادية','Regular leave','Urlaub'],lt_comp:['إجازة تعويضية','Comp. leave','Freizeitausgleich'],lt_sick:['إجازة مرضية','Sick leave','Krankheit'],
+lt_annual:['إجازة سنوية','Annual leave','Jahresurlaub'],lt_regular:['إجازة اعتيادية','Regular leave','Urlaub'],lt_comp:['إجازة تعويضية','Comp. leave','Freizeitausgleich'],lt_sick:['إجازة مرضية','Sick leave','Krankheit'],
 worked:['الساعات المحتسبة','Credited hours','Angerechnete Std.'],req:['المطلوب','Required','Soll'],diff:['الفرق','Difference','Differenz'],
 bank:['الساعات المتراكمة','Overtime balance','Überstundenkonto'],alLeft:['الإجازة السنوية المتبقية','Annual leave left','Resturlaub'],sickUsed:['المرضية المستخدمة','Sick days used','Krankheitstage'],
 covered:['عُوِّض من المتراكم','Covered from overtime','Aus Überstunden ausgeglichen'],
@@ -141,7 +147,20 @@ report:['التقرير الشهري','Monthly report','Monatsbericht'],daysWork
 bankH:['الساعات المتراكمة (ساعة)','Overtime (h)','Überstunden (Std.)'],alDays:['الإجازة المتبقية (يوم)','Annual leave left (days)','Resturlaub (Tage)'],
 workedH:['ساعات العمل الفعلية','Hours actually worked','Tatsächliche Std.'],
 fillMine:['من بياناتي','From my data','Meine Daten'],
-maxH:['الحد الممكن (كل أيام العمل × 8)','Maximum possible (all workdays × 8)','Maximal möglich (alle Arbeitstage × 8)'],lostH:['خُصم بسبب الأيام غير المغطاة','Lost to uncovered days','Abzug für ungedeckte Tage'],simTitle:['محاكاة الإجازة (نفس حساب التايم شيت)','Leave simulation (same engine as the timesheet)','Urlaubssimulation (gleiche Berechnung)'],
+maxH:['الحد الممكن (كل أيام العمل × 8)','Maximum possible (all workdays × 8)','Maximal möglich (alle Arbeitstage × 8)'],lostH:['خُصم بسبب الأيام غير المغطاة','Lost to uncovered days','Abzug für ungedeckte Tage'],pos:['الوظيفة','Position','Funktion'],pos_pharm:['صيدلي','Pharmacist','Apotheker/in'],pos_assist:['كادر مساعد','Assistant staff','Assistenz (PTA/PKA)'],pos_trainee:['متدرب','Trainee','Auszubildende/r'],pos_clean:['عامل نظافة','Cleaning staff','Reinigungskraft'],pos_other:['أخرى','Other','Sonstige'],
+secHours:['ساعات العمل والإجازة','Working hours & leave','Arbeitszeit & Urlaub'],wH:['الساعات المطلوبة أسبوعياً','Required hours per week','Wochenstunden'],mH:['الساعات المطلوبة شهرياً','Required hours per month','Monatsstunden'],
+hHint:['اكتب أحدهما أو كليهما. إذا تُركا فارغين يُعتبر دواماً كاملاً ({0} ساعة شهرياً).','Fill one or both. Empty = full time ({0} h/month).','Eines oder beides ausfüllen. Leer = Vollzeit ({0} Std./Monat).'],
+hConflict:['تعارض: {0} ساعة أسبوعياً تسمح شهرياً بين {0} و{1} ساعة فقط، والمكتوب {2}.','Conflict: {0} h/week allows only {0}–{1} h per month, but {2} was entered.','Widerspruch: {0} Std./Woche erlaubt nur {0}–{1} Std./Monat, eingegeben: {2}.'],
+hOk:['المطلوب شهرياً {0} ساعة · الحد الأسبوعي {1} · يوم الإجازة = {2}','Monthly {0} h · weekly max {1} · leave day = {2}','Monat {0} Std. · Woche max. {1} · Urlaubstag = {2}'],
+noCap:['بدون حد','no limit','ohne Limit'],alYearReq:['يجب إدخال عدد أيام الإجازة السنوية','Enter the annual leave days','Jahresurlaub eingeben'],
+autoPlan:['🤖 توزيع تلقائي للكادر','🤖 Auto staffing','🤖 Automatische Besetzung'],needTitle:['الحد الأدنى للكادر في كل يوم عمل','Minimum staff per working day','Mindestbesetzung pro Arbeitstag'],
+suggest:['اقترح التوزيع','Suggest schedule','Vorschlag erstellen'],applySend:['اعتماد وإرسال للموظفين','Approve & send to staff','Übernehmen & senden'],
+shortage:['نقص','Shortage','Unterbesetzt'],shortDays:['أيام فيها نقص','Days with shortage','Tage mit Unterbesetzung'],
+lvMonth:['🌴 مجاز {0}','🌴 on leave {0}','🌴 Urlaub {0}'],lvPend:['⏳ طلب إجازة {0}','⏳ leave requested {0}','⏳ Urlaub beantragt {0}'],overCap:['⚠ يتجاوز ساعاته','⚠ exceeds his hours','⚠ über Soll'],
+tapDay:['اضغط على أي يوم لتعديل الأسماء. الأسماء الباهتة مجازة أو وصلت حدّها.','Tap a day to edit names. Faded names are on leave or at their limit.','Tag antippen zum Ändern. Blasse Namen: Urlaub oder Limit erreicht.'],existPlans:['ستُستبدل الجداول غير المعتمدة لهذا الشهر للموظفين المختارين.','Unapproved schedules of this month will be replaced for the chosen staff.','Nicht bestätigte Pläne dieses Monats werden ersetzt.'],
+noStaff:['لا يوجد موظفون بهذه الوظيفة','No staff with this position','Keine Mitarbeiter mit dieser Funktion'],ltA_annual:['المتبقي: {0} يوم','Remaining: {0} days','Rest: {0} Tage'],ltA_comp:['الرصيد: {0} ≈ {1} يوم','Balance: {0} ≈ {1} days','Saldo: {0} ≈ {1} Tage'],ltA_sick:['تُحتسب دواماً كاملاً ولا تُخصم من الرصيد','Counted as a full day, no deduction','Voller Tag, kein Abzug'],
+needAdmin:['كل الأنواع تحتاج موافقة الأدمن','All types need admin approval','Alle Arten brauchen Admin-Freigabe'],assigned:['الساعات الموزعة','Assigned hours','Verplante Std.'],
+simTitle:['محاكاة الإجازة (نفس حساب التايم شيت)','Leave simulation (same engine as the timesheet)','Urlaubssimulation (gleiche Berechnung)'],
 simAfterAl:['السنوية بعدها','Annual left afterwards','Resturlaub danach'],simAfterBank:['المتراكم بعد الشهر','Overtime after the month','Überstunden danach'],
 simApply:['تنفيذ: إرسال كطلب إجازة','Apply: send as leave request','Als Antrag senden'],
 detectLoc:['📍 الولاية من موقعي','📍 State from my location','📍 Bundesland per Standort'],
@@ -243,11 +262,11 @@ const fld=(label,inner)=>`<label class="fld"><span>${label}</span>${inner}</labe
 const PAL=['#1f8a8d','#e8743b','#6070dc','#c2417a','#2f7d4f','#a8761b','#7a5cc7','#0f6fa8','#b3261e','#5a6b2f'];
 const BANNERS=['today','month','bank','al','sick','next','pend','team','ten'];
 const DEF=()=>({rev:0,cfg:{start:'08:00',end:'16:30',brk:30,monthly:160,state:'HE',ded:'bank_first'},me:'e1',
- emps:[{id:'e1',name:'Ali Al-Sarraf',short:'ALI',phone:'',email:'',hire:'',color:PAL[0],role:'super',al:13,bank:16*60,alYear:30,trackFrom:today().slice(0,7),sickMax:10,sickUsed:0,banners:BANNERS.slice()}],plans:[],att:{},leaves:[],closed:{},notes:[]});
+ emps:[{id:'e1',name:'Ali Al-Sarraf',short:'ALI',phone:'',email:'',hire:'',color:PAL[0],role:'super',pos:'pharm',wH:0,mH:0,al:13,bank:16*60,alYear:30,trackFrom:today().slice(0,7),sickMax:10,sickUsed:0,banners:BANNERS.slice()}],plans:[],att:{},leaves:[],closed:{},notes:[]});
 let S;try{S=JSON.parse(localStorage.afsTS||'null')}catch(_){S=null}if(!S)S=DEF();
 function norm(){['plans','leaves','notes','emps'].forEach(k=>S[k]=S[k]||[]);S.att=S.att||{};S.closed=S.closed||{};S.cfg=Object.assign(DEF().cfg,S.cfg||{});S.rev=S.rev||0;
  S.leaves.forEach(l=>{if(l.type==='annual')l.type='regular';l.kinds=l.kinds||{}});
- S.emps.forEach(e=>{e.banners=e.banners||BANNERS.slice();e.alYear=e.alYear??30;e.trackFrom=e.trackFrom||'';e.sickMax=e.sickMax||0;e.sickUsed=e.sickUsed||0})}
+ S.emps.forEach(e=>{e.pos=e.pos||'other';e.wH=+e.wH||0;e.mH=+e.mH||0;e.banners=e.banners||BANNERS.slice();e.alYear=e.alYear??30;e.trackFrom=e.trackFrom||'';e.sickMax=e.sickMax||0;e.sickUsed=e.sickUsed||0})}
 norm();
 let VER=0;
 const emp=id=>S.emps.find(e=>e.id===id),me=()=>emp(S.me)||S.emps[0];
@@ -255,6 +274,13 @@ const isSuper=()=>me().role==='super',isAdmin=()=>['super','admin'].includes(me(
 const admins=()=>S.emps.filter(e=>['super','admin'].includes(e.role)).map(e=>e.id);
 function notify(to,k,...a){(Array.isArray(to)?to:[to]).filter(x=>x&&x!==S.me).forEach(x=>S.notes.push({id:uid(),to:x,k,a,at:Date.now(),read:false}));S.notes=S.notes.slice(-400)}
 const tStart=e=>e&&e.trackFrom?mFirst(e.trackFrom):'';
+/* individual working time: weekly and/or monthly, never contradicting */
+const POS=['pharm','assist','trainee','clean','other'];
+const reqM=e=>!e?+S.cfg.monthly:(+e.mH||(+e.wH?e.wH*4:+S.cfg.monthly));
+const capW=e=>e&&+e.wH?e.wH*60:Infinity;
+const isPart=e=>reqM(e)<+S.cfg.monthly;
+const dayMin=e=>Math.min(DAY(),Math.round(reqM(e)*3));/* leave/holiday day = monthly/20 workdays, max 8 h */
+const hConflict=(w,m)=>w>0&&m>0&&(m<w-1e-9||m>w*4+1e-9);
 /* annual leave is added automatically on every hire anniversary on/after the tracking start */
 function anniv(e,after){if(!e.hire)return'';const md=e.hire.slice(5);let y=+after.slice(0,4);for(let i=0;i<300;i++,y++){let d=y+'-'+md;if(md==='02-29'&&dim(y,2)<29)d=y+'-02-28';if(d>after)return d}return''}
 function accrue(){let ch=false;const T=today();S.emps.forEach(e=>{if(!e.hire||!e.trackFrom||!(e.alYear>0))return;let last=e.lastAcc||addD(tStart(e),-1),d;
@@ -284,9 +310,10 @@ const isWork=s=>dow(s)<5&&!holName(s);
 const DAY=()=>tm(S.cfg.end)-tm(S.cfg.start)-S.cfg.brk;
 const span=(s,e,b)=>{const a=tm(s);let z=tm(e);if(z<a)z+=1440;return Math.max(0,z-a-(b==null?S.cfg.brk:b))};
 const ORDER={bank_first:['comp','annual'],annual_first:['annual','comp'],annual:['annual'],bank:['comp']};
-function allocate(type,list,al,bankMin,policy){const kinds={},n={annual:0,comp:0,unpaid:0,sick:0};
+function allocate(type,list,al,bankMin,policy,dm){const kinds={},n={annual:0,comp:0,unpaid:0,sick:0};dm=dm||DAY();
  if(type==='sick'){list.forEach(d=>{kinds[d]='sick';n.sick++});return{kinds,...n}}
- const ord=type==='comp'?['comp']:(ORDER[policy||S.cfg.ded]||ORDER.bank_first),cap={annual:Math.max(0,Math.floor(al)),comp:Math.max(0,Math.floor(bankMin/DAY()))};
+ const pol=policy||S.cfg.ded,mix=['bank_first','annual_first'].includes(pol);
+ const ord=type==='comp'?(mix?['comp','annual']:['comp']):type==='annual'?(mix?['annual','comp']:['annual']):(ORDER[pol]||ORDER.bank_first),cap={annual:Math.max(0,Math.floor(al)),comp:Math.max(0,Math.floor(bankMin/dm))};
  list.forEach(d=>{const k=ord.find(x=>cap[x]>0)||'unpaid';if(k!=='unpaid')cap[k]--;kinds[d]=k;n[k]++});return{kinds,...n}}
 const leaveDays=(a,b)=>{const all=days(a,b);return{list:all.filter(isWork),hol:all.filter(d=>dow(d)<5&&holName(d))}};
 const dayCredit=k=>k==='unpaid'?0:DAY();
@@ -296,20 +323,19 @@ const leaveAt=(id,d)=>(idx().ok[id]||{})[d],pendAt=(id,d)=>(idx().pend[id]||{})[
 const planOf=(id,m)=>S.plans.find(p=>p.emp===id&&p.ym===m);
 const okDays=p=>p?(p.st==='ok'?p.days:(p.okDays||null)):null;
 const attAt=(id,d)=>(S.att[id]||{})[d];
-function dayInfo(id,d){const e=emp(id);if(tStart(e)&&d<tStart(e))return{k:'pre',min:0};
+function dayInfo(id,d){const e=emp(id);if(tStart(e)&&d<tStart(e))return{k:'pre',min:0};const DM=dayMin(e);
  const h=holName(d),we=dow(d)>=5,lv=leaveAt(id,d),a0=attAt(id,d),a=a0&&a0.st!=='p'?a0:null,rv=a0&&a0.st==='p',p=planOf(id,d.slice(0,7)),od=okDays(p),pd=od&&od[d];
- if(lv&&!we&&!h)return{k:lv.k,min:dayCredit(lv.k),lv:lv.l};
- if(a){const min=span(a.s,a.e,a.b);return{k:min>=DAY()?'work':'short',min,src:'att',a}}
- if(pd){const min=span(pd.s,pd.e,pd.b);return{k:min>=DAY()?'work':'short',min,src:'plan',a:pd,rv}}
- if(h&&!we)return{k:'hol',min:DAY(),h};
+ if(lv&&!we&&!h)return{k:lv.k,min:lv.k==='unpaid'?0:DM,lv:lv.l};
+ if(a){const min=span(a.s,a.e,a.b);return{k:min>=DM?'work':'short',min,src:'att',a}}
+ if(pd){const min=span(pd.s,pd.e,pd.b);return{k:'work',min,src:'plan',a:pd,rv}}
+ if(h&&!we)return{k:'hol',min:isPart(e)&&!pd?0:DM,h};
  if(we)return{k:'we',min:0,rv};
- const inPlan=od?(d>=p.from&&d<=p.to):true;
- if(inPlan&&d<=today())return{k:'absent',min:0,rv,ra:a0};
+ if(!od&&!isPart(e)&&d<=today())return{k:'absent',min:0,rv,ra:a0};/* scheduled or part-time staff: unscheduled day = free */
  return{k:'none',min:0,rv,ra:a0}}
 const MS={};
 function monthStat(id,m){const c=S.closed[m];if(c&&c.rows[id])return Object.assign({closed:true},c.rows[id]);
  const key=VER+'|'+id+'|'+m+'|'+today();if(MS[key])return MS[key];const e=emp(id)||{},pre=e.trackFrom&&m<e.trackFrom;
- const p=planOf(id,m),req=pre?0:(p&&okDays(p)?+p.req:+S.cfg.monthly)*60;let cr=0;const n={work:0,short:0,absent:0,annual:0,comp:0,sick:0,hol:0,unpaid:0};
+ const p=planOf(id,m),req=pre?0:(p&&okDays(p)?+p.req:reqM(e))*60;let cr=0;const n={work:0,short:0,absent:0,annual:0,comp:0,sick:0,hol:0,unpaid:0};
  if(!pre)days(mFirst(m),mLast(m)).forEach(d=>{const x=dayInfo(id,d);cr+=x.min;if(n[x.k]!=null)n[x.k]++});
  const bank=e.bank||0,diff=cr-req,cov=diff<0?Math.min(-diff,Math.max(0,bank)):0;
  return MS[key]={cr,req,diff,n,pre,bankBefore:bank,cov,bankAfter:bank+diff,ok:diff>=0||bank+diff>=0,al:e.al||0,sick:e.sickUsed||0}}
@@ -417,7 +443,7 @@ function bCal(){bindNav();document.querySelectorAll('[data-who]').forEach(b=>b.o
 
 /* ================= Leave tab ================= */
 const lvSt=l=>({pending:[t('s_pending'),'wt'],ok:[t('s_ok'),'ok'],no:[t('s_no'),'er'],counter:[t('s_counter'),'wt'],withdrawn:[t('s_withdrawn'),'mu'],cancel:[t('s_cancel'),'mu']})[l.st];
-const ltIcon={regular:'🌴',comp:'⏱',sick:'🤒'};
+const ltIcon={annual:'\uD83C\uDF34',regular:'🌴',comp:'⏱',sick:'🤒'};
 const cntKinds=k=>{const n={annual:0,comp:0,unpaid:0,sick:0};Object.values(k||{}).forEach(v=>n[v]++);return n};
 const splitTxt=a=>[a.annual?'🌴 '+a.annual:'',a.comp?'⏱ '+a.comp:'',a.unpaid?'✕ '+a.unpaid:'',a.sick?'🤒 '+a.sick:''].filter(Boolean).join(' + ');
 function lvCard(l,mode){const e=emp(l.emp)||{},st=lvSt(l);let act='';
@@ -430,22 +456,22 @@ function lvCard(l,mode){const e=emp(l.emp)||{},st=lvSt(l);let act='';
 function vLv(){const m=me(),mine=S.leaves.filter(l=>l.emp===S.me).sort((a,b)=>b.at-a.at);
  let h=`<div class="card"><div class="g3"><div class="kpi"><b>${iso(m.al)}</b><span>🌴 ${t('alLeft')}</span></div><div class="kpi"><b>${hm(m.bank)}</b><span>⏱ ${t('bank')}</span></div><div class="kpi"><b>${m.sickUsed}${m.sickMax?'/'+m.sickMax:''}</b><span>🤒 ${t('sickUsed')}</span></div></div>
  <div class="mu" style="margin-top:10px">${t('dedTitle')}: <b>${t('ded_'+S.cfg.ded)}</b></div><div class="btns${isSuper()?' two':''}"><button class="p" id="nl">${t('reqLeave')}</button>${isSuper()?`<button id="ns">🤒 ${t('recSick')}</button>`:''}</div></div>`;
- if(isAdmin()){const inb=S.leaves.filter(l=>l.st==='pending'&&(l.emp!==S.me||isSuper()));h+=`<h3>${t('inbox')} (${inb.length})</h3>${inb.map(l=>lvCard(l,'admin')).join('')||`<p class="mu">${t('none')}</p>`}`;
+ if(isAdmin()){const inb=S.leaves.filter(l=>l.st==='pending'&&(l.emp!==S.me||admins().length===1));h+=`<h3>${t('inbox')} (${inb.length})</h3>${inb.map(l=>lvCard(l,'admin')).join('')||`<p class="mu">${t('none')}</p>`}`;
   const ok=S.leaves.filter(l=>['ok','counter'].includes(l.st)&&l.emp!==S.me&&l.list.some(d=>d.startsWith(ym)));if(ok.length)h+=`<h3>${mtitle(ym)}</h3>${ok.map(l=>lvCard(l,'admin')).join('')}`}
  h+=`<h3>${t('myReq')}</h3>${mine.map(l=>lvCard(l,'mine')).join('')||`<p class="mu">${t('none')}</p>`}`;return h}
-function leaveForm(opts={}){const sick=!!opts.sick,l0=opts.counter,e0=l0?emp(l0.emp):me();let typ=sick?'sick':l0?l0.type:'regular',A=null;
+function leaveForm(opts={}){const sick=!!opts.sick,l0=opts.counter,e0=l0?emp(l0.emp):me();let typ=sick?'sick':l0?l0.type:'annual',A=null;
  const o=sheet(l0?t('propose'):sick?t('recSick'):t('reqLeave'),`${sick?fld(t('employee'),`<select id="em">${S.emps.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('')}</select>`):''}
- ${!sick&&!l0?`<div class="fld"><span>${t('type')}</span>${['regular','comp','sick'].map(k=>`<div class="opt ${k===typ?'on':''}" data-ty="${k}">${ltIcon[k]} <div><b>${t('lt_'+k)}</b>${k==='regular'?`<div class="mu">${t('ded_'+S.cfg.ded)}</div>`:''}</div></div>`).join('')}</div>`:''}
+ ${!sick&&!l0?`<div class="fld"><span>${t('type')}</span>${['annual','comp','sick'].map(k=>`<div class="opt ${k===typ?'on':''}" data-ty="${k}">${ltIcon[k]} <div><b>${t('lt_'+k)}</b><div class="mu">${k==='annual'?t('ltA_annual',iso(e0.al)):k==='comp'?t('ltA_comp',hm(e0.bank),Math.floor(Math.max(0,e0.bank)/dayMin(e0))):t('ltA_sick')}</div></div></div>`).join('')}<div class="mu">✓ ${t('needAdmin')}</div></div>`:''}
  <div class="card" id="rp"></div><div class="card" id="pv"></div>${fld(t('note'),'<input id="nt">')}<div class="btns"><button class="p" id="sv">${l0?t('propose'):sick?t('save'):t('send')}</button></div>`),q=s=>o.querySelector(s);
  const who=()=>sick?emp(q('#em').value):e0;
  const calc=([a,b])=>{const w=who();if(!a)return{err:t('errDates')};if(tStart(w)&&a<tStart(w))return{err:t('errPre')};const{list,hol}=leaveDays(a,b);if(!list.length)return{err:t('errNoDays'),hol,list};
   const clash=S.leaves.some(l=>l.emp===w.id&&l!==l0&&['pending','ok','counter'].includes(l.st)&&l.list.some(d=>list.includes(d)));
-  A=allocate(typ,list,w.al,w.bank);return{w,list,hol,A,err:clash?t('errOverlap'):'',warn:typ==='sick'&&w.sickMax&&w.sickUsed+list.length>w.sickMax?t('sickOver'):''}};
+  A=allocate(typ,list,w.al,w.bank,null,dayMin(w));return{w,list,hol,A,err:clash?t('errOverlap'):'',warn:typ==='sick'&&w.sickMax&&w.sickUsed+list.length>w.sickMax?t('sickOver'):''}};
  const mark=d=>{const k=A&&A.kinds[d];if(k)return{cls:k,html:`<span>${LVI[k]}</span>`};return{cls:dow(d)>=5?'we':holName(d)?'hol':''}};
  const pv=()=>{A=null;const r=calc(P.get());let h='';
   if(r.list&&r.list.length){h+=`<div class="kv"><span>${t('workdays')}</span><b>${r.list.length}</b></div>`;
    if(r.hol.length)h+=`<div class="kv"><span>🏛 ${t('holExcl')}</span><b>${r.hol.length}</b></div>`;
-   if(typ!=='sick')h+=`${r.A.annual?`<div class="kv"><span><i class="dot" style="background:var(--an)"></i>${t('useAnnual')}</span><b>${r.A.annual} → ${iso(r.w.al-r.A.annual)}</b></div>`:''}${r.A.comp?`<div class="kv"><span><i class="dot" style="background:var(--cp)"></i>${t('useComp')}</span><b>${r.A.comp} (${hm(r.A.comp*DAY())}) → ${hm(r.w.bank-r.A.comp*DAY())}</b></div>`:''}${r.A.unpaid?`<div class="kv"><span><i class="dot" style="background:var(--er)"></i>${t('unpaid')}</span><b class="er">${r.A.unpaid}</b></div><div class="box er">⚠ ${t('uncovWarn',r.A.unpaid)}</div>`:''}`}
+   if(typ!=='sick')h+=`${r.A.annual?`<div class="kv"><span><i class="dot" style="background:var(--an)"></i>${t('useAnnual')}</span><b>${r.A.annual} → ${iso(r.w.al-r.A.annual)}</b></div>`:''}${r.A.comp?`<div class="kv"><span><i class="dot" style="background:var(--cp)"></i>${t('useComp')}</span><b>${r.A.comp} (${hm(r.A.comp*dayMin(r.w))}) → ${hm(r.w.bank-r.A.comp*dayMin(r.w))}</b></div>`:''}${r.A.unpaid?`<div class="kv"><span><i class="dot" style="background:var(--er)"></i>${t('unpaid')}</span><b class="er">${r.A.unpaid}</b></div><div class="box er">⚠ ${t('uncovWarn',r.A.unpaid)}</div>`:''}`}
   if(r.err)h+=`<div class="box er">⚠ ${r.err}</div>`;if(r.warn)h+=`<div class="box wt">⚠ ${r.warn}</div>`;q('#pv').innerHTML=h+legend(['annual','comp','unpaid','sick','hol']);q('#sv').disabled=!!r.err;P.redraw()};
  const P=rangePicker(q('#rp'),{a:l0?l0.from:'',b:l0?l0.to:'',mark,on:pv});
  o.querySelectorAll('[data-ty]').forEach(x=>x.onclick=()=>{typ=x.dataset.ty;o.querySelectorAll('[data-ty]').forEach(y=>y.classList.toggle('on',y===x));pv()});
@@ -455,8 +481,8 @@ function leaveForm(opts={}){const sick=!!opts.sick,l0=opts.counter,e0=l0?emp(l0.
   else{const l={id:uid(),emp:r.w.id,type:typ,from:r.list[0],to:r.list[r.list.length-1],list:r.list,kinds:r.A.kinds,note,st:sick?'ok':'pending',at:Date.now(),log:[{by:S.me,act:'req',at:Date.now()}]};
    S.leaves.push(l);if(sick){applyLeave(l,1);notify(l.emp,'n_sick',R)}else notify(admins(),'n_lvReq',me().name,'#lt_'+l.type,R)}
   commit();render();toast(t('saved'))}}
-function applyLeave(l,sign){const e=emp(l.emp);if(!e)return;const n=cntKinds(l.kinds);e.al-=sign*n.annual;e.bank-=sign*n.comp*DAY();e.sickUsed+=sign*n.sick}
-function lvSubmit(l,list){const e=emp(l.emp),A=allocate(l.type,list,e.al,e.bank);Object.assign(l,{list,kinds:A.kinds,from:list[0],to:list[list.length-1],st:'ok'});applyLeave(l,1)}
+function applyLeave(l,sign){const e=emp(l.emp);if(!e)return;const n=cntKinds(l.kinds);e.al-=sign*n.annual;e.bank-=sign*n.comp*(l.dm||dayMin(e));e.sickUsed+=sign*n.sick}
+function lvSubmit(l,list){const e=emp(l.emp),dm=dayMin(e),A=allocate(l.type,list,e.al,e.bank,null,dm);Object.assign(l,{list,kinds:A.kinds,dm,from:list[0],to:list[list.length-1],st:'ok'});applyLeave(l,1)}
 function lvAct(id,a){const l=S.leaves.find(x=>x.id===id);if(!l)return;const R=()=>clean(rng(l.from,l.to));
  if(a==='counter')return leaveForm({counter:l});
  if(a==='ok'){lvSubmit(l,l.list);notify(l.emp,'n_lvOk',R())}
@@ -495,7 +521,7 @@ function vPlan(){const cl=!!S.closed[ym],list=S.plans.filter(p=>p.ym===ym&&(canP
   if(sent.length)h+=`<h3>${t('sentReview')}</h3>${sent.map(({e,b})=>`<div class="kv"><span><span class="dot" style="background:${e.color}"></span>${esc(e.name)}</span><b>${rng(b.days[0],b.days[b.days.length-1])} · ${b.days.length} ${t('days')}</b></div>`).join('')}`}
  h+=`<h3>${t('tPlan')}</h3>`+nav();
  if(canPlan()&&!cl){const lv=S.emps.filter(e=>S.leaves.some(l=>l.emp===e.id&&l.st==='ok'&&l.list.some(d=>d.startsWith(ym))));
-  h+=`<div class="card"><button class="p full" id="np">${t('newPlan')}</button>${lv.length?`<div class="mu" style="margin-top:10px">🌴 ${t('onLeave')}: ${lv.map(e=>`<b style="color:${e.color}">${esc(e.name)}</b>`).join('، ')}</div>`:''}</div>`}
+  h+=`<div class="card"><div class="btns two" style="margin-top:0"><button class="p" id="ap">${t('autoPlan')}</button><button id="np">${t('newPlan')}</button></div>${lv.length?`<div class="mu" style="margin-top:10px">🌴 ${t('onLeave')}: ${lv.map(e=>`<b style="color:${e.color}">${esc(e.name)}</b>`).join('، ')}</div>`:''}</div>`}
  h+=list.map(p=>{const e=emp(p.emp)||{},st=pSt(p);return`<div class="card"><div class="row"><b class="row st0" style="gap:0"><span class="dot" style="background:${e.color}"></span>${esc(e.name)}</b>${stBadge(st[0],st[1])}</div>
   <div class="kv"><span>${t('period')}</span><b>${rng(p.from,p.to)}</b></div><div class="kv"><span>${t('req')} / ${t('planned_h')}</span><b>${p.req}:00 / ${hm(planMin(p.days))}</b></div><div class="btns${canPlan()&&!cl?' two':''}"><button class="sm" data-po="${p.id}">${t('open')}</button>${canPlan()&&!cl?`<button class="e sm" data-pd="${p.id}">${t('del')}</button>`:''}</div></div>`}).join('')||`<p class="mu">${t('none')}</p>`;
  if(list.length&&canPlan())h+=`<div class="btns two"><button id="pp">${t('pdf')}</button><button id="pw">${t('wa')}</button></div>`;
@@ -506,7 +532,7 @@ function newPlan(){let m=ym,full=true;const o=sheet(t('newPlan'),`${fld(t('emplo
  <div class="card" id="rp"></div>
  <div class="card"><div class="g2">${fld(t('start'),tsel('s',S.cfg.start))}${fld(t('end'),tsel('e',S.cfg.end))}</div>${fld(t('reqHours'),`<input type="number" id="rh" value="${S.cfg.monthly}" step="0.5" inputmode="decimal">`)}</div>
  <div class="card" id="pv"></div><div class="btns"><button class="p" id="sv">${t('saveSend')}</button></div>`),q=s=>o.querySelector(s);
- const fillEmp=()=>{const v=q('#em').value;q('#em').innerHTML=S.emps.map(e=>{const n=S.leaves.filter(l=>l.emp===e.id&&l.st==='ok').reduce((a,l)=>a+l.list.filter(d=>d.startsWith(m)).length,0);return`<option value="${e.id}">${esc(e.name)}${n?' 🌴'+n:''}${planOf(e.id,m)?' ✓':''}</option>`}).join('');if(v)q('#em').value=v};
+ const fillEmp=()=>{const v=q('#em').value;q('#em').innerHTML=S.emps.map(e=>{const n=S.leaves.filter(l=>l.emp===e.id&&l.st==='ok').reduce((a,l)=>a+l.list.filter(d=>d.startsWith(m)).length,0);const r=lvRanges(e.id,m);return`<option value="${e.id}">${esc(e.name)} · ${t('pos_'+e.pos)}${r?' — '+clean(t('lvMonth',r)):''}${planOf(e.id,m)?' ✓':''}</option>`}).join('');if(v)q('#em').value=v;else q('#rh').value=reqM(emp(q('#em').value))};
  const per=()=>full?[mFirst(m),mLast(m)]:P.get();
  const mark=d=>{const id=q('#em').value,lv=leaveAt(id,d);if(lv&&isWork(d))return{cls:lv.k,html:`<span>${LVI[lv.k]}</span>`};return{cls:dow(d)>=5?'we':holName(d)?'hol':''}};
  const pv=()=>{const[a,b]=per(),id=q('#em').value;if(!a||a.slice(0,7)!==b.slice(0,7)){q('#pv').innerHTML=`<span class="er">${t('errDates')}</span>`;return}m=a.slice(0,7);
@@ -514,7 +540,7 @@ function newPlan(){let m=ym,full=true;const o=sheet(t('newPlan'),`${fld(t('emplo
   q('#pv').innerHTML=`<div class="kv"><span>${t('month')}</span><b>${mtitle(m)}</b></div><div class="kv"><span>${t('workdays')}</span><b>${Object.keys(D).length}</b></div>${lv?`<div class="kv"><span>🌴 ${t('leaveDays')}</span><b>${lv}</b></div>`:''}<div class="kv"><span>${t('planned_h')}</span><b>${hm(planMin(D)+lv*DAY())}</b></div><div class="kv"><span>${t('req')}</span><b>${hm((+q('#rh').value||0)*60)}</b></div>`};
  const P=rangePicker(q('#rp'),{a:mFirst(m),b:mLast(m),mark,on:a=>{if(full){m=a.slice(0,7);P.set(mFirst(m),mLast(m))}fillEmp();pv()}});
  o.querySelectorAll('[data-pm2]').forEach(x=>x.onclick=()=>{full=x.dataset.pm2==='full';o.querySelectorAll('[data-pm2]').forEach(y=>y.classList.toggle('on',y===x));if(full)P.set(mFirst(m),mLast(m));pv()});
- o.querySelectorAll('#em,#rh,select').forEach(s=>s.addEventListener('change',()=>{P.redraw();pv()}));q('#rh').oninput=pv;fillEmp();pv();
+ q('#em').addEventListener('change',()=>{q('#rh').value=reqM(emp(q('#em').value))});o.querySelectorAll('#em,#rh,select').forEach(s=>s.addEventListener('change',()=>{P.redraw();pv()}));q('#rh').oninput=pv;fillEmp();pv();
  q('#sv').onclick=()=>{const[a,b]=per(),id=q('#em').value;if(!a||a.slice(0,7)!==b.slice(0,7))return toast(t('errDates'));m=a.slice(0,7);if(S.closed[m])return toast(t('closed'));
   S.plans=S.plans.filter(p=>!(p.emp===id&&p.ym===m));S.plans.push({id:uid(),emp:id,ym:m,from:a,to:b,req:+q('#rh').value||S.cfg.monthly,days:genDays(id,a,b,tval(o,'s'),tval(o,'e')),st:'pend_emp',by:S.me,at:Date.now()});
   notify(id,'n_plan',m);commit();o.remove();ym=m;render();toast(t('saved'))}}
@@ -535,7 +561,7 @@ function planSheet(pid){const p=S.plans.find(x=>x.id===pid);if(!p)return;const c
   sh.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{collect();delete D[b.dataset.rm];draw()});
   const ad=sh.querySelector('#adp');if(ad)rangePicker(ad,{single:1,start:mFirst(p.ym),min:mFirst(p.ym),max:mLast(p.ym),hint:t('addDay'),on:d=>{collect();D[d]=D[d]||{s:S.cfg.start,e:S.cfg.end,b:S.cfg.brk};draw()}})};
  draw()}
-function bPlan(){bindNav();const np=$('#np');if(np)np.onclick=newPlan;const ps=$('#past');if(ps)ps.onclick=pastSheet;document.querySelectorAll('[data-po]').forEach(b=>b.onclick=()=>planSheet(b.dataset.po));
+function bPlan(){bindNav();const np=$('#np');if(np)np.onclick=newPlan;const ap=$('#ap');if(ap)ap.onclick=()=>autoStaff(ym);const ps=$('#past');if(ps)ps.onclick=pastSheet;document.querySelectorAll('[data-po]').forEach(b=>b.onclick=()=>planSheet(b.dataset.po));
  document.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>reviewAct(b.dataset.rv==='ok',b.dataset.bt));
  document.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>{if(!confirm(t('sure')))return;S.plans=S.plans.filter(p=>p.id!==b.dataset.pd);commit();render()});
  const pp=$('#pp');if(pp)pp.onclick=()=>printPlan(ym);const pw=$('#pw');if(pw)pw.onclick=()=>shareWA(planText(ym))}
@@ -603,26 +629,32 @@ function vSet(){const A=isAdmin(),D=MODE==='drive';return`<div class="card"><h3>
  ${fld(t('state'),`<select id="cst">${Object.entries(STATES).map(([k,v])=>`<option value="${k}" ${S.cfg.state===k?'selected':''}>${v}</option>`).join('')}</select>`)}<button class="full" id="loc2" style="margin-bottom:12px">${t('detectLoc')}</button>
  <div class="fld"><span>${t('dedTitle')}</span>${Object.keys(ORDER).map(k=>`<label class="opt ${S.cfg.ded===k?'on':''}"><input type="radio" name="ded" value="${k}" ${S.cfg.ded===k?'checked':''}>${t('ded_'+k)}</label>`).join('')}</div>
  <p class="mu">${t('calcNote')}</p><button class="p full" id="csv">${t('publish')}</button></div>
- <div class="card"><div class="row" style="margin-bottom:4px"><h3 style="margin:0">${t('employees')} (${S.emps.length})</h3><button class="sm p" id="ae">${t('addEmp')}</button></div>${S.emps.map(e=>`<div class="emp" data-ee="${e.id}">${avatar(e)}<div class="nm"><b>${esc(e.name)}</b><span class="mu">${t('r_'+e.role)} · ${e.trackFrom?mtitle(e.trackFrom):'—'}</span></div><span class="mu" style="text-align:end">🌴 ${e.al}<br>⏱ ${clean(hm(e.bank))}</span></div>`).join('')}</div>`:''}
+ <div class="card"><div class="row" style="margin-bottom:4px"><h3 style="margin:0">${t('employees')} (${S.emps.length})</h3><button class="sm p" id="ae">${t('addEmp')}</button></div>${S.emps.map(e=>`<div class="emp" data-ee="${e.id}">${avatar(e)}<div class="nm"><b>${esc(e.name)}</b><span class="mu">${t('pos_'+e.pos)} · ${t('r_'+e.role)} · ${reqM(e)}h/${t('month')}${e.wH?' · '+e.wH+'h/W':''}</span></div><span class="mu" style="text-align:end">🌴 ${e.al}/${e.alYear}<br>⏱ ${clean(hm(e.bank))}</span></div>`).join('')}</div>`:''}
  ${isSuper()?`<div class="card"><h3>☁️ ${t('backup')}</h3><div class="kv"><span>📁</span><b>${esc((S.cfg.folder||{}).name||t('driveNone'))}</b></div>${D?`<div class="kv"><span>👤</span><b dir="ltr">${esc(LS_EMAIL())}</b></div>`:''}
  <div class="btns${D?' two':''}">${D?`<button id="pf">${t('pickFolder')}</button><button id="sn">${t('syncNow')}</button>`:`<button class="p" id="gl">${t('signIn')}</button>`}</div></div>`:''}
  <div class="card"><div class="btns${isSuper()?' two':''}" style="margin-top:0"><button id="ex">${t('exportJ')}</button>${isSuper()?`<button id="im">${t('importJ')}</button>`:''}</div><input type="file" id="imf" accept="application/json" hidden>
- <div class="btns"><button class="e" id="so">${t('signOut')}</button></div></div><p class="mu" style="text-align:center">AFS Timesheet · ts-v3</p>`}
-function empForm(id){const e=id?emp(id):{id:uid(),name:'',short:'',phone:'',email:'',hire:'',color:PAL[S.emps.length%PAL.length],role:'emp',al:0,bank:0,alYear:30,trackFrom:today().slice(0,7),sickMax:0,sickUsed:0,banners:BANNERS.slice()},sup=isSuper();
+ <div class="btns"><button class="e" id="so">${t('signOut')}</button></div></div><p class="mu" style="text-align:center">AFS Timesheet · ts-v4</p>`}
+function empForm(id){const e=id?emp(id):{id:uid(),name:'',short:'',phone:'',email:'',hire:'',color:PAL[S.emps.length%PAL.length],role:'emp',pos:'assist',wH:0,mH:0,al:'',bank:0,alYear:'',trackFrom:today().slice(0,7),sickMax:0,sickUsed:0,banners:BANNERS.slice()},sup=isSuper();
  const o=sheet(id?esc(e.name):t('addEmp'),`<h3>${t('secBasic')}</h3>${fld(t('name')+' *',`<input id="n" value="${esc(e.name)}" autocomplete="name">`)}
  <div class="g2">${fld(t('phone')+' *',`<input id="ph" type="tel" dir="ltr" value="${esc(e.phone)}">`)}${fld(t('short'),`<input id="s" maxlength="4" value="${esc(e.short)}">`)}</div>
  ${fld(t('email')+' *',`<input id="em" type="email" dir="ltr" autocapitalize="none" value="${esc(e.email)}">`)}
  <div class="g2">${fld(t('color'),`<input type="color" id="c" value="${e.color}">`)}${fld(t('role'),`<select id="r" ${sup?'':'disabled'}>${ROLES.map(r=>`<option value="${r}" ${e.role===r?'selected':''}>${t('r_'+r)}</option>`).join('')}</select>`)}</div>
+ ${fld(t('pos'),`<select id="po">${POS.map(p=>`<option value="${p}" ${e.pos===p?'selected':''}>${t('pos_'+p)}</option>`).join('')}</select>`)}
  <div class="fld"><span>${t('hire')}</span><div class="card" id="hp" style="margin:0"></div></div>
+ <h3>${t('secHours')}</h3>${fld(t('alYear')+' *',`<input type="number" id="ay" value="${e.alYear}" step="0.5" min="0" inputmode="decimal">`)}
+ <div class="g2">${fld(t('wH'),`<input type="number" id="wh" value="${e.wH||''}" step="0.5" min="0" inputmode="decimal" placeholder="—">`)}${fld(t('mH'),`<input type="number" id="mh" value="${e.mH||''}" step="0.5" min="0" inputmode="decimal" placeholder="—">`)}</div><div class="hint" id="hh"></div>
  ${sup?`<h3>${t('secCalc')}</h3><div class="fld"><span>${t('trackFrom')}</span><div class="card" id="tp" style="margin:0"></div></div>
- <div class="g2">${fld(t('openBank'),`<input type="number" id="bk" value="${Math.round(e.bank/60*100)/100}" step="0.25" inputmode="decimal">`)}${fld(t('openAl'),`<input type="number" id="al" value="${e.al}" step="0.5" inputmode="decimal">`)}</div>
- <div class="g3">${fld(t('alYear'),`<input type="number" id="ay" value="${e.alYear}" step="0.5" inputmode="decimal">`)}${fld(t('sickMax'),`<input type="number" id="sm" value="${e.sickMax}" inputmode="numeric">`)}${fld(t('sickUsed'),`<input type="number" id="su" value="${e.sickUsed}" inputmode="numeric">`)}</div><p class="mu">${t('trackHint')}</p>`:''}
+ <div class="g2">${fld(t('openBank'),`<input type="number" id="bk" value="${Math.round(e.bank/60*100)/100}" step="0.25" inputmode="decimal">`)}${fld(t('openAl'),`<input type="number" id="al" value="${e.al}" placeholder="= ${t('alYear')}" step="0.5" inputmode="decimal">`)}</div>
+ <div class="g2">${fld(t('sickMax'),`<input type="number" id="sm" value="${e.sickMax}" inputmode="numeric">`)}${fld(t('sickUsed'),`<input type="number" id="su" value="${e.sickUsed}" inputmode="numeric">`)}</div><p class="mu">${t('trackHint')}</p>`:''}
  <div class="btns"><button class="p" id="sv">${t('save')}</button>${id&&id!==S.me&&sup?`<button class="e" id="dl">${t('del')}</button>`:''}</div>`),q=s=>o.querySelector(s);
- let hire=e.hire,tf=e.trackFrom;rangePicker(q('#hp'),{single:1,years:1,a:e.hire||'',start:e.hire||today(),max:today(),on:d=>{hire=d}});if(sup)monthPicker(q('#tp'),{v:tf,on:v=>{tf=v}});
- q('#sv').onclick=async()=>{const n=q('#n').value.trim(),ph=q('#ph').value.trim(),em=q('#em').value.trim().toLowerCase();if(!n||!ph||!/^\S+@\S+\.\S+$/.test(em))return toast(t('needFields'));
+ let hire=e.hire,tf=e.trackFrom;const hh=()=>{const w=+q('#wh').value||0,m=+q('#mh').value||0,x=q('#hh');
+  if(hConflict(w,m)){x.className='hint er';x.textContent='⚠ '+t('hConflict',w,w*4,m);return}const f={wH:w,mH:m};x.className='hint';
+  x.textContent=(!w&&!m?t('hHint',S.cfg.monthly)+' · ':'')+t('hOk',reqM(f),w?w:t('noCap'),clean(hm(dayMin(f))))};q('#wh').oninput=hh;q('#mh').oninput=hh;hh();rangePicker(q('#hp'),{single:1,years:1,a:e.hire||'',start:e.hire||today(),max:today(),on:d=>{hire=d}});if(sup)monthPicker(q('#tp'),{v:tf,on:v=>{tf=v}});
+ q('#sv').onclick=async()=>{const n=q('#n').value.trim(),ph=q('#ph').value.trim(),em=q('#em').value.trim().toLowerCase(),ay=q('#ay').value,wh=+q('#wh').value||0,mh=+q('#mh').value||0;if(!n||!ph||!/^\S+@\S+\.\S+$/.test(em))return toast(t('needFields'));
+  if(ay===''||+ay<0)return toast(t('alYearReq'));if(hConflict(wh,mh))return toast(t('hConflict',wh,wh*4,mh));
   if(S.emps.some(x=>x.id!==e.id&&(x.email||'').toLowerCase()===em))return toast(t('dupEmail'));const was=e.email;
-  Object.assign(e,{name:n,phone:ph,email:em,hire,short:(q('#s').value.trim()||n.slice(0,3)).toUpperCase(),color:q('#c').value,role:sup?q('#r').value:e.role});
-  if(sup){const nb=Math.round((+q('#bk').value||0)*60),na=+q('#al').value||0,restart=tf!==e.trackFrom||!id;Object.assign(e,{bank:nb,al:na,alYear:+q('#ay').value||0,sickMax:+q('#sm').value||0,sickUsed:+q('#su').value||0,trackFrom:tf});if(restart)e.lastAcc=addD(mFirst(tf),-1)}
+  Object.assign(e,{name:n,phone:ph,email:em,hire,short:(q('#s').value.trim()||n.slice(0,3)).toUpperCase(),color:q('#c').value,role:sup?q('#r').value:e.role,pos:q('#po').value,alYear:+ay,wH:wh,mH:mh});if(e.al==='')e.al=+ay;
+  if(sup){const nb=Math.round((+q('#bk').value||0)*60),na=+q('#al').value||0,restart=tf!==e.trackFrom||!id;Object.assign(e,{bank:nb,al:q('#al').value===''?e.al:na,sickMax:+q('#sm').value||0,sickUsed:+q('#su').value||0,trackFrom:tf});if(restart)e.lastAcc=addD(mFirst(tf),-1)}
   if(!id)S.emps.push(e);accrue();commit();o.remove();render();toast(t('saved'));if(MODE==='drive'&&em!==was){try{await driveShare(em)}catch(x){toast(t('syncFail')+x.message)}}};
  const d=q('#dl');if(d)d.onclick=async()=>{if(!confirm(t('sure')))return;S.emps=S.emps.filter(x=>x.id!==id);S.plans=S.plans.filter(p=>p.emp!==id);S.leaves=S.leaves.filter(l=>l.emp!==id);delete S.att[id];commit();o.remove();render();if(MODE==='drive'&&e.email){try{await driveUnshare(e.email)}catch(_){}}}}
 function bSet(){document.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{lang=b.dataset.lg;localStorage.tsLang=lang;render()});const ms=$('#me');if(ms)ms.onchange=e=>{S.me=e.target.value;localStorage.tsMe=S.me;calWho='';render()};
@@ -633,6 +665,58 @@ function bSet(){document.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>
  $('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='AFS-Timesheet-'+today()+'.json';a.click()};
  const im=$('#im');if(im){im.onclick=()=>$('#imf').click();$('#imf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j.emps)throw 0;const keep=S.me;S=j;S.me=keep;norm();commit();render();toast(t('saved'))}catch(_){toast('JSON ✕')}}}
  $('#so').onclick=()=>{localStorage.removeItem('tsMode');localStorage.removeItem('tsTok');location.reload()}}
+
+/* ================= leave-aware auto staffing ================= */
+/* compact list of a person's leave in a month, e.g. "1–15 Dez" ; pend=true → only pending requests */
+function lvRanges(id,m,pend){const L=S.leaves.filter(l=>l.emp===id&&(pend?['pending','counter'].includes(l.st):l.st==='ok')),ds=[...new Set(L.flatMap(l=>l.list.filter(d=>d.startsWith(m))))].sort();if(!ds.length)return'';
+ const out=[];let a=ds[0],b=ds[0];ds.slice(1).forEach(d=>{let x=addD(b,1);while(x<d&&!isWork(x))x=addD(x,1);if(x===d)b=d;else{out.push([a,b]);a=b=d}});out.push([a,b]);return out.map(([x,y])=>clean(rng(x,y))).join(', ')}
+const offAt=(id,d)=>leaveAt(id,d)?'ok':pendAt(id,d)?'pend':'';
+const endOf=(s,len)=>{const b=len>360?S.cfg.brk:0,z=Math.min(tm(s)+len+b,1439);return{e:pad(Math.floor(z/60))+':'+pad(z%60),b}};
+const wkKey=d=>addD(d,-dow(d));
+/* builds a proposal: every working day gets at least the minimum per position; the rest is paced so each person reaches his monthly hours */
+function staffPlan(m,need,s0){const WD=days(mFirst(m),mLast(m)).filter(isWork),D=DAY();
+ const E=S.emps.filter(e=>!e.trackFrom||e.trackFrom<=m).map(e=>{const st=tStart(e),av=WD.filter(d=>(!st||d>=st)&&!offAt(e.id,d));
+  let credit=0;WD.forEach(d=>{const lv=leaveAt(e.id,d);if(lv&&lv.k!=='unpaid')credit+=dayMin(e)});days(mFirst(m),mLast(m)).forEach(d=>{if(dow(d)<5&&holName(d)&&!isPart(e))credit+=dayMin(e)});
+  return{e,av,target:Math.max(0,reqM(e)*60-credit),used:0,wk:{}}});
+ const G={},gap={};const leftDays=(x,d)=>Math.max(1,x.av.filter(y=>y>=d).length);
+ /* full-timers get whole days; part-timers get their hours spread evenly (min 2 h, 30-min steps) so daily coverage stays */
+ const lenFor=(x,d)=>{const rem=x.target-x.used,wk=capW(x.e)-(x.wk[wkKey(d)]||0),per=rem/leftDays(x,d);let L=per>=D*0.75?D:Math.max(120,Math.ceil(per/30)*30);return Math.max(0,Math.min(L,D,rem,wk))};
+ const put=(x,d,len)=>{const k=wkKey(d),{e,b}=endOf(s0,len);(G[d]=G[d]||{})[x.e.id]={s:s0,e,b};x.used+=len;x.wk[k]=(x.wk[k]||0)+len};
+ WD.forEach((d,i)=>{const left=x=>x.av.filter(y=>y>=d).length;
+  POS.forEach(p=>{const n=+need[p]||0;if(!n)return;const c=E.filter(x=>x.e.pos===p&&x.av.includes(d)&&!(G[d]||{})[x.e.id]&&lenFor(x,d)>=60).sort((a,b)=>(b.target-b.used)/Math.max(1,left(b))-(a.target-a.used)/Math.max(1,left(a)));
+   c.slice(0,n).forEach(x=>put(x,d,lenFor(x,d)));const have=Object.keys(G[d]||{}).filter(id=>emp(id).pos===p).length;if(have<n)(gap[d]=gap[d]||{})[p]=n-have});
+  E.forEach((x,j)=>{if((G[d]||{})[x.e.id]||!x.av.includes(d))return;const len=lenFor(x,d);if(len<60)return;const pace=x.target*(i+1)/WD.length,must=(x.target-x.used)>=(left(x)-1)*Math.min(D,capW(x.e)/5);
+   if(must||len<D||x.used+len<=pace+D*((j%4)+1)/5)put(x,d,len)})});
+ return{G,gap,E,WD}}
+function autoStaff(m0){if(!canPlan())return;let m=m0||ym,R=null;const need=Object.assign({pharm:1,assist:2,trainee:2,clean:1,other:0},S.cfg.need||{});
+ const o=sheet(t('autoPlan'),`<div class="fld"><span>${t('month')}</span><div class="card" id="mp" style="margin:0"></div></div>
+ <div class="card"><h3>${t('needTitle')}</h3><div class="g2">${POS.map(p=>{const c=S.emps.filter(e=>e.pos===p).length;return fld(`${t('pos_'+p)} <span class="mu">(${c})</span>`,`<input type="number" min="0" data-nd="${p}" value="${need[p]}" inputmode="numeric">`)}).join('')}</div>
+ <div class="g2">${fld(t('start'),tsel('as',S.cfg.start))}<div></div></div><button class="p full" id="go">${t('suggest')}</button></div><div id="res"></div>`),q=s=>o.querySelector(s);
+ monthPicker(q('#mp'),{v:m,on:v=>{m=v;R=null;q('#res').innerHTML=''}});
+ const sum=x=>Object.values(R.G).reduce((a,g)=>a+(g[x.e.id]?span(g[x.e.id].s,g[x.e.id].e,g[x.e.id].b):0),0);
+ const draw=()=>{const res=q('#res'),gaps=Object.keys(R.gap).length;
+  res.innerHTML=`<div class="card"><div class="row" style="margin-bottom:8px"><b>${mtitle(m)}</b>${stBadge(gaps?`⚠ ${t('shortDays')}: ${gaps}`:'✓',gaps?'er':'ok')}</div>
+  ${calGrid(m,d=>{if(!R.WD.includes(d))return{cls:dow(d)>=5?'we':'hol',html:holName(d)&&dow(d)<5?'<span>🏛</span>':''};const g=R.G[d]||{},ids=Object.keys(g),off=S.emps.filter(e=>offAt(e.id,d)).map(e=>`<span class="sn" style="color:var(--mu);text-decoration:line-through">${esc(e.short)}</span>`).join('');
+   return{cls:R.gap[d]?'gap':'',html:ids.map(id=>{const e=emp(id);return`<span class="sn" style="color:${e.color}">${esc(e.short)}</span>`}).join('')+off}})}
+  <p class="mu" style="margin:8px 0 0">${t('tapDay')}</p></div>
+  <div class="card"><div class="tw"><table class="t"><tr><th>${t('employee')}</th><th>${t('pos')}</th><th>${t('req')}</th><th>${t('assigned')}</th><th>🌴</th></tr>${R.E.filter(x=>x.av.length||lvRanges(x.e.id,m)).map(x=>{const a=sum(x),ok=Math.abs(a-x.target)<60;
+   return`<tr><td style="text-align:start"><span class="dot" style="background:${x.e.color}"></span>${esc(x.e.short)}</td><td>${t('pos_'+x.e.pos)}</td><td>${hm(x.target)}</td><td class="${ok?'ok':'wt'}">${hm(a)}</td><td>${lvRanges(x.e.id,m)||'—'}</td></tr>`}).join('')}</table></div></div>
+  <p class="mu">${t('existPlans')}</p><div class="btns" style="margin-bottom:8px"><button class="p" id="ok">${t('applySend')}</button></div>`;
+  res.querySelectorAll('[data-day]').forEach(c=>c.onclick=()=>{if(R.WD.includes(c.dataset.day))dayEdit(c.dataset.day)});res.querySelector('#ok').onclick=apply};
+ const dayEdit=d=>{const g=R.G[d]=R.G[d]||{};const s=sheet(dlong(d),'');const b=s.querySelector('.shb');
+  const paint=()=>{b.innerHTML=POS.map(p=>{const L=S.emps.filter(e=>e.pos===p&&(!e.trackFrom||e.trackFrom<=m));if(!L.length)return'';const n=+need[p]||0,have=L.filter(e=>g[e.id]).length;
+   return`<div class="sec"><h3>${t('pos_'+p)}</h3>${n?stBadge(have+' / '+n,have>=n?'ok':'er'):''}</div>`+L.map(e=>{const off=offAt(e.id,d),pre=tStart(e)&&d<tStart(e),x=R.E.find(y=>y.e.id===e.id),over=x&&sum(x)>x.target;
+    const tag=off==='ok'?t('lvMonth',lvRanges(e.id,m)):off==='pend'?t('lvPend',lvRanges(e.id,m,1)):pre?t('k_pre'):g[e.id]?`${iso(g[e.id].s)}–${iso(g[e.id].e)}${over?' · '+t('overCap'):''}`:'';
+    return`<div class="pk ${g[e.id]?'on':''} ${off||pre?'dim':''}" data-pk="${e.id}">${avatar(e)}<div class="nm"><b>${esc(e.name)}</b><div class="tag">${tag}</div></div><b>${g[e.id]?'✓':''}</b></div>`}).join('')}).join('');
+   b.querySelectorAll('[data-pk]').forEach(r=>r.onclick=()=>{const id=r.dataset.pk,e=emp(id);if(offAt(id,d)||(tStart(e)&&d<tStart(e)))return toast(t('leaveOf'));
+    if(g[id])delete g[id];else{const x=R.E.find(y=>y.e.id===id),len=Math.max(120,Math.min(DAY(),x?x.target-sum(x):DAY())),{e:en,b:br}=endOf(R.s0,len);g[id]={s:R.s0,e:en,b:br}}
+    if(POS.some(p=>(+need[p]||0)>S.emps.filter(e=>e.pos===p&&g[e.id]).length&&S.emps.some(e=>e.pos===p)))R.gap[d]=1;else delete R.gap[d];paint();draw()})};paint()};
+ const apply=()=>{if(S.closed[m])return toast(t('closed'));S.cfg.need=need;let n=0;
+  R.E.forEach(x=>{const D={};Object.entries(R.G).forEach(([d,g])=>{if(g[x.e.id])D[d]=g[x.e.id]});const old=planOf(x.e.id,m);if(!Object.keys(D).length||(old&&old.st==='ok'))return;
+   S.plans=S.plans.filter(p=>!(p.emp===x.e.id&&p.ym===m));const own=x.e.id===S.me;
+   S.plans.push({id:uid(),emp:x.e.id,ym:m,from:mFirst(m),to:mLast(m),req:reqM(x.e),days:D,st:own?'ok':'pend_emp',okDays:own?JSON.parse(JSON.stringify(D)):null,by:S.me,at:Date.now(),auto:true});if(!own)notify(x.e.id,'n_plan',m);n++});
+  commit();o.remove();ym=m;tab='plan';render();toast(t('saved')+' · '+n)};
+ q('#go').onclick=()=>{o.querySelectorAll('[data-nd]').forEach(i=>need[i.dataset.nd]=Math.max(0,+i.value||0));const s0=tval(o,'as');R=staffPlan(m,need,s0);R.s0=s0;draw();q('#res').scrollIntoView({behavior:'smooth'})}}
 
 /* ================= Google Drive sync ================= */
 const CLIENT_ID=''; /* ← put your OAuth Web Client ID here (see SETUP.md) */

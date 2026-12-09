@@ -1,4 +1,4 @@
-# AFS Timesheet – ts-v3
+# AFS Timesheet – ts-v4
 
 ## Run
 Host the folder on any HTTPS static host (e.g. GitHub Pages). Open `index.html`.
