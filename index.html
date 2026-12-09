@@ -1,38 +1,425 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#103c47"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.json"><title>AFS Timesheet</title><script src="https://accounts.google.com/gsi/client" async defer></script><style>
-:root{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#203746;background:#eef4f5}*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.shell{max-width:1000px;margin:auto;padding:0 15px 105px}.top{background:linear-gradient(125deg,#103c47,#217b7c);color:white;padding:24px 20px;border-radius:0 0 26px 26px;margin:0 -15px 18px;display:flex;justify-content:space-between;align-items:center;gap:15px}.top h1{font-size:24px;margin:3px 0}.top p{margin:0;opacity:.8;font-size:13px}.top select{background:#ffffff25;color:white;border:1px solid #ffffff55;border-radius:12px;padding:10px;max-width:160px}.top select option{color:#18343d}.eyebrow{font-size:11px;letter-spacing:1.6px;font-weight:800;opacity:.8}.pagehead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 0 12px}.pagehead h2{font-size:21px;margin:0}.muted{color:#738592;font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:#fff;border-radius:19px;padding:18px;box-shadow:0 4px 18px #1744500b;border:1px solid #e7eff1}.banner{position:relative;min-height:128px;overflow:hidden;text-align:start;border:0;color:#173e49}.banner:after{content:'';position:absolute;width:125px;height:125px;border-radius:50%;background:#ffffff65;inset-inline-end:-30px;top:-42px}.banner .icon{font-size:27px;position:relative;z-index:1}.banner .num{font-size:27px;font-weight:850;display:block;margin-top:7px;position:relative;z-index:1}.banner small{display:block;position:relative;z-index:1}.aqua{background:#d5f1ed}.sand{background:#fff0d4}.blue{background:#e2eaff}.pink{background:#fbe6ed}.section{margin-top:15px}.btn{background:#156c70;color:white;border:0;padding:11px 17px;border-radius:12px;font-weight:700}.btn.secondary{background:#e8f1f2;color:#245763}.btn.danger{background:#fbe7e8;color:#9b333d}.btn.small{padding:7px 11px;font-size:12px}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.spread{display:flex;align-items:center;justify-content:space-between;gap:10px}.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:650;margin:11px 0}.field input,.field select,.field textarea{border:1px solid #dce7eb;border-radius:11px;padding:11px;background:white;color:#213b47;min-width:0;width:100%}.field textarea{min-height:70px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.dow{text-align:center;color:#70848c;font-size:11px;padding:7px 0}.day{min-height:76px;border:1px solid #e3ebee;background:#fff;border-radius:12px;padding:8px 5px;text-align:center;position:relative;color:#284651}.day .date{font-weight:800}.day .sub{display:block;font-size:10px;margin-top:7px}.day.out{opacity:.3}.day.today{border:2px solid #15968e}.day.work{background:#e2f5f0}.day.leave{background:#fff1d5}.day.sick{background:#fce7eb}.day.pending{outline:2px dashed #e8a949;outline-offset:-4px}.pill{display:inline-block;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:750;background:#edf3f4;color:#4d6b73}.pill.ok{background:#dff5e9;color:#26744c}.pill.wait{background:#fff0d4;color:#8e641e}.pill.no{background:#ffe6e6;color:#a63f46}.item{padding:12px 0;border-bottom:1px solid #e8eef0}.item:last-child{border-bottom:0}.item strong{display:block;margin-bottom:4px}.item small{color:#70848b}.tabs{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e0eaed;display:flex;justify-content:center;padding:7px max(6px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom));box-shadow:0 -5px 22px #123a4b12}.tabs button{width:min(20%,160px);border:0;background:transparent;border-radius:13px;padding:8px 1px;color:#72838a;font-size:11px}.tabs button span{display:block;font-size:21px;margin-bottom:2px}.tabs button.active{background:#e2f3f0;color:#12666c;font-weight:850}.modalback{position:fixed;inset:0;z-index:30;background:#102b38a6;display:flex;align-items:flex-end;justify-content:center}.modal{background:#f7fbfc;border-radius:25px 25px 0 0;width:min(100%,650px);max-height:93vh;overflow:auto;padding:22px 19px calc(25px + env(safe-area-inset-bottom))}.notice{border-inline-start:4px solid #d3a044;background:#fff5de;padding:12px;border-radius:9px;font-size:12px;line-height:1.7}.hidden{display:none}.chart{height:10px;background:#e4edef;border-radius:30px;overflow:hidden}.chart b{display:block;height:100%;background:#1e9c91;border-radius:30px}.footer{color:#83959c;text-align:center;font-size:11px;margin:22px 0}.empty{text-align:center;color:#84949c;padding:26px 10px}.ltr{direction:ltr;text-align:left}@media(max-width:520px){.shell{padding-inline:11px}.top{margin-inline:-11px}.card{padding:14px}.banner{min-height:119px}.banner .num{font-size:24px}.day{min-height:65px;padding:6px 2px}.day .sub{font-size:9px}.formgrid{grid-template-columns:1fr}.top h1{font-size:21px}}@media(min-width:700px){.grid.stats{grid-template-columns:repeat(4,1fr)}}
-</style></head><body><div class="shell"><header class="top"><div><div class="eyebrow">AFS • WORKSPACE</div><h1>Timesheet</h1><p id="greeting">نظام الدوام والإجازات</p></div><select id="who" aria-label="المستخدم"></select></header><main id="app"></main><div class="footer">AFS Timesheet • Local-first prototype</div></div><nav class="tabs" id="nav"></nav><div id="modalhost"></div><script>
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#103c47" id="themecolor">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" id="favicon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" id="touchicon" href="apple-touch-icon.png">
+<title>AFS Timesheet</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+:root{--brand:#103c47;--brand2:#217b7c;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;color:#203746;background:#eef4f5}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5}
+.shell{max-width:1000px;margin:auto;padding:0 15px 105px}
+.top{background:linear-gradient(125deg,var(--brand),var(--brand2));color:#fff;padding:20px;border-radius:0 0 26px 26px;margin:0 -15px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brandrow{display:flex;align-items:center;gap:12px;min-width:0}.logo{width:46px;height:46px;border-radius:13px;background:#ffffff30;object-fit:cover;flex:none;display:grid;place-items:center;font-size:22px}
+.top h1{font-size:21px;margin:2px 0}.eyebrow{font-size:11px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sp{border:1px solid #ffffff66;background:#ffffff22;color:#fff;border-radius:20px;padding:7px 12px;font-size:12px;white-space:nowrap}
+.pagehead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 12px}.pagehead h2{font-size:21px;margin:0}
+.muted{color:#738592;font-size:13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#fff;border-radius:19px;padding:18px;box-shadow:0 4px 18px #1744500b;border:1px solid #e7eff1}.section{margin-top:14px}
+.center{text-align:center}.biglogo img,.biglogo .logo{width:84px;height:84px;border-radius:22px;margin:6px auto 12px;font-size:40px;background:var(--brand);color:#fff}
+.banner{position:relative;min-height:122px;overflow:hidden;text-align:start;border:0;color:#173e49}
+.banner:after{content:'';position:absolute;width:120px;height:120px;border-radius:50%;background:#ffffff65;inset-inline-end:-30px;top:-40px}
+.banner .icon{font-size:26px;position:relative;z-index:1}.banner .num{font-size:25px;font-weight:850;display:block;margin-top:6px;position:relative;z-index:1}.banner small{display:block;position:relative;z-index:1}
+.quick{width:100%;border:0;text-align:start;background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;display:flex;align-items:center;gap:14px;padding:18px;border-radius:19px}
+.quick .qi{font-size:34px}.quick b{font-size:18px;display:block}.quick small{opacity:.9}
+.aqua{background:#d5f1ed}.sand{background:#fff0d4}.blue{background:#e2eaff}.pink{background:#fbe6ed}.green{background:#dff5e9}.lav{background:#ece4fb}
+.btn{background:var(--brand2);color:#fff;border:0;padding:11px 17px;border-radius:12px;font-weight:700}.btn.secondary{background:#e8f1f2;color:#245763}.btn.danger{background:#fbe7e8;color:#9b333d}.btn.small{padding:7px 11px;font-size:12px}.btn.block{width:100%}
+.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.spread{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:650;margin:10px 0}
+.field input,.field select,.field textarea{border:1px solid #dce7eb;border-radius:11px;padding:11px;background:#fff;color:#213b47;min-width:0;width:100%}.field textarea{min-height:64px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.dow{text-align:center;color:#70848c;font-size:11px;padding:6px 0}
+.day{min-height:70px;border:1px solid #e3ebee;background:#fff;border-radius:12px;padding:7px 3px;text-align:center;color:#284651}.day .date{font-weight:800}.day .sub{display:block;font-size:10px;margin-top:6px}
+.day.off{background:#f2f5f6;color:#90a1a8}.day.today{border:2px solid var(--brand2)}.day.work{background:#e2f5f0}.day.leave{background:#fff1d5}.day.sick{background:#fce7eb}.day.comp{background:#e8e2fa}
+.pill{display:inline-block;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:750;background:#edf3f4;color:#4d6b73}.pill.ok{background:#dff5e9;color:#26744c}.pill.wait{background:#fff0d4;color:#8e641e}.pill.no{background:#ffe6e6;color:#a63f46}
+.item{padding:12px 0;border-bottom:1px solid #e8eef0}.item:last-child{border-bottom:0}.item strong{display:block;margin-bottom:3px}.item small{color:#70848b}
+.tabs{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e0eaed;display:flex;justify-content:center;padding:7px 6px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -5px 22px #123a4b12}
+.tabs button{width:min(20%,160px);border:0;background:transparent;border-radius:13px;padding:7px 1px;color:#72838a;font-size:11px;position:relative}.tabs button span{display:block;font-size:21px;margin-bottom:2px}
+.tabs button.active{background:#e2f3f0;color:var(--brand);font-weight:850}.tabs i{position:absolute;top:2px;inset-inline-end:16%;background:#d6455d;color:#fff;font-style:normal;border-radius:10px;font-size:10px;padding:1px 6px}
+.modalback{position:fixed;inset:0;z-index:30;background:#102b38a6;display:flex;align-items:flex-end;justify-content:center}
+.modal{background:#f7fbfc;border-radius:25px 25px 0 0;width:min(100%,680px);max-height:93vh;overflow:auto;padding:20px 18px calc(25px + env(safe-area-inset-bottom))}
+.notice{border-inline-start:4px solid #d3a044;background:#fff5de;padding:12px;border-radius:9px;font-size:12px;line-height:1.7}.notice.red{border-color:#c9475a;background:#fdeaee}
+.chart{height:10px;background:#e4edef;border-radius:30px;overflow:hidden}.chart b{display:block;height:100%;background:var(--brand2);border-radius:30px}
+.footer{color:#83959c;text-align:center;font-size:11px;margin:22px 0}.empty{text-align:center;color:#84949c;padding:22px 10px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 4px;text-align:start;border-bottom:1px solid #e8eef0}td input[type=time],td input[type=number]{width:100%;min-width:78px;border:1px solid #dce7eb;border-radius:8px;padding:6px}
+.chk{display:flex;align-items:center;gap:9px;margin:9px 0;font-size:14px}.chk input{width:20px;height:20px}
+@media(max-width:520px){.shell{padding-inline:11px}.top{margin-inline:-11px}.card{padding:14px}.formgrid{grid-template-columns:1fr}.day{min-height:62px}.day .sub{font-size:9px}}
+@media(min-width:700px){.grid.stats{grid-template-columns:repeat(4,1fr)}}
+</style></head>
+<body><div class="shell">
+<header class="top"><div class="brandrow"><span id="logo"></span><div><div class="eyebrow" id="who"></div><h1 id="bname">AFS Timesheet</h1></div></div><button class="sp" id="syncpill" onclick="manualSync()" hidden></button></header>
+<main id="app"></main><div class="footer" id="foot"></div></div>
+<nav class="tabs" id="nav"></nav><div id="modalhost"></div>
+<script>
 'use strict';
-const K='afs-timesheet-v1';const seed={settings:{weekly:40,monthly:160,daily:8,annual:30,carry:0,openingOT:0,allowNegative:false},users:[{id:'emp',name:'الموظف',role:'employee'},{id:'admin',name:'المدير',role:'admin'}],entries:[],requests:[],widgets:['hours','overtime','annual','pending'],current:'emp'};
-let db;try{db=JSON.parse(localStorage.getItem(K))||structuredClone(seed)}catch{db=structuredClone(seed)};for(const k in seed)if(!(k in db))db[k]=structuredClone(seed[k]);let page='home',month=new Date().toISOString().slice(0,7),modal='',selectedDate='',editing='';const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),save=()=>localStorage.setItem(K,JSON.stringify(db)),me=()=>db.users.find(u=>u.id===db.current)||db.users[0],isAdmin=()=>me().role==='admin',fmt=n=>Number(n||0).toLocaleString('ar',{maximumFractionDigits:1}),dateISO=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,days=(a,b)=>{let out=[];for(let d=new Date(a+'T12:00:00'),e=new Date(b+'T12:00:00');d<=e;d.setDate(d.getDate()+1))out.push(dateISO(d));return out},weekend=d=>[0,6].includes(new Date(d+'T12:00:00').getDay()),hours=e=>{if(!e||e.kind!=='work')return 0;let a=+e.start.split(':')[0]*60 + +e.start.split(':')[1],b=+e.end.split(':')[0]*60 + +e.end.split(':')[1];return Math.max(0,(b-a+(b<a?1440:0)-(+e.break||0))/60)},activeReq=r=>r.status==='approved',requestDays=r=>days(r.from,r.to).filter(d=>!weekend(d)),approvedLeave=(u,type)=>db.requests.filter(r=>r.user===u&&r.type===type&&activeReq(r)).reduce((n,r)=>n+requestDays(r).length,0),usedComp=u=>approvedLeave(u,'comp')*db.settings.daily,worked=u=>db.entries.filter(e=>e.user===u).reduce((a,e)=>a+hours(e),0),approvedPaidHours=u=>db.requests.filter(r=>r.user===u&&activeReq(r)).reduce((n,r)=>n+requestDays(r).length*db.settings.daily,0),annualLeft=u=>+db.settings.annual+(+db.settings.carry)-approvedLeave(u,'annual'),compBalance=u=>Math.max(0,+db.settings.openingOT+worked(u)+approvedPaidHours(u)-monthTargets(u)-usedComp(u)),monthTargets=u=>{const months=new Set(db.entries.filter(e=>e.user===u).map(e=>e.date.slice(0,7)).concat(db.requests.filter(r=>r.user===u&&activeReq(r)).flatMap(r=>requestDays(r).map(d=>d.slice(0,7)))));return months.size*+db.settings.monthly},monthlyHours=(u,m)=>db.entries.filter(e=>e.user===u&&e.date.startsWith(m)).reduce((n,e)=>n+hours(e),0)+db.requests.filter(r=>r.user===u&&activeReq(r)).reduce((n,r)=>n+requestDays(r).filter(d=>d.startsWith(m)).length*db.settings.daily,0),pending=()=>db.requests.filter(r=>r.status==='pending'&&(isAdmin()||r.user===db.current)),status=r=>r.status==='pending'?'قيد الموافقة':r.status==='approved'?'موافق عليها':r.status==='rejected'?'مرفوضة':'اقتراح تعديل',statusClass=r=>r.status==='approved'?'ok':r.status==='pending'?'wait':'no',kindName=k=>({annual:'سنوية مدفوعة',comp:'تعويضية',sick:'مرضية'})[k]||k;
-function nav(){const a=[['home','⌂','الرئيسية'],['time','▦','التايم شيت'],['leave','☀','الإجازات'],['approval','✓','الموافقات'],['settings','⚙','الإعدادات']];$('#nav').innerHTML=a.map(([k,i,t])=>`<button class="${page===k?'active':''}" onclick="go('${k}')"><span>${i}</span>${t}</button>`).join('')};function go(p){page=p;render();scrollTo({top:0,behavior:'smooth'})};function render(){if(!db.users.some(u=>u.id===db.current))db.current=db.users[0].id;$('#who').innerHTML=db.users.map(u=>`<option value="${esc(u.id)}" ${u.id===db.current?'selected':''}>${esc(u.name)} ${u.role==='admin'?'• Admin':''}</option>`).join('');$('#greeting').textContent=`مرحباً، ${me().name} • ${isAdmin()?'مسؤول':'موظف'}`;nav();$('#app').innerHTML=({home:home,time:time,leave:leave,approval:approval,settings:settings})[page]();save()};$('#who').onchange=e=>{db.current=e.target.value;render()};
-function home(){const u=db.current,mon=monthlyHours(u,month),p=pending().length,stats={hours:['◷','ساعات الشهر',fmt(mon)+' / '+fmt(db.settings.monthly),'aqua','time'],overtime:['↗','رصيد الساعات التعويضية',fmt(compBalance(u))+' ساعة','sand','leave'],annual:['☀','الإجازات السنوية المتبقية',fmt(annualLeft(u))+' يوم','blue','leave'],pending:['✓','طلبات تنتظر الموافقة',fmt(p),'pink','approval']};return `<div class="pagehead"><div><h2>لوحة التحكم</h2><span class="muted">ملخص الدوام والإجازات</span></div><button class="btn secondary small" onclick="editWidgets()">تخصيص البانرات</button></div><div class="grid stats">${db.widgets.map(k=>{let [ic,label,val,col,pg]=stats[k];return `<button class="card banner ${col}" onclick="go('${pg}')"><span class="icon">${ic}</span><span class="num">${val}</span><small>${label}</small></button>`}).join('')}</div><section class="card section"><div class="spread"><b>تقدم ساعات الشهر</b><span class="muted">${esc(month)}</span></div><p class="muted">${fmt(mon)} من ${fmt(db.settings.monthly)} ساعة</p><div class="chart"><b style="width:${Math.min(100,mon/db.settings.monthly*100)||0}%"></b></div></section><section class="card section"><div class="spread"><b>إجراءات سريعة</b><span class="muted">اضغط للبدء</span></div><div class="row" style="margin-top:15px"><button class="btn" onclick="openEntry('${dateISO(new Date())}')">+ تسجيل دوام</button><button class="btn secondary" onclick="openLeave()">+ طلب إجازة</button></div></section><div class="notice section">الأرصدة المعروضة تقديرية وتعتمد على إعدادات التطبيق والبيانات المسجلة. احتساب الساعات التعويضية النهائي يتطلب اعتماد فترة احتساب واضحة من المسؤول.</div>`}
-function editWidgets(){const options=[['hours','ساعات الشهر'],['overtime','الساعات التعويضية'],['annual','الإجازات السنوية'],['pending','الموافقات']];showModal(`<h2>تخصيص البانرات</h2><p class="muted">اختر البانرات وترتيبها بالأرقام</p>${options.map(([k,v])=>`<label class="field">${v}<select id="w_${k}"><option value="0">إخفاء</option>${[1,2,3,4].map(n=>`<option value="${n}" ${db.widgets.indexOf(k)===n-1?'selected':''}>الموضع ${n}</option>`).join('')}</select></label>`).join('')}<button class="btn" onclick="saveWidgets()">حفظ</button>`)}function saveWidgets(){let arr=['hours','overtime','annual','pending'].map(k=>[k,+$('#w_'+k).value]).filter(x=>x[1]>0);if(new Set(arr.map(x=>x[1])).size!==arr.length)return alert('لا يمكن تكرار الموضع');db.widgets=arr.sort((a,b)=>a[1]-b[1]).map(x=>x[0]);closeModal();render()}
-function time(){let [y,m]=month.split('-').map(Number),first=new Date(y,m-1,1),count=new Date(y,m,0).getDate(),offset=(first.getDay()+1)%7,daysHtml=['س','ح','ن','ث','ر','خ','ج'].map(x=>`<div class="dow">${x}</div>`).join('');for(let i=0;i<offset;i++)daysHtml+='<div></div>';for(let n=1;n<=count;n++){let d=`${month}-${String(n).padStart(2,'0')}`,entry=db.entries.find(e=>e.user===db.current&&e.date===d),req=db.requests.find(r=>r.user===db.current&&requestDays(r).includes(d)&&r.status!=='rejected'),cls=req?(req.type==='sick'?'sick':'leave'):entry?'work':'',sub=req?kindName(req.type):entry?fmt(hours(entry))+' س':'';daysHtml+=`<button class="day ${cls} ${req?.status==='pending'?'pending':''} ${d===dateISO(new Date())?'today':''}" onclick="openEntry('${d}')"><span class="date">${n}</span><span class="sub">${sub}</span></button>`}return `<div class="pagehead"><h2>التايم شيت</h2><button class="btn small" onclick="openEntry('${dateISO(new Date())}')">+ إضافة</button></div><div class="card"><div class="spread"><button class="btn secondary small" onclick="shiftMonth(-1)">❯</button><b>${new Date(month+'-01T12:00:00').toLocaleDateString('ar',{month:'long',year:'numeric'})}</b><button class="btn secondary small" onclick="shiftMonth(1)">❮</button></div><div class="cal" style="margin-top:14px">${daysHtml}</div><div class="row" style="margin-top:14px"><span class="pill ok">■ دوام</span><span class="pill wait">■ إجازة</span><span class="pill no">■ مرضية</span><span class="pill">حد متقطع = انتظار الموافقة</span></div></div><section class="card section"><div class="spread"><b>ساعات الشهر</b><b>${fmt(monthlyHours(db.current,month))} / ${fmt(db.settings.monthly)}</b></div><div class="row" style="margin-top:14px"><button class="btn secondary" onclick="openBulk()">إدخال الشهر كجدول</button><button class="btn secondary" onclick="exportCSV()">تصدير CSV</button></div></section>`}
-function shiftMonth(n){let [y,m]=month.split('-').map(Number),d=new Date(y,m-1+n,1);month=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;render()};function showModal(html){$('#modalhost').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="spread"><span class="muted">AFS Timesheet</span><button class="btn secondary small" onclick="closeModal()">إغلاق ✕</button></div>${html}</div></div>`};function closeModal(){$('#modalhost').innerHTML=''};
-function openEntry(d){selectedDate=d;let e=db.entries.find(x=>x.user===db.current&&x.date===d);showModal(`<h2>دوام ${d}</h2><div class="notice">إذا كان اليوم إجازة، قدّم طلباً من تبويب الإجازات بدلاً من تسجيل الدوام.</div><label class="field">وقت الدخول<input type="time" id="start" value="${e?.start||'08:00'}"></label><label class="field">وقت الخروج<input type="time" id="end" value="${e?.end||'16:30'}"></label><label class="field">الاستراحة بالدقائق<input type="number" min="0" max="600" id="break" value="${e?.break??30}"></label><label class="field">ملاحظات<textarea id="note">${esc(e?.note||'')}</textarea></label><div class="row"><button class="btn" onclick="saveEntry()">حفظ اليوم</button>${e?'<button class="btn danger" onclick="deleteEntry()">حذف</button>':''}</div>`)}function saveEntry(){let start=$('#start').value,end=$('#end').value,br=+$('#break').value;if(!start||!end||!Number.isFinite(br)||br<0)return alert('تحقق من الأوقات والاستراحة');let e={user:db.current,date:selectedDate,kind:'work',start,end,break:br,note:$('#note').value};if(hours(e)>24||hours(e)<=0)return alert('ساعات الدوام غير صالحة');db.entries=db.entries.filter(x=>!(x.user===db.current&&x.date===selectedDate));db.entries.push(e);closeModal();render()}function deleteEntry(){if(!confirm('حذف دوام هذا اليوم؟'))return;db.entries=db.entries.filter(x=>!(x.user===db.current&&x.date===selectedDate));closeModal();render()}
-function openBulk(){let [y,m]=month.split('-').map(Number),count=new Date(y,m,0).getDate();let rows=Array.from({length:count},(_,i)=>{let d=`${month}-${String(i+1).padStart(2,'0')}`,e=db.entries.find(x=>x.user===db.current&&x.date===d);return `<tr><td>${i+1}</td><td><input aria-label="الدخول ${d}" type="time" id="a${i}" value="${e?.start||'08:00'}" style="width:105px"></td><td><input aria-label="الخروج ${d}" type="time" id="b${i}" value="${e?.end||'16:30'}" style="width:105px"></td><td><input aria-label="الاستراحة ${d}" type="number" id="c${i}" value="${e?.break??30}" min="0" style="width:65px"></td><td><input type="checkbox" id="x${i}" ${e?'checked':''}></td></tr>`}).join('');showModal(`<h2>إدخال الشهر دفعة واحدة</h2><p class="muted">حدد مربع كل يوم تريد تسجيله. الأيام غير المحددة لن تتغير.</p><div style="overflow:auto"><table style="width:100%;border-spacing:8px"><thead><tr><th>يوم</th><th>دخول</th><th>خروج</th><th>راحة</th><th>حفظ</th></tr></thead><tbody>${rows}</tbody></table></div><button class="btn" onclick="saveBulk(${count})">حفظ الأيام المحددة</button>`)}function saveBulk(count){let batch=[];for(let i=0;i<count;i++)if($('#x'+i).checked){let d=`${month}-${String(i+1).padStart(2,'0')}`,e={user:db.current,date:d,kind:'work',start:$('#a'+i).value,end:$('#b'+i).value,break:+$('#c'+i).value,note:''};if(!e.start||!e.end||hours(e)<=0||hours(e)>24)return alert('راجع اليوم '+(i+1));batch.push(e)}for(const e of batch){db.entries=db.entries.filter(x=>!(x.user===e.user&&x.date===e.date));db.entries.push(e)}closeModal();render()}
-function exportCSV(){let rows=[['date','user','start','end','break_minutes','hours','note'],...db.entries.filter(e=>e.user===db.current&&e.date.startsWith(month)).sort((a,b)=>a.date.localeCompare(b.date)).map(e=>[e.date,e.user,e.start,e.end,e.break,hours(e),e.note])];let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n');download(csv,'timesheet-'+month+'.csv','text/csv;charset=utf-8')}
-function leave(){let u=db.current,req=db.requests.filter(r=>r.user===u).sort((a,b)=>b.created.localeCompare(a.created));return `<div class="pagehead"><h2>الإجازات</h2><button class="btn small" onclick="openLeave()">+ طلب إجازة</button></div><div class="grid"><div class="card"><span class="muted">الرصيد السنوي</span><h2>${fmt(annualLeft(u))} يوم</h2></div><div class="card"><span class="muted">الرصيد التعويضي التقديري</span><h2>${fmt(compBalance(u)/db.settings.daily)} يوم</h2></div></div><div class="card section"><b>أنواع الإجازات</b><div class="item"><strong>☀ سنوية مدفوعة</strong><small>يُحتسب اليوم المعتمد ${fmt(db.settings.daily)} ساعات مدفوعة ويُخصم من الرصيد السنوي.</small></div><div class="item"><strong>↗ تعويضية</strong><small>كل ${fmt(db.settings.daily)} ساعات إضافية معتمدة تعادل يوماً تعويضياً. الرصيد الحالي تقديري.</small></div><div class="item"><strong>✚ مرضية</strong><small>تُسجّل بشكل منفصل، وتخضع لقواعد الإثبات والاستحقاق والأجر المعمول بها.</small></div></div><div class="card section"><b>طلباتي</b>${req.length?req.map(r=>`<div class="item"><div class="spread"><strong>${kindName(r.type)}</strong><span class="pill ${statusClass(r)}">${status(r)}</span></div><small>${r.from} ← ${r.to} • ${requestDays(r).length} أيام عمل</small>${r.proposed?`<p class="muted">الموعد المقترح: ${esc(r.proposed)}</p>`:''}${r.comment?`<p class="muted">${esc(r.comment)}</p>`:''}</div>`).join(''):'<div class="empty">لا توجد طلبات بعد</div>'}</div>`}
-function openLeave(){let today=dateISO(new Date());showModal(`<h2>طلب إجازة</h2><label class="field">نوع الإجازة<select id="ltype"><option value="annual">سنوية مدفوعة</option><option value="comp">تعويضية</option><option value="sick">مرضية</option></select></label><div class="formgrid"><label class="field">من<input id="lfrom" type="date" value="${today}"></label><label class="field">إلى<input id="lto" type="date" value="${today}"></label></div><label class="field">ملاحظات<textarea id="lcomment" placeholder="تفاصيل الطلب (اختياري)"></textarea></label><div class="notice">تُستبعد عطلة نهاية الأسبوع (السبت والأحد) مبدئياً. العطل الرسمية الألمانية تختلف حسب الولاية ولم تُربط بعد. المرضية لا تُخصم من الرصيد السنوي.</div><p><button class="btn" onclick="sendLeave()">إرسال للموافقة</button></p>`)}function sendLeave(){let type=$('#ltype').value,from=$('#lfrom').value,to=$('#lto').value,comment=$('#lcomment').value;if(!from||!to||from>to)return alert('تحقق من الفترة');let n=requestDays({from,to}).length;if(!n)return alert('الفترة لا تتضمن أيام عمل');if(days(from,to).length>366)return alert('الحد الأقصى للطلب سنة');if(type==='annual'&&n>annualLeft(db.current)&&!db.settings.allowNegative)return alert('الرصيد السنوي غير كافٍ');if(type==='comp'&&n*db.settings.daily>compBalance(db.current)&&!db.settings.allowNegative)return alert('الرصيد التعويضي التقديري غير كافٍ');if(db.requests.some(r=>r.user===db.current&&r.status!=='rejected'&&requestDays(r).some(d=>requestDays({from,to}).includes(d))))return alert('توجد إجازة متداخلة');db.requests.push({id:crypto.randomUUID(),user:db.current,type,from,to,comment,status:'pending',created:new Date().toISOString(),proposed:'',review:''});closeModal();render()}
-function approval(){let arr=db.requests.filter(r=>isAdmin()||r.user===db.current).sort((a,b)=>b.created.localeCompare(a.created));return `<div class="pagehead"><h2>الموافقات</h2><span class="pill wait">${pending().length} معلّقة</span></div><div class="notice">في هذه النسخة التجريبية يتم تبديل الموظف والمدير من أعلى الشاشة على الجهاز نفسه. الموافقات بين أجهزة مختلفة تتطلب قاعدة بيانات وتسجيل دخول وصلاحيات على الخادم.</div><div class="card section">${arr.length?arr.map(r=>{let u=db.users.find(x=>x.id===r.user);return `<div class="item"><div class="spread"><strong>${esc(u?.name||r.user)} • ${kindName(r.type)}</strong><span class="pill ${statusClass(r)}">${status(r)}</span></div><small>${r.from} ← ${r.to} • ${requestDays(r).length} أيام عمل</small>${r.comment?`<p class="muted">${esc(r.comment)}</p>`:''}${r.proposed?`<p class="muted">الموعد البديل: ${esc(r.proposed)}</p>`:''}${r.review?`<p class="muted">تعليق المسؤول: ${esc(r.review)}</p>`:''}${isAdmin()&&r.status==='pending'?`<div class="row" style="margin-top:10px"><button class="btn small" onclick="decide('${r.id}','approved')">موافقة</button><button class="btn danger small" onclick="decide('${r.id}','rejected')">رفض</button><button class="btn secondary small" onclick="propose('${r.id}')">اقتراح موعد</button></div>`:''}</div>`}).join(''):'<div class="empty">لا توجد طلبات</div>'}</div>`}
-function decide(id,st){let r=db.requests.find(x=>x.id===id);if(!r||!isAdmin())return; if(st==='approved'&&r.type==='annual'&&requestDays(r).length>annualLeft(r.user)&&!db.settings.allowNegative)return alert('الرصيد السنوي غير كافٍ');r.status=st;r.review=prompt('ملاحظة للمستخدم (اختياري):','')||'';render()};function propose(id){let r=db.requests.find(x=>x.id===id);if(!r||!isAdmin())return;showModal(`<h2>اقتراح موعد بديل</h2><label class="field">تاريخ البداية المقترح<input id="pfrom" type="date" value="${r.from}"></label><label class="field">تاريخ النهاية المقترح<input id="pto" type="date" value="${r.to}"></label><label class="field">التعليق<textarea id="preview"></textarea></label><button class="btn" onclick="saveProposal('${id}')">إرسال الاقتراح</button>`)}function saveProposal(id){let a=$('#pfrom').value,b=$('#pto').value;if(!a||!b||a>b)return alert('الفترة غير صالحة');let r=db.requests.find(x=>x.id===id);r.status='proposed';r.proposed=a+' ← '+b;r.review=$('#preview').value;closeModal();render()}
-function settings(){let s=db.settings;return `<div class="pagehead"><h2>الإعدادات</h2><span class="pill">${isAdmin()?'صلاحيات المسؤول':'عرض فقط'}</span></div><div class="card"><b>قواعد احتساب الدوام</b><div class="formgrid">${[['weekly','الساعات الأسبوعية'],['monthly','الساعات الشهرية'],['daily','ساعات اليوم المدفوع'],['annual','الرصيد السنوي بالأيام'],['carry','رصيد سنوي مرحّل'],['openingOT','رصيد إضافي افتتاحي بالساعات']].map(([k,t])=>`<label class="field">${t}<input id="s_${k}" type="number" min="0" step="0.5" value="${s[k]}" ${!isAdmin()?'disabled':''}></label>`).join('')}</div><label class="row"><input type="checkbox" id="negative" ${s.allowNegative?'checked':''} ${!isAdmin()?'disabled':''}> السماح بطلب إجازة تتجاوز الرصيد</label><p>${isAdmin()?'<button class="btn" onclick="saveSettings()">حفظ الإعدادات</button>':''}</p></div><div class="card section"><b>Google Drive</b><p class="muted" id="driveStatus">غير متصل</p><div class="row"><button class="btn" onclick="driveConnect()">ربط حساب Google</button><button class="btn secondary" onclick="drivePull()">استرجاع من Drive</button><button class="btn secondary" onclick="drivePush()">حفظ إلى Drive</button><button class="btn danger small" onclick="driveDisconnect()">فصل</button></div><p class="muted">المزامنة يدوية حالياً لتجنب الكتابة فوق التغييرات على أجهزة أخرى. لا تشارك الملف مع مستخدمين آخرين قبل إضافة خادم وصلاحيات حقيقية.</p></div><div class="card section"><b>النسخ الاحتياطي</b><p class="muted">البيانات محفوظة محلياً على هذا الجهاز فقط.</p><div class="row"><button class="btn secondary" onclick="backup()">تصدير JSON</button><label class="btn secondary" style="cursor:pointer">استيراد JSON<input type="file" accept=".json,application/json" onchange="restoreFile(event)" hidden></label></div></div><div class="notice section">هذه نسخة أولية وليست نظاماً قانونياً معتمداً. تطبيق قانون العمل الألماني يتطلب ضبط الولاية والعطل الرسمية، عقود العمل، وفترات الاستحقاق والتوثيق والمرضية. لا تُدخل بيانات موظفين حقيقية قبل تفعيل المصادقة والتخزين الآمن.</div>`}
-function saveSettings(){if(!isAdmin())return;for(const k of ['weekly','monthly','daily','annual','carry','openingOT']){let v=+$('#s_'+k).value;if(!Number.isFinite(v)||v<0||((k==='daily'||k==='monthly')&&v===0))return alert('قيمة غير صالحة: '+k);db.settings[k]=v}db.settings.allowNegative=$('#negative').checked;render();alert('تم حفظ الإعدادات')};function download(content,name,type){let url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}function backup(){download(JSON.stringify(db,null,2),'afs-timesheet-backup.json','application/json')};async function restoreFile(e){let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.entries)||!Array.isArray(x.requests)||!Array.isArray(x.users)||!x.settings)throw Error('تنسيق غير صحيح');if(!confirm('سيتم استبدال البيانات الحالية بالكامل. متابعة؟'))return;db=x;save();render()}catch(err){alert('تعذر الاستيراد: '+err.message)}};
-
-// Google Identity Services: OAuth client ID is public; never embed a client secret.
-const DRIVE_CLIENT_ID='765083597836-45587hperaj86u0atou2itt0skkjbngr.apps.googleusercontent.com';
+/* ================= الإعدادات الثابتة ================= */
+// Client ID عام (لا يُضاف Client Secret هنا أبداً)
+const CLIENT_ID='765083597836-45587hperaj86u0atou2itt0skkjbngr.apps.googleusercontent.com';
+const PROJECT_NUMBER='765083597836';
+// مفتاح API لـ Google Picker (اختياري هنا، أو يُدخل من شاشة الإعداد). يُقيَّد بنطاق الموقع.
+const API_KEY_DEFAULT='';
+const SCOPES='openid email profile https://www.googleapis.com/auth/drive.file';
 const DRIVE_SCOPE='https://www.googleapis.com/auth/drive.file';
-const DRIVE_NAME='AFS_Timesheet.json';
-let driveToken='',driveExpiry=0,driveClient=null,driveFileId='';
-function driveState(text){const e=document.getElementById('driveStatus');if(e)e.textContent=text}
-function driveClientReady(){if(!window.google?.accounts?.oauth2)throw Error('تعذر تحميل Google Identity Services. تحقق من الإنترنت.');if(!driveClient)driveClient=google.accounts.oauth2.initTokenClient({client_id:DRIVE_CLIENT_ID,scope:DRIVE_SCOPE,callback:()=>{}});return driveClient}
-function driveAuth(){return new Promise((resolve,reject)=>{try{if(driveToken&&Date.now()<driveExpiry-60000)return resolve(driveToken);const c=driveClientReady();c.callback=r=>{if(r.error||!r.access_token)return reject(Error(r.error||'لم تتم الموافقة على الوصول'));driveToken=r.access_token;driveExpiry=Date.now()+(Number(r.expires_in)||3500)*1000;resolve(driveToken)};c.requestAccessToken({prompt:driveToken?'':'consent'})}catch(e){reject(e)}})}
-async function driveRequest(url,options={}){let token=await driveAuth();let res=await fetch(url,{...options,headers:{Authorization:'Bearer '+token,...(options.headers||{})}});if(!res.ok){let text=await res.text();throw Error('Google Drive '+res.status+': '+text.slice(0,220))}return res}
-async function driveFind(){if(driveFileId)return driveFileId;let q=encodeURIComponent("name = '"+DRIVE_NAME+"' and trashed = false");let r=await driveRequest('https://www.googleapis.com/drive/v3/files?q='+q+'&fields=files(id,name,modifiedTime),nextPageToken&page_size=100');let x=await r.json();let files=x.files||[];if(files.length>1)throw Error('توجد نسخ متعددة بنفس الاسم. يجب تحديد النسخة الصحيحة قبل المزامنة.');driveFileId=files[0]?.id||'';return driveFileId}
-async function driveConnect(){try{await driveAuth();driveState('متصل بحساب Google');alert('تم الاتصال بحساب Google بنجاح')}catch(e){driveState('فشل الاتصال');alert(e.message)}}
-function driveDisconnect(){const old=driveToken;driveToken='';driveExpiry=0;driveFileId='';try{if(old&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(old,()=>{})}catch{}driveState('غير متصل')}
-async function drivePull(){try{let id=await driveFind();if(!id)return alert('لم يُنشأ ملف Timesheet على Google Drive بعد. احفظ البيانات أولاً.');let r=await driveRequest('https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(id)+'?alt=media');let x=await r.json();if(!x.settings||!Array.isArray(x.users)||!Array.isArray(x.entries)||!Array.isArray(x.requests))throw Error('ملف البيانات غير صالح');if(!confirm('سيتم استبدال البيانات المحلية بالكامل بنسخة Google Drive. هل تريد المتابعة؟'))return;db=x;save();render();driveState('تم الاسترجاع من Drive');alert('تم استرجاع البيانات')}catch(e){alert('تعذر الاسترجاع: '+e.message)}}
-async function drivePush(){try{let id=await driveFind();if(id&&!confirm('سيتم استبدال نسخة Google Drive بالبيانات الحالية. تأكد من استرجاع أي تغييرات من الأجهزة الأخرى أولاً. متابعة؟'))return;let payload=JSON.stringify(db);if(id){await driveRequest('https://www.googleapis.com/upload/drive/v3/files/'+encodeURIComponent(id)+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body:payload})}else{let boundary='afs_boundary_'+Date.now();let body='--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify({name:DRIVE_NAME,mimeType:'application/json'})+'\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n'+payload+'\r\n--'+boundary+'--';let r=await driveRequest('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body});driveFileId=(await r.json()).id}driveState('تم الحفظ على Google Drive');alert('تم حفظ البيانات على Google Drive')}catch(e){alert('تعذر الحفظ: '+e.message)}}
+const DATA_NAME='AFS_Timesheet_Data.json';
+const LS_DEV='afs-ts-device-v3',LS_PENDING='afs-ts-pending-v3';
 
-render();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+/* ================= أدوات عامة ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NF=new Intl.NumberFormat('en-US',{maximumFractionDigits:1});
+const fmt=n=>{n=Math.round((+n||0)*10)/10;return NF.format(Object.is(n,-0)?0:n)};
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const today=()=>iso(new Date());
+const mkDate=s=>new Date(s+'T12:00:00');
+const rangeDays=(a,b)=>{const o=[];for(let d=mkDate(a),e=mkDate(b);d<=e;d.setDate(d.getDate()+1))o.push(iso(d));return o};
+const monthEnd=m=>m+'-'+pad(new Date(+m.slice(0,4),+m.slice(5,7),0).getDate());
+const monthName=m=>mkDate(m+'-01').toLocaleDateString('ar-u-nu-latn',{month:'long',year:'numeric'});
+const uid=()=>(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10));
+const EMAIL_RE=/^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/;
+const M_LABEL={draft:'مسودة',pending:'بانتظار الموافقة',approved:'معتمد',rejected:'مرفوض - يلزم التعديل'};
+const R_LABEL={pending:'بانتظار الموافقة',approved:'موافق عليها',rejected:'مرفوضة',proposed:'اقتراح موعد بديل',cancelled:'ملغاة'};
+const T_LABEL={annual:'سنوية مدفوعة',comp:'تعويضية',sick:'مرضية'};
+const pcls=s=>s==='approved'?'ok':(s==='pending'||s==='proposed')?'wait':(s==='rejected')?'no':'';
+const ROLE_LABEL={employee:'موظف',admin:'Admin',developer:'مطوّر (Super Admin)'};
+const PERMS={approveTime:'اعتماد التايم شيت',approveLeave:'الموافقة على الإجازات',viewAll:'عرض تايم شيت جميع الموظفين',manageUsers:'إضافة الموظفين وتعديل بياناتهم',editSettings:'تعديل القواعد والعطل الرسمية',editBrand:'تغيير شعار التطبيق وهويته'};
+const ADMIN_DEFAULT={approveTime:true,approveLeave:true,viewAll:true,editBrand:true,manageUsers:false,editSettings:false};
+const WIDGETS={hours:['◷','ساعات الشهر الحالي','aqua','time'],ot:['↗','رصيد الساعات الإضافية','sand','leave'],annual:['☀','الإجازات السنوية المتبقية','blue','leave'],comp:['⇄','أيام التعويض المتاحة','lav','leave'],sick:['✚','أيام المرضية هذا العام','pink','leave'],mstat:['▦','حالة تايم شيت الشهر','green','time'],pend:['✓','بانتظار الموافقة','pink','approvals']};
+const WIDGET_DEFAULT=['hours','ot','annual','pend'];
+
+/* ================= الحالة ================= */
+let dev={};try{dev=JSON.parse(localStorage.getItem(LS_DEV))||{}}catch{}
+const saveDev=()=>localStorage.setItem(LS_DEV,JSON.stringify(dev));
+const apiKey=()=>API_KEY_DEFAULT||dev.apiKey||'';
+let db=null,me='',myName='',tok={v:'',exp:0},loadError='';
+let ui={page:'home',month:today().slice(0,7),view:''};
+let syncSt={state:'idle',msg:''},timer=null,rev=0,syncing=false,again=false,tmpLogo=null;
+
+/* ================= نموذج البيانات والدمج ================= */
+function newDb(email,name){const t=Date.now();return normalize({v:3,developer:email,settings:{u:t},people:[{id:email,email,name:name||email,title:'Developer',role:'developer',monthly:160,annual:30,start:today(),carry:0,openingOT:0,active:true,widgets:WIDGET_DEFAULT.slice(),u:t}],entries:[],months:[],requests:[]})}
+function normalize(x){
+  if(!x||typeof x!=='object'||!Array.isArray(x.people)||!x.developer)throw Error('ملف البيانات غير صالح أو ليس ملف AFS Timesheet');
+  for(const k of ['people','entries','months','requests'])if(!Array.isArray(x[k]))x[k]=[];
+  const s=x.settings=Object.assign({u:0},x.settings||{});
+  s.brand=Object.assign({name:'AFS Timesheet',logo:'',color:'#103c47'},s.brand||{});
+  s.perms=s.perms||{};s.perms.admin=Object.assign({},ADMIN_DEFAULT,s.perms.admin||{});
+  s.defaults=Object.assign({monthly:160,annual:30,daily:8},s.defaults||{});
+  if(!Array.isArray(s.holidays))s.holidays=[];
+  return x}
+function mergeList(a,b){const m=new Map();for(const x of [...(b||[]),...(a||[])]){const o=m.get(x.id);if(!o||(x.u||0)>(o.u||0))m.set(x.id,x)}return [...m.values()]}
+function merge(a,b){ // a=محلي ، b=بعيد : الأحدث لكل سجل يفوز
+  const r={v:3,developer:b.developer||a.developer};
+  for(const k of ['people','entries','months','requests'])r[k]=mergeList(a[k],b[k]);
+  r.settings=((a.settings?.u||0)>(b.settings?.u||0))?a.settings:b.settings;
+  return normalize(r)}
+
+/* ================= مساعدات البيانات ================= */
+const act=l=>db[l].filter(x=>!x.del);
+const person=e=>db.people.find(p=>p.id===e&&!p.del);
+const role=()=>person(me)?.role;
+const can=perm=>{const r=role();if(r==='developer')return true;if(r==='admin')return !!db.settings.perms.admin[perm];return false};
+const canOn=(email,perm)=>can(perm)&&(email!==me||role()==='developer');
+const D=()=>+db.settings.defaults.daily||8;
+const nm=e=>person(e)?.name||e;
+const brand=()=>db?db.settings.brand:{name:'AFS Timesheet',logo:'',color:'#103c47'};
+const isOff=s=>[0,6].includes(mkDate(s).getDay())||db.settings.holidays.some(h=>h.date===s);
+const reqDays=r=>rangeDays(r.from,r.to).filter(d=>!isOff(d));
+const entryOf=(e,d)=>db.entries.find(x=>x.id===e+'|'+d&&!x.del);
+function entryHours(en){if(!en||!en.start||!en.end)return 0;const [a,b]=[en.start,en.end].map(t=>{const [h,m]=t.split(':').map(Number);return h*60+m});return Math.max(0,(b-a+(b<a?1440:0)-(+en.break||0))/60)}
+function leaveMap(e){const m={};for(const r of act('requests'))if(r.email===e&&r.status==='approved')for(const d of reqDays(r))m[d]=r.type;return m}
+function monthTotals(e,m){const lm=leaveMap(e);let work=0,paid=0;for(const en of act('entries'))if(en.email===e&&en.date.startsWith(m)&&!lm[en.date])work+=entryHours(en);for(const d in lm)if(d.startsWith(m))paid+=D();return{work,paid,total:work+paid}}
+const mrec=(e,m)=>db.months.find(x=>x.id===e+'|'+m&&!x.del);
+const mstat=(e,m)=>mrec(e,m)?.status||'draft';
+const locked=(e,m)=>['pending','approved'].includes(mstat(e,m));
+const leaveDays=(e,t,st='approved')=>act('requests').filter(r=>r.email===e&&r.type===t&&r.status===st).reduce((n,r)=>n+reqDays(r).length,0);
+function calcStart(e){const ds=[];for(const x of act('entries'))if(x.email===e)ds.push(x.date);for(const r of act('requests'))if(r.email===e&&['pending','approved','proposed'].includes(r.status))ds.push(r.from);ds.sort();return ds[0]||today()}
+// الرصيد الإضافي = الافتتاحي + مجموع (ساعات الأشهر المعتمدة - المطلوب) - أيام التعويض المأخوذة × 8
+function otBalance(e){const p=person(e);let b=+p.openingOT||0;for(const r of act('months'))if(r.email===e&&r.status==='approved')b+=monthTotals(e,r.month).total-(+p.monthly||0);return b-leaveDays(e,'comp')*D()}
+const compAvail=e=>Math.max(0,Math.floor((otBalance(e)-leaveDays(e,'comp','pending')*D())/D()+1e-9));
+// الإجازة السنوية = المرحّل + (الاستحقاق × عدد السنوات التقويمية منذ أقدم إدخال) - المأخوذ المعتمد
+function annualBal(e){const p=person(e),y=Math.max(1,new Date().getFullYear()-(+calcStart(e).slice(0,4))+1);return (+p.carry||0)+(+p.annual||0)*y-leaveDays(e,'annual')}
+const annualAvail=e=>annualBal(e)-leaveDays(e,'annual','pending');
+function sickYear(e){const y=String(new Date().getFullYear());return act('requests').filter(r=>r.email===e&&r.type==='sick'&&r.status==='approved').reduce((n,r)=>n+reqDays(r).filter(d=>d.startsWith(y)).length,0)}
+function leaveOk(e,type,n){if(type==='annual'&&annualBal(e)-n<0)return 'الرصيد السنوي غير كافٍ ('+fmt(annualBal(e))+' يوم)';if(type==='comp'&&otBalance(e)-n*D()<0)return 'رصيد الساعات الإضافية لا يكفي لأيام التعويض';return ''}
+
+/* ================= الحفظ والمزامنة مع Google Drive ================= */
+function put(list,rec){rec.u=Date.now();const a=db[list],i=a.findIndex(x=>x.id===rec.id);if(i<0)a.push(rec);else a[i]=rec;commit()}
+function putSettings(fn){fn(db.settings);db.settings.u=Date.now();commit()}
+function commit(){rev++;try{localStorage.setItem(LS_PENDING,JSON.stringify({fileId:dev.fileId,email:me,db}))}catch{}setSync('dirty');clearTimeout(timer);timer=setTimeout(pushNow,1500)}
+function setSync(state,msg){syncSt={state,msg:msg||''};const b=$('#syncpill');if(!b)return;const t={ok:'✓ تم الحفظ',saving:'… جارٍ الحفظ',dirty:'● غير محفوظ',error:'⚠ تعذّر الحفظ - أعد المحاولة',expired:'⚠ انتهت الجلسة - اضغط للمتابعة',loading:'… جارٍ التحميل',idle:''}[state]||'';b.hidden=!t||!db;b.textContent=t;b.title=msg||''}
+function getToken(interactive){return new Promise((res,rej)=>{
+  if(tok.v&&Date.now()<tok.exp-60000)return res(tok.v);if(!interactive)return res('');
+  if(!window.google?.accounts?.oauth2)return rej(Error('تعذّر تحميل خدمة تسجيل الدخول من Google. تحقق من الاتصال بالإنترنت وأعد المحاولة.'));
+  const c=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPES,hint:dev.email||undefined,prompt:dev.consented?'':'consent',
+    callback:r=>{if(r.error||!r.access_token)return rej(Error('لم يتم تسجيل الدخول: '+(r.error_description||r.error||'')));
+      if(!google.accounts.oauth2.hasGrantedAllScopes(r,DRIVE_SCOPE))return rej(Error('يجب الموافقة على صلاحية الوصول لملفات Google Drive الخاصة بالتطبيق.'));
+      tok={v:r.access_token,exp:Date.now()+(+r.expires_in||3500)*1000};dev.consented=true;saveDev();res(tok.v)},
+    error_callback:e=>rej(Error(e&&e.type==='popup_closed'?'أُغلقت نافذة تسجيل الدخول':'تعذّر فتح نافذة تسجيل الدخول (تأكد من السماح بالنوافذ المنبثقة)'))});
+  c.requestAccessToken()})}
+async function gfetch(url,opt={}){const t=await getToken(false);if(!t){const e=Error('انتهت الجلسة، سجّل الدخول من جديد');e.code='expired';throw e}
+  const r=await fetch(url,{...opt,headers:{Authorization:'Bearer '+t,...(opt.headers||{})}});
+  if(!r.ok){const e=Error('Google Drive '+r.status);e.status=r.status;try{e.message+=': '+(await r.text()).slice(0,140)}catch{}throw e}return r}
+async function pullRemote(){try{const r=await gfetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(dev.fileId)}?alt=media`);return normalize(await r.json())}catch(e){if(e.status===404||e.status===403){e.code='nofile';e.message='الملف غير متاح لحسابك. اطلب من المطوّر مشاركته معك (صلاحية Editor) ثم اخترْه من جديد.'}throw e}}
+async function loadDb(){setSync('loading');loadError='';const remote=await pullRemote();let local=null;
+  try{const p=JSON.parse(localStorage.getItem(LS_PENDING)||'null');if(p&&p.fileId===dev.fileId&&p.email===me)local=normalize(p.db)}catch{}
+  db=local?merge(local,remote):remote;setSync(local?'dirty':'ok');if(local)await pushNow()}
+async function pushNow(){if(!db||!dev.fileId)return;if(syncing){again=true;return}syncing=true;setSync('saving');
+  try{const remote=await pullRemote();db=merge(db,remote);const my=rev;
+    await gfetch(`https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(dev.fileId)}?uploadType=media`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(db)});
+    if(my===rev){localStorage.removeItem(LS_PENDING);setSync('ok')}else setSync('dirty');
+    if(!$('#modalhost').innerHTML)render()}
+  catch(e){setSync(e.code==='expired'?'expired':'error',e.message)}
+  finally{syncing=false;if(again){again=false;clearTimeout(timer);timer=setTimeout(pushNow,500)}}}
+async function manualSync(){try{await getToken(true);await pushNow();if(syncSt.state==='error')alert(syncSt.msg)}catch(e){alert(e.message)}}
+async function refreshQuiet(){if(!db||syncing||syncSt.state==='dirty'||!tok.v||Date.now()>tok.exp-60000||$('#modalhost').innerHTML)return;try{db=merge(db,await pullRemote());render()}catch{}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshQuiet()});
+
+/* ================= تسجيل الدخول وإعداد الملف ================= */
+async function signIn(){try{await getToken(true);
+  const u=await (await gfetch('https://www.googleapis.com/oauth2/v3/userinfo')).json();
+  if(!u.email||u.email_verified===false)throw Error('تعذّر التحقق من بريد حساب Google');
+  me=u.email.toLowerCase();myName=u.name||'';
+  if(dev.email&&dev.email!==me){dev.fileId='';db=null}dev.email=me;saveDev();
+  if(dev.fileId){try{await loadDb()}catch(e){loadError=e.message;if(e.code==='nofile'){dev.fileId='';saveDev()}db=null}}
+  render()}catch(e){alert(e.message)}}
+function signOut(){if(syncSt.state==='dirty'&&!confirm('توجد تغييرات لم تُحفظ بعد على Google Drive. ستبقى على هذا الجهاز وتُدمج عند تسجيل دخولك التالي. متابعة؟'))return;
+  try{if(tok.v&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(tok.v,()=>{})}catch{}
+  tok={v:'',exp:0};me='';db=null;ui.page='home';setSync('idle');render()}
+function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(Error('تعذّر تحميل '+src));document.head.appendChild(s)})}
+async function pickFile(){try{
+  if(!apiKey())return askApiKey();
+  await getToken(true);await loadScript('https://apis.google.com/js/api.js');await new Promise(r=>gapi.load('picker',r));
+  const mine=new google.picker.DocsView().setIncludeFolders(false).setMimeTypes('application/json');
+  const shared=new google.picker.DocsView().setIncludeFolders(false).setOwnedByMe(false).setMimeTypes('application/json');
+  new google.picker.PickerBuilder().setAppId(PROJECT_NUMBER).setOAuthToken(tok.v).setDeveloperKey(apiKey()).setLocale('ar').addView(mine).addView(shared).setTitle('اختر ملف بيانات AFS Timesheet')
+   .setCallback(async d=>{if(d.action!==google.picker.Action.PICKED)return;const f=d.docs[0];dev.fileId=f.id;saveDev();db=null;loadError='';
+     try{await loadDb()}catch(e){loadError=e.message;if(e.code==='nofile'){dev.fileId='';saveDev()}db=null}render()}).build().setVisible(true)
+ }catch(e){alert(e.message)}}
+function askApiKey(){showModal(`<h2>مفتاح Google Picker</h2><p class="muted">لاختيار ملف من Drive يلزم مفتاح API (Browser key) مفعّل عليه Google Picker API ومقيَّد بنطاق موقعك. يُحفظ على هذا الجهاز فقط، أو ضعه في الثابت API_KEY_DEFAULT داخل الكود ليعمل لجميع الموظفين.</p><label class="field">API Key<input id="akey" class="ltr" dir="ltr" value="${esc(dev.apiKey||'')}"></label><button class="btn" onclick="dev.apiKey=$('#akey').value.trim();saveDev();closeModal();pickFile()">حفظ ومتابعة</button>`)}
+async function createFile(){
+  if(!confirm('سيتم إنشاء ملف بيانات جديد على Google Drive الخاص بحسابك ('+me+') وستصبح أنت المطوّر (Super Admin) لهذا الملف.\nلا تفعل ذلك إذا كان المطوّر قد أنشأ الملف مسبقاً - اختر الملف الموجود بدلاً من ذلك. متابعة؟'))return;
+  try{await getToken(true);const d=newDb(me,myName),b='afs'+Date.now();
+    const body=`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name:DATA_NAME,mimeType:'application/json'})}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(d)}\r\n--${b}--`;
+    const r=await gfetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body});
+    dev.fileId=(await r.json()).id;saveDev();db=d;setSync('ok');render();alert('تم إنشاء الملف "'+DATA_NAME+'" في Google Drive.\nشاركه الآن مع بريد كل موظف بصلاحية Editor.')}
+  catch(e){alert(e.message)}}
+
+/* ================= الهوية والعرض العام ================= */
+function lighten(hex){const n=parseInt(hex.slice(1),16);const f=c=>Math.round(c+(255-c)*.28);return '#'+[(n>>16)&255,(n>>8)&255,n&255].map(f).map(v=>pad(v.toString(16))).join('')}
+function logoHtml(cls=''){const b=brand();return b.logo?`<img class="logo" src="${b.logo}" alt="">`:`<span class="logo">⏱</span>`}
+function applyBrand(){const b=brand(),c=/^#[0-9a-f]{6}$/i.test(b.color)?b.color:'#103c47';
+  document.documentElement.style.setProperty('--brand',c);document.documentElement.style.setProperty('--brand2',lighten(c));
+  $('#themecolor').content=c;document.title=b.name;$('#bname').textContent=b.name;$('#logo').innerHTML=logoHtml();
+  if(b.logo){$('#favicon').href=b.logo;$('#favicon').type='image/png';$('#touchicon').href=b.logo}
+  $('#who').textContent=me?(person(me)?`${person(me).name} • ${ROLE_LABEL[person(me).role]}`:me):'AFS • WORKSPACE';
+  $('#foot').textContent=b.name+' • v3'}
+function showModal(html){$('#modalhost').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="spread"><span class="muted">${esc(brand().name)}</span><button class="btn secondary small" onclick="closeModal()">إغلاق ✕</button></div>${html}</div></div>`}
+function closeModal(){$('#modalhost').innerHTML=''}
+function go(p){ui.page=p;render();scrollTo({top:0})}
+
+/* ================= الشاشات ================= */
+function render(){
+  applyBrand();const app=$('#app'),nav=$('#nav');
+  if(!me){nav.innerHTML='';app.innerHTML=loginView();return}
+  if(!dev.fileId){nav.innerHTML='';app.innerHTML=setupView();return}
+  if(!db){nav.innerHTML='';app.innerHTML=loadErrView();return}
+  const p=person(me);if(!p||p.active===false){nav.innerHTML='';app.innerHTML=deniedView();return}
+  setSync(syncSt.state,syncSt.msg);drawNav();app.innerHTML=({home:homeView,time:timeView,leave:leaveView,approvals:approvalsView,settings:settingsView})[ui.page]()}
+function drawNav(){const n=pendingForMe().total;const a=[['home','⌂','الرئيسية'],['time','▦','التايم شيت'],['leave','☀','الإجازات'],['approvals','✓','الموافقات'],['settings','⚙','الإعدادات']];
+  $('#nav').innerHTML=a.map(([k,i,t])=>`<button class="${ui.page===k?'active':''}" onclick="go('${k}')"><span>${i}</span>${t}${k==='approvals'&&n?`<i>${n}</i>`:''}</button>`).join('')}
+function loginView(){return `<div class="card center section"><div class="biglogo">${logoHtml()}</div><h2>${esc(brand().name)}</h2>
+  <p class="muted">سجّل الدخول بحساب Google (Gmail) الخاص بك. الدخول متاح فقط للبريد الذي أضافه المسؤول.</p>
+  <button class="btn block" onclick="signIn()">تسجيل الدخول بحساب Google</button>
+  ${dev.email?`<p class="muted">آخر حساب على هذا الجهاز: <span dir="ltr">${esc(dev.email)}</span></p>`:''}</div>`}
+function setupView(){return `<div class="card section"><h2>اختيار ملف البيانات</h2><p class="muted">الحساب: <span dir="ltr">${esc(me)}</span></p>
+  <p>جميع البيانات تُحفظ في ملف واحد على Google Drive يحدده المطوّر.</p>
+  <div class="item"><strong>موظف / Admin</strong><small>اختر الملف الذي شاركه المطوّر معك (من «تمت مشاركته معي»).</small><p><button class="btn" onclick="pickFile()">اختيار ملف البيانات</button></p></div>
+  <div class="item"><strong>المطوّر - أول إعداد فقط</strong><small>إنشاء ملف بيانات جديد، وتصبح أنت Super Admin.</small><p><button class="btn secondary" onclick="createFile()">إنشاء ملف جديد</button></p></div>
+  ${loadError?`<div class="notice red">${esc(loadError)}</div>`:''}<p><button class="btn danger small" onclick="signOut()">تسجيل الخروج</button></p></div>`}
+function loadErrView(){return `<div class="card section center"><h2>تعذّر تحميل البيانات</h2><p class="muted">${esc(loadError||'تعذّر الاتصال بملف البيانات')}</p><div class="row" style="justify-content:center"><button class="btn" onclick="retryLoad()">إعادة المحاولة</button><button class="btn secondary" onclick="dev.fileId='';saveDev();render()">اختيار ملف آخر</button><button class="btn danger" onclick="signOut()">خروج</button></div></div>`}
+async function retryLoad(){try{await getToken(true);await loadDb()}catch(e){loadError=e.message;if(e.code==='nofile'){dev.fileId='';saveDev()}db=null}render()}
+function deniedView(){return `<div class="card section center"><h2>غير مصرّح</h2><p>الحساب <span dir="ltr">${esc(me)}</span> غير مضاف إلى النظام أو تم إيقافه.</p><p class="muted">تواصل مع المطوّر/المسؤول لإضافة بريدك.</p><button class="btn danger" onclick="signOut()">تسجيل الخروج</button></div>`}
+
+/* ---- الرئيسية ---- */
+function pendingForMe(){const r={months:[],reqs:[]};if(!db||!person(me))return {...r,total:0};
+  if(can('approveTime'))r.months=act('months').filter(x=>x.status==='pending'&&canOn(x.email,'approveTime'));
+  if(can('approveLeave'))r.reqs=act('requests').filter(x=>x.status==='pending'&&canOn(x.email,'approveLeave'));
+  return {...r,total:r.months.length+r.reqs.length}}
+function myPendingCount(){return act('months').filter(x=>x.email===me&&x.status==='pending').length+act('requests').filter(x=>x.email===me&&['pending','proposed'].includes(x.status)).length}
+function widgetVal(k){const m=today().slice(0,7),p=person(me);
+  switch(k){case 'hours':return fmt(monthTotals(me,m).total)+' / '+fmt(p.monthly);case 'ot':return fmt(otBalance(me))+' س';case 'annual':return fmt(annualBal(me))+' يوم';
+   case 'comp':return compAvail(me)+' يوم';case 'sick':return fmt(sickYear(me))+' يوم';case 'mstat':return M_LABEL[mstat(me,m)];
+   case 'pend':return fmt(can('approveTime')||can('approveLeave')?pendingForMe().total:myPendingCount())}}
+function homeView(){const p=person(me),m=today().slice(0,7),t=monthTotals(me,m),en=entryOf(me,today());
+  const ws=(Array.isArray(p.widgets)?p.widgets:WIDGET_DEFAULT).filter(k=>WIDGETS[k]);
+  return `<button class="quick section" onclick="openQuick()"><span class="qi">⏱</span><span><b>تايم شيت سريع</b><small>${en?`اليوم: ${esc(en.start)} ← ${esc(en.end)} • ${fmt(entryHours(en))} ساعة`:'سجّل وقت الحضور والمغادرة لليوم'}</small></span></button>
+  <div class="pagehead"><div><h2>الرئيسية</h2><span class="muted">${esc(monthName(m))}</span></div><button class="btn secondary small" onclick="editWidgets()">تخصيص البانرات</button></div>
+  <div class="grid stats">${ws.map(k=>{const [ic,l,c,pg]=WIDGETS[k];return `<button class="card banner ${c}" onclick="go('${pg}')"><span class="icon">${ic}</span><span class="num">${esc(widgetVal(k))}</span><small>${l}</small></button>`}).join('')||'<div class="empty">لا توجد بانرات</div>'}</div>
+  <section class="card section"><div class="spread"><b>تقدم ساعات الشهر</b><span class="muted">${fmt(t.total)} من ${fmt(p.monthly)} ساعة</span></div><div class="chart" style="margin-top:10px"><b style="width:${Math.min(100,t.total/(p.monthly||1)*100)}%"></b></div></section>
+  ${can('approveTime')||can('approveLeave')?'':''}`}
+function openQuick(){const d=today(),m=d.slice(0,7),en=entryOf(me,d);
+  if(locked(me,m))return alert('تايم شيت هذا الشهر مُرسَل أو معتمد ولا يمكن تعديله.');
+  if(leaveMap(me)[d])return alert('اليوم مسجّل كإجازة معتمدة.');
+  showModal(`<h2>تايم شيت سريع</h2><p class="muted">${d}</p><div class="formgrid"><label class="field">وقت الحضور<input type="time" id="qs" value="${esc(en?.start||'08:00')}"></label><label class="field">وقت المغادرة<input type="time" id="qe" value="${esc(en?.end||'16:30')}"></label></div><label class="field">الاستراحة (دقائق)<input type="number" id="qb" min="0" max="600" value="${en?.break??30}"></label><button class="btn block" onclick="saveQuick()">حفظ</button>`)}
+function saveQuick(){const err=writeEntry(today(),$('#qs').value,$('#qe').value,+$('#qb').value,entryOf(me,today())?.note||'');if(err)return alert(err);closeModal();render()}
+function editWidgets(){const p=person(me);const cur=(Array.isArray(p.widgets)?p.widgets:WIDGET_DEFAULT).filter(k=>WIDGETS[k]);const order=[...cur,...Object.keys(WIDGETS).filter(k=>!cur.includes(k))];
+  window._wo=order;window._wc=new Set(cur);drawWidgetModal()}
+function drawWidgetModal(){showModal(`<h2>تخصيص البانرات</h2><p class="muted">فعّل البانر أو أخفِه، وحرّكه للأعلى أو للأسفل.</p>${window._wo.map((k,i)=>`<div class="chk"><input type="checkbox" ${window._wc.has(k)?'checked':''} onchange="toggleW('${k}',this.checked)"><span style="flex:1">${WIDGETS[k][1]}</span><button class="btn secondary small" onclick="moveW(${i},-1)">▲</button><button class="btn secondary small" onclick="moveW(${i},1)">▼</button></div>`).join('')}<button class="btn block" onclick="saveWidgets()">حفظ</button>`)}
+function toggleW(k,v){v?window._wc.add(k):window._wc.delete(k)}
+function moveW(i,d){const a=window._wo,j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];drawWidgetModal()}
+function saveWidgets(){const p={...person(me)};p.widgets=window._wo.filter(k=>window._wc.has(k));put('people',p);closeModal();render()}
+
+/* ---- التايم شيت ---- */
+function writeEntry(d,start,end,brk,note){const m=d.slice(0,7),p=person(me);
+  if(!start||!end)return 'أدخل وقت الحضور والمغادرة';if(!(brk>=0&&brk<=600))return 'الاستراحة غير صالحة';
+  if(d>today())return 'لا يمكن تسجيل دوام لتاريخ مستقبلي';if(p.start&&d<p.start)return 'التاريخ قبل تاريخ المباشرة ('+p.start+')';
+  if(locked(me,m))return 'الشهر مُرسَل أو معتمد ولا يمكن تعديله';if(leaveMap(me)[d])return 'اليوم مسجّل كإجازة معتمدة';
+  const en={id:me+'|'+d,email:me,date:d,start,end,break:brk,note:note||''},h=entryHours(en);if(h<=0||h>24)return 'ساعات الدوام غير صالحة';put('entries',en);return ''}
+function timeView(){let e=ui.view||me;if(e!==me&&(!can('viewAll')||!person(e)))e=ui.view=me;const own=e===me,m=ui.month,p=person(e),lm=leaveMap(e),st=mstat(e,m),rec=mrec(e,m),t=monthTotals(e,m);
+  const [y,mo]=m.split('-').map(Number),count=new Date(y,mo,0).getDate(),off=(new Date(y,mo-1,1).getDay()+1)%7;
+  let h=['س','ح','ن','ث','ر','خ','ج'].map(x=>`<div class="dow">${x}</div>`).join('')+'<div></div>'.repeat(off);
+  for(let n=1;n<=count;n++){const d=`${m}-${pad(n)}`,en=entryOf(e,d),l=lm[d];const cls=l?(l==='sick'?'sick':l==='comp'?'comp':'leave'):en?'work':isOff(d)?'off':'';const sub=l?T_LABEL[l]:en?fmt(entryHours(en))+' س':'';
+    h+=`<button class="day ${cls} ${d===today()?'today':''}" onclick="openDay('${d}')"><span class="date">${n}</span><span class="sub">${sub}</span></button>`}
+  const diff=t.total-(+p.monthly||0);
+  return `<div class="pagehead"><h2>التايم شيت</h2>${own&&!locked(me,m)?'<button class="btn small" onclick="openQuick()">+ اليوم</button>':''}</div>
+  ${can('viewAll')?`<label class="field">عرض تايم شيت<select onchange="ui.view=this.value==='${esc(me)}'?'':this.value;render()">${act('people').map(x=>`<option value="${esc(x.id)}" ${x.id===e?'selected':''}>${esc(x.name)}${x.id===me?' (أنا)':''}</option>`).join('')}</select></label>`:''}
+  <div class="card"><div class="spread"><button class="btn secondary small" onclick="shiftMonth(-1)">❯</button><b>${esc(monthName(m))}</b><button class="btn secondary small" onclick="shiftMonth(1)">❮</button></div>
+  <div class="spread" style="margin:12px 0"><span class="pill ${pcls(st)}">${M_LABEL[st]}</span>${rec?.note?`<small class="muted">${esc(rec.note)}</small>`:''}</div>
+  <div class="cal">${h}</div><div class="row" style="margin-top:12px"><span class="pill ok">دوام</span><span class="pill wait">إجازة</span><span class="pill no">مرضية</span><span class="pill">عطلة</span></div></div>
+  <section class="card section"><div class="spread"><b>ساعات الشهر</b><b>${fmt(t.total)} / ${fmt(p.monthly)}</b></div><p class="muted">دوام ${fmt(t.work)} س + إجازات مدفوعة ${fmt(t.paid)} س • الفرق ${diff>=0?'+':''}${fmt(diff)} س</p>
+  <div class="row">${own&&!locked(me,m)?`<button class="btn secondary" onclick="openBulk()">إدخال الشهر كجدول</button><button class="btn" onclick="submitMonth('${m}')">إرسال للموافقة</button>`:''}${!own||locked(me,m)?`<button class="btn secondary" onclick="reviewMonth('${esc(e)}','${m}')">عرض التفاصيل</button>`:''}<button class="btn secondary" onclick="exportCSV('${esc(e)}','${m}')">تصدير CSV</button></div></section>`}
+function shiftMonth(n){const [y,m]=ui.month.split('-').map(Number),d=new Date(y,m-1+n,1);ui.month=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;render()}
+function openDay(d){const e=ui.view||me;if(e!==me)return reviewMonth(e,d.slice(0,7));const m=d.slice(0,7);
+  if(locked(me,m))return alert('تايم شيت هذا الشهر مُرسَل أو معتمد. اطلب من المسؤول إعادة فتحه إذا لزم التعديل.');
+  if(leaveMap(me)[d])return alert('هذا اليوم مسجّل كإجازة ('+T_LABEL[leaveMap(me)[d]]+').');
+  const en=entryOf(me,d);showModal(`<h2>دوام ${d}</h2>${isOff(d)?'<div class="notice">هذا اليوم عطلة (نهاية أسبوع/رسمية). ما تسجّله يُحتسب ساعات إضافية.</div>':''}
+  <div class="formgrid"><label class="field">وقت الحضور<input type="time" id="ds" value="${esc(en?.start||'08:00')}"></label><label class="field">وقت المغادرة<input type="time" id="de" value="${esc(en?.end||'16:30')}"></label></div>
+  <label class="field">الاستراحة (دقائق)<input type="number" id="db" min="0" max="600" value="${en?.break??30}"></label><label class="field">ملاحظات<textarea id="dn">${esc(en?.note||'')}</textarea></label>
+  <div class="row"><button class="btn" onclick="saveDay('${d}')">حفظ</button>${en?`<button class="btn danger" onclick="delDay('${d}')">حذف اليوم</button>`:''}</div>`)}
+function saveDay(d){const err=writeEntry(d,$('#ds').value,$('#de').value,+$('#db').value,$('#dn').value);if(err)return alert(err);closeModal();render()}
+function delDay(d){if(locked(me,d.slice(0,7)))return;if(!confirm('حذف دوام هذا اليوم؟'))return;const en=entryOf(me,d);if(en){en.del=true;put('entries',en)}closeModal();render()}
+function openBulk(){const m=ui.month,p=person(me),lm=leaveMap(me),days=rangeDays(m+'-01',monthEnd(m)).filter(d=>d<=today()&&(!p.start||d>=p.start)&&!lm[d]);
+  if(!days.length)return alert('لا توجد أيام قابلة للإدخال في هذا الشهر.');
+  const rows=days.map(d=>{const en=entryOf(me,d);return `<tr data-d="${d}"><td><input type="checkbox" class="bx" ${en?'checked':''}></td><td>${d.slice(8)}${isOff(d)?' <small class="muted">(عطلة)</small>':''}</td><td><input type="time" class="bs" value="${esc(en?.start||'08:00')}"></td><td><input type="time" class="be" value="${esc(en?.end||'16:30')}"></td><td><input type="number" class="bb" min="0" max="600" value="${en?.break??30}"></td></tr>`}).join('');
+  showModal(`<h2>إدخال ${esc(monthName(m))} كجدول</h2><p class="muted">حدّد الأيام المراد تسجيلها. الأيام غير المحددة لا تتغير (للحذف استخدم نافذة اليوم).</p>
+  <div class="row"><button class="btn secondary small" onclick="bulkWorkdays()">تحديد أيام العمل</button><button class="btn secondary small" onclick="bulkApplyAll()">تطبيق أول سطر على المحدد</button></div>
+  <div style="overflow:auto"><table><thead><tr><th></th><th>اليوم</th><th>حضور</th><th>مغادرة</th><th>راحة</th></tr></thead><tbody id="bt">${rows}</tbody></table></div><button class="btn block" style="margin-top:12px" onclick="saveBulk()">حفظ الأيام المحددة</button>`)}
+function bulkWorkdays(){document.querySelectorAll('#bt tr').forEach(tr=>{tr.querySelector('.bx').checked=!isOff(tr.dataset.d)})}
+function bulkApplyAll(){const f=document.querySelector('#bt tr');const [s,e,b]=[f.querySelector('.bs').value,f.querySelector('.be').value,f.querySelector('.bb').value];document.querySelectorAll('#bt tr').forEach(tr=>{if(tr.querySelector('.bx').checked){tr.querySelector('.bs').value=s;tr.querySelector('.be').value=e;tr.querySelector('.bb').value=b}})}
+function saveBulk(){const rows=[...document.querySelectorAll('#bt tr')].filter(tr=>tr.querySelector('.bx').checked);
+  for(const tr of rows){const en={start:tr.querySelector('.bs').value,end:tr.querySelector('.be').value,break:+tr.querySelector('.bb').value};const h=entryHours(en);if(!en.start||!en.end||h<=0||h>24||!(en.break>=0))return alert('راجع يوم '+tr.dataset.d)}
+  for(const tr of rows){const d=tr.dataset.d,old=entryOf(me,d);const err=writeEntry(d,tr.querySelector('.bs').value,tr.querySelector('.be').value,+tr.querySelector('.bb').value,old?.note||'');if(err)return alert(d+': '+err)}closeModal();render()}
+function submitMonth(m){const t=monthTotals(me,m),p=person(me);if(t.total<=0)return alert('لا توجد أيام مسجّلة في هذا الشهر.');if(m>today().slice(0,7))return alert('لا يمكن إرسال شهر مستقبلي.');
+  if(!confirm(`إرسال تايم شيت ${monthName(m)} للموافقة؟\nالساعات: ${fmt(t.total)} من ${fmt(p.monthly)}\nلن تستطيع التعديل بعد الإرسال.`))return;
+  put('months',{id:me+'|'+m,email:me,month:m,status:'pending',note:'',by:'',at:new Date().toISOString()});render()}
+function exportCSV(e,m){const rows=[['date','employee','start','end','break_min','hours','note']];for(const d of rangeDays(m+'-01',monthEnd(m))){const en=entryOf(e,d);if(en)rows.push([d,nm(e),en.start,en.end,en.break,entryHours(en).toFixed(2),en.note])}
+  const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n');download(csv,`timesheet-${m}.csv`,'text/csv;charset=utf-8')}
+function download(c,n,t){const u=URL.createObjectURL(new Blob([c],{type:t})),a=document.createElement('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function reviewMonth(e,m){const p=person(e),lm=leaveMap(e),t=monthTotals(e,m),rec=mrec(e,m),st=mstat(e,m);
+  const rows=rangeDays(m+'-01',monthEnd(m)).map(d=>{const en=entryOf(e,d);if(lm[d])return `<tr><td>${d.slice(8)}</td><td colspan="3">إجازة ${T_LABEL[lm[d]]}</td><td>${fmt(D())}</td></tr>`;if(en)return `<tr><td>${d.slice(8)}</td><td>${esc(en.start)}</td><td>${esc(en.end)}</td><td>${en.break||0}</td><td>${fmt(entryHours(en))}</td></tr>${en.note?`<tr><td></td><td colspan="4"><small class="muted">${esc(en.note)}</small></td></tr>`:''}`;return ''}).join('');
+  showModal(`<h2>${esc(p.name)} - ${esc(monthName(m))}</h2><div class="spread"><span class="pill ${pcls(st)}">${M_LABEL[st]}</span><b>${fmt(t.total)} / ${fmt(p.monthly)} ساعة</b></div>
+  <div style="overflow:auto"><table><thead><tr><th>يوم</th><th>حضور</th><th>مغادرة</th><th>راحة</th><th>ساعات</th></tr></thead><tbody>${rows||'<tr><td colspan="5" class="empty">لا توجد أيام</td></tr>'}</tbody></table></div>
+  ${rec?.note?`<p class="muted">ملاحظة: ${esc(rec.note)}</p>`:''}
+  <div class="row" style="margin-top:14px">${st==='pending'&&canOn(e,'approveTime')?`<button class="btn" onclick="decideMonth('${esc(e)}','${m}','approved')">اعتماد</button><button class="btn danger" onclick="decideMonth('${esc(e)}','${m}','rejected')">رفض</button>`:''}${st==='approved'&&canOn(e,'approveTime')?`<button class="btn secondary" onclick="decideMonth('${esc(e)}','${m}','reopen')">إعادة فتح الشهر</button>`:''}</div>`)}
+function decideMonth(e,m,act_){const r=mrec(e,m);if(!r||!canOn(e,'approveTime'))return;let note='';
+  if(act_==='rejected'){note=prompt('سبب الرفض / ملاحظات للموظف:','');if(note===null)return}
+  if(act_==='reopen'){note='أُعيد فتح الشهر للتعديل';if(!confirm('سيعود الشهر إلى مسودة وتتغير الأرصدة المحسوبة منه. متابعة؟'))return}
+  const status=act_==='approved'?'approved':act_==='rejected'?'rejected':'draft';
+  put('months',{...r,status,note,by:me,at:new Date().toISOString()});closeModal();render()}
+
+/* ---- الإجازات ---- */
+function leaveView(){const reqs=act('requests').filter(r=>r.email===me).sort((a,b)=>b.created.localeCompare(a.created));
+  return `<div class="pagehead"><h2>الإجازات</h2><button class="btn small" onclick="openLeave()">+ طلب إجازة</button></div>
+  <div class="grid"><div class="card"><span class="muted">☀ السنوية المتبقية</span><h2>${fmt(annualBal(me))} يوم</h2><small class="muted">${leaveDays(me,'annual','pending')?`منها محجوز لطلبات معلّقة: ${leaveDays(me,'annual','pending')}`:''}</small></div>
+  <div class="card"><span class="muted">⇄ تعويضية متاحة</span><h2>${compAvail(me)} يوم</h2><small class="muted">رصيد الساعات الإضافية: ${fmt(otBalance(me))} س</small></div>
+  <div class="card"><span class="muted">✚ مرضية هذا العام</span><h2>${fmt(sickYear(me))} يوم</h2></div></div>
+  <div class="card section"><b>أنواع الإجازات</b><div class="item"><strong>☀ سنوية مدفوعة</strong><small>تُحتسب ${fmt(D())} ساعات مدفوعة لكل يوم عمل، وتُخصم من الرصيد السنوي.</small></div>
+  <div class="item"><strong>⇄ تعويضية</strong><small>كل ${fmt(D())} ساعات إضافية معتمدة (تراكمية) = يوم تعويضي مدفوع.</small></div>
+  <div class="item"><strong>✚ مرضية</strong><small>تُسجَّل ولا تُخصم من السنوية، وتُحتسب ${fmt(D())} ساعات. أرفق التفاصيل في الملاحظات.</small></div></div>
+  <div class="card section"><b>طلباتي</b>${reqs.length?reqs.map(r=>reqItem(r,true)).join(''):'<div class="empty">لا توجد طلبات بعد</div>'}</div>`}
+function reqItem(r,mine){return `<div class="item"><div class="spread"><strong>${mine?'':esc(nm(r.email))+' • '}${T_LABEL[r.type]}</strong><span class="pill ${pcls(r.status)}">${R_LABEL[r.status]}</span></div>
+  <small>${r.from} ← ${r.to} • ${reqDays(r).length} أيام عمل</small>${r.note?`<p class="muted">${esc(r.note)}</p>`:''}${r.status==='proposed'?`<p class="muted">الموعد المقترح: ${r.propFrom} ← ${r.propTo}</p>`:''}${r.review?`<p class="muted">تعليق المسؤول: ${esc(r.review)}</p>`:''}
+  ${mine&&r.status==='proposed'?`<div class="row"><button class="btn small" onclick="acceptProp('${r.id}')">قبول الموعد المقترح</button><button class="btn danger small" onclick="cancelReq('${r.id}')">رفض وإلغاء</button></div>`:''}
+  ${mine&&r.status==='pending'?`<button class="btn danger small" onclick="cancelReq('${r.id}')">إلغاء الطلب</button>`:''}</div>`}
+function openLeave(){const t=today();showModal(`<h2>طلب إجازة</h2><label class="field">النوع<select id="lt"><option value="annual">سنوية مدفوعة</option><option value="comp">تعويضية</option><option value="sick">مرضية</option></select></label>
+  <div class="formgrid"><label class="field">من<input type="date" id="lf" value="${t}"></label><label class="field">إلى<input type="date" id="lto" value="${t}"></label></div>
+  <label class="field">ملاحظات<textarea id="ln"></textarea></label><div class="notice">تُستثنى عطلة نهاية الأسبوع (السبت والأحد) والعطل الرسمية المضافة في الإعدادات. يُرسل الطلب إلى المسؤول للموافقة.</div><p><button class="btn block" onclick="sendLeave()">إرسال للموافقة</button></p>`)}
+function sendLeave(){const p=person(me),type=$('#lt').value,from=$('#lf').value,to=$('#lto').value,note=$('#ln').value.trim();
+  if(!from||!to||from>to)return alert('تحقق من الفترة');if(rangeDays(from,to).length>366)return alert('الحد الأقصى للطلب سنة');
+  const days=reqDays({from,to});if(!days.length)return alert('الفترة لا تتضمن أيام عمل');if(p.start&&from<p.start)return alert('الفترة قبل تاريخ المباشرة ('+p.start+')');
+  if(type==='annual'&&days.length>annualAvail(me))return alert('الرصيد السنوي المتاح ('+fmt(annualAvail(me))+' يوم) لا يكفي');
+  if(type==='comp'&&days.length>compAvail(me))return alert('الأيام التعويضية المتاحة ('+compAvail(me)+') لا تكفي');
+  const set=new Set(days);if(act('requests').some(r=>r.email===me&&['pending','approved','proposed'].includes(r.status)&&reqDays(r).some(d=>set.has(d))))return alert('توجد إجازة متداخلة مع هذه الفترة');
+  put('requests',{id:uid(),email:me,type,from,to,note,status:'pending',review:'',created:new Date().toISOString()});closeModal();render()}
+function cancelReq(id){const r=db.requests.find(x=>x.id===id);if(!r||r.email!==me||!['pending','proposed'].includes(r.status))return;if(!confirm('إلغاء هذا الطلب؟'))return;put('requests',{...r,status:'cancelled'});render()}
+function acceptProp(id){const r=db.requests.find(x=>x.id===id);if(!r||r.email!==me||r.status!=='proposed')return;const n={...r,from:r.propFrom,to:r.propTo};const days=reqDays(n);if(!days.length)return alert('الفترة المقترحة لا تتضمن أيام عمل');
+  const bad=leaveOk(me,r.type,days.length);if(bad)return alert(bad);put('requests',{...n,status:'approved',review:(r.review?r.review+' - ':'')+'قبل الموظف الموعد المقترح'});render()}
+
+/* ---- الموافقات ---- */
+function approvalsView(){const pm=pendingForMe(),ap=can('approveTime')||can('approveLeave');
+  const myM=act('months').filter(x=>x.email===me).sort((a,b)=>b.month.localeCompare(a.month)).slice(0,8);
+  let h=`<div class="pagehead"><h2>الموافقات</h2>${ap?`<span class="pill wait">${pm.total} معلّقة</span>`:''}</div>`;
+  if(ap){
+    if(can('approveTime'))h+=`<div class="card"><b>تايم شيت بانتظار الاعتماد</b>${pm.months.length?pm.months.map(x=>`<div class="item"><div class="spread"><div><strong>${esc(nm(x.email))}</strong><small>${esc(monthName(x.month))} • ${fmt(monthTotals(x.email,x.month).total)} / ${fmt(person(x.email)?.monthly)} س</small></div><button class="btn small" onclick="reviewMonth('${esc(x.email)}','${x.month}')">مراجعة</button></div></div>`).join(''):'<div class="empty">لا يوجد</div>'}</div>`;
+    if(can('approveLeave'))h+=`<div class="card section"><b>طلبات إجازة بانتظار القرار</b>${pm.reqs.length?pm.reqs.map(r=>reqItem(r,false)+`<div class="row" style="padding-bottom:10px"><button class="btn small" onclick="decideReq('${r.id}','approved')">موافقة</button><button class="btn danger small" onclick="decideReq('${r.id}','rejected')">رفض</button><button class="btn secondary small" onclick="openPropose('${r.id}')">اقتراح موعد آخر</button></div>`).join(''):'<div class="empty">لا يوجد</div>'}</div>`;
+    const hist=act('requests').filter(r=>['approved','rejected'].includes(r.status)&&canOn(r.email,'approveLeave')).sort((a,b)=>b.created.localeCompare(a.created)).slice(0,10);
+    if(hist.length)h+=`<div class="card section"><b>آخر القرارات</b>${hist.map(r=>reqItem(r,false)+(r.status==='approved'?`<button class="btn danger small" onclick="revokeReq('${r.id}')">إلغاء الاعتماد</button>`:'')).join('')}</div>`}
+  h+=`<div class="card section"><b>حالة تايم شيتاتي</b>${myM.length?myM.map(x=>`<div class="item"><div class="spread"><strong>${esc(monthName(x.month))}</strong><span class="pill ${pcls(x.status)}">${M_LABEL[x.status]}</span></div>${x.note?`<small>${esc(x.note)}</small>`:''}</div>`).join(''):'<div class="empty">لم تُرسل أي شهر بعد</div>'}</div>`;
+  return h}
+function decideReq(id,st){const r=db.requests.find(x=>x.id===id);if(!r||!canOn(r.email,'approveLeave')||r.status!=='pending')return;
+  if(st==='approved'){const bad=leaveOk(r.email,r.type,reqDays(r).length);if(bad)return alert(bad)}
+  const c=prompt('ملاحظة للموظف (اختياري):','');if(c===null)return;put('requests',{...r,status:st,review:c,by:me});render()}
+function revokeReq(id){const r=db.requests.find(x=>x.id===id);if(!r||!canOn(r.email,'approveLeave'))return;if(!confirm('إلغاء اعتماد هذه الإجازة؟ ستعود الأرصدة.'))return;put('requests',{...r,status:'cancelled',review:'أُلغي الاعتماد'});render()}
+function openPropose(id){const r=db.requests.find(x=>x.id===id);if(!r)return;showModal(`<h2>اقتراح موعد بديل</h2><div class="formgrid"><label class="field">من<input type="date" id="pf" value="${r.from}"></label><label class="field">إلى<input type="date" id="pt" value="${r.to}"></label></div><label class="field">تعليق<textarea id="pc"></textarea></label><button class="btn block" onclick="saveProp('${id}')">إرسال الاقتراح</button>`)}
+function saveProp(id){const r=db.requests.find(x=>x.id===id);const a=$('#pf').value,b=$('#pt').value;if(!r||!canOn(r.email,'approveLeave')||!a||!b||a>b)return alert('الفترة غير صالحة');put('requests',{...r,status:'proposed',propFrom:a,propTo:b,review:$('#pc').value,by:me});closeModal();render()}
+
+/* ---- الإعدادات ---- */
+function settingsView(){const p=person(me),dv=role()==='developer';let h=`<div class="pagehead"><h2>الإعدادات</h2><span class="pill">${ROLE_LABEL[p.role]}</span></div>
+  <div class="card"><b>حسابي</b><p class="muted"><span dir="ltr">${esc(me)}</span><br>${esc(p.title||'')} • ساعات شهرية ${fmt(p.monthly)} • سنوية ${fmt(p.annual)} يوم • مباشرة ${esc(p.start||'-')}</p><button class="btn danger small" onclick="signOut()">تسجيل الخروج</button></div>
+  <div class="card section"><b>ملف البيانات (Google Drive)</b><p class="muted">${syncSt.state==='ok'?'متصل ومحفوظ':'الحالة: '+esc(syncSt.state)}${dev.fileId?' • معرّف الملف …'+esc(dev.fileId.slice(-6)):''}</p><div class="row"><button class="btn secondary" onclick="manualSync()">مزامنة الآن</button>${dv?`<button class="btn secondary" onclick="changeFile()">تغيير ملف البيانات</button>`:''}</div>${dv?'<p class="muted">يحدد المطوّر الملف، ويشاركه من Google Drive مع بريد كل موظف (Editor)، ثم يختاره كل موظف مرة واحدة.</p>':''}</div>`;
+  if(can('manageUsers'))h+=`<div class="card section"><div class="spread"><b>الأشخاص</b><button class="btn small" onclick="openPerson('')">+ إضافة</button></div>${db.people.filter(x=>!x.del).map(x=>`<div class="item"><div class="spread"><div><strong>${esc(x.name)} ${x.active===false?'<span class="pill no">موقوف</span>':''}</strong><small>${esc(x.title||'')} • <span dir="ltr">${esc(x.email)}</span><br>${ROLE_LABEL[x.role]} • ${fmt(x.monthly)} س/شهر • ${fmt(x.annual)} يوم/سنة</small></div>${x.role==='developer'&&!dv?'':`<button class="btn secondary small" onclick="openPerson('${esc(x.id)}')">تعديل</button>`}</div></div>`).join('')}</div>`;
+  if(can('editSettings')){const s=db.settings;h+=`<div class="card section"><b>القواعد والعطل الرسمية</b><div class="formgrid"><label class="field">ساعات اليوم المدفوع<input id="sd" type="number" step="0.5" min="1" value="${s.defaults.daily}"></label><label class="field">الساعات الشهرية الافتراضية للموظف الجديد<input id="sm" type="number" min="1" value="${s.defaults.monthly}"></label><label class="field">الإجازة السنوية الافتراضية (أيام)<input id="sa" type="number" min="0" step="0.5" value="${s.defaults.annual}"></label></div><button class="btn small" onclick="saveRules()">حفظ القواعد</button>
+   <p><b>العطل الرسمية</b></p>${s.holidays.sort((a,b)=>a.date.localeCompare(b.date)).map((x,i)=>`<div class="spread item"><span>${x.date} - ${esc(x.name)}</span><button class="btn danger small" onclick="delHoliday(${i})">حذف</button></div>`).join('')||'<p class="muted">لا توجد عطل مضافة (تُستثنى السبت والأحد فقط).</p>'}
+   <div class="formgrid"><label class="field">التاريخ<input type="date" id="hd"></label><label class="field">الاسم<input id="hn"></label></div><button class="btn secondary small" onclick="addHoliday()">+ إضافة عطلة</button></div>`}
+  if(can('editBrand'))h+=`<div class="card section"><b>هوية التطبيق</b><div class="row" style="margin:10px 0">${logoHtml()}<span>${esc(brand().name)}</span></div><button class="btn secondary" onclick="openBrand()">تغيير الشعار والاسم واللون</button></div>`;
+  if(dv){h+=`<div class="card section"><b>صلاحيات Admin</b><p class="muted">المطوّر يملك كل الصلاحيات دائماً. فعّل أو عطّل ما يستطيع الـ Admin فعله:</p>${Object.entries(PERMS).map(([k,l])=>`<label class="chk"><input type="checkbox" ${db.settings.perms.admin[k]?'checked':''} onchange="setPerm('${k}',this.checked)">${l}</label>`).join('')}</div>
+   <div class="card section"><b>نسخة احتياطية</b><button class="btn secondary" onclick="download(JSON.stringify(db,null,2),'afs-timesheet-backup-'+today()+'.json','application/json')">تصدير JSON</button></div>`}
+  h+=`<div class="notice section">الصلاحيات هنا تُطبَّق داخل التطبيق فقط. أي شخص لديه صلاحية تعديل على ملف Drive يستطيع تقنياً قراءة بيانات الجميع أو تعديلها خارج التطبيق، لذا شارك الملف مع أشخاص موثوقين فقط.</div>`;return h}
+function changeFile(){if(!confirm('سيتم اختيار ملف بيانات آخر. متابعة؟'))return;dev.fileId='';saveDev();db=null;localStorage.removeItem(LS_PENDING);render()}
+function setPerm(k,v){if(role()!=='developer')return;putSettings(s=>{s.perms.admin[k]=v})}
+function saveRules(){const d=+$('#sd').value,m=+$('#sm').value,a=+$('#sa').value;if(!(d>0&&d<=24&&m>0&&a>=0))return alert('قيم غير صالحة');putSettings(s=>{s.defaults={daily:d,monthly:m,annual:a}});render();alert('تم الحفظ')}
+function addHoliday(){const d=$('#hd').value,n=$('#hn').value.trim();if(!d||!n)return alert('أدخل التاريخ والاسم');if(db.settings.holidays.some(x=>x.date===d))return alert('التاريخ مضاف مسبقاً');putSettings(s=>{s.holidays.push({date:d,name:n})});render()}
+function delHoliday(i){putSettings(s=>{s.holidays.sort((a,b)=>a.date.localeCompare(b.date));s.holidays.splice(i,1)});render()}
+function openPerson(id){const x=id?person(id):null,dv=role()==='developer',d=db.settings.defaults;
+  if(x&&x.role==='developer'&&!dv)return;if(x&&x.role==='admin'&&!dv)return alert('تعديل بيانات Admin متاح للمطوّر فقط');
+  showModal(`<h2>${x?'تعديل بيانات':'إضافة شخص'}</h2><label class="field">الاسم الكامل<input id="pn" value="${esc(x?.name||'')}"></label>
+  <label class="field">بريد Gmail<input id="pe" dir="ltr" class="ltr" value="${esc(x?.email||'')}" ${x?'disabled':''}></label><label class="field">العنوان الوظيفي<input id="pt2" value="${esc(x?.title||'')}"></label>
+  <div class="formgrid"><label class="field">الساعات الشهرية<input id="pm" type="number" min="1" value="${x?.monthly??d.monthly}"></label><label class="field">الإجازة السنوية (أيام/سنة)<input id="pa" type="number" min="0" step="0.5" value="${x?.annual??d.annual}"></label>
+  <label class="field">تاريخ المباشرة<input id="ps" type="date" value="${esc(x?.start||'')}"></label><label class="field">إجازات متراكمة قبل التفعيل (أيام)<input id="pc2" type="number" step="0.5" value="${x?.carry??0}"></label>
+  <label class="field">ساعات إضافية متراكمة قبل التفعيل<input id="po" type="number" step="0.5" value="${x?.openingOT??0}"></label>
+  <label class="field">الدور<select id="pr" ${!dv||x?.role==='developer'?'disabled':''}><option value="employee" ${x?.role!=='admin'?'selected':''}>موظف</option><option value="admin" ${x?.role==='admin'?'selected':''}>Admin</option></select></label></div>
+  ${x&&x.role!=='developer'?`<label class="chk"><input type="checkbox" id="pact" ${x.active===false?'':'checked'}>الحساب مفعّل</label>`:''}
+  <div class="notice">الأرصدة الافتتاحية تُضاف إلى الحساب ابتداءً من أقدم تاريخ يدخله الموظف في التايم شيت.</div><button class="btn block" style="margin-top:12px" onclick="savePerson('${x?esc(x.id):''}')">حفظ</button>`)}
+function savePerson(id){const x=id?person(id):null,dv=role()==='developer';const name=$('#pn').value.trim(),email=(x?x.email:$('#pe').value.trim().toLowerCase()),m=+$('#pm').value,a=+$('#pa').value,c=+$('#pc2').value,o=+$('#po').value;
+  if(!name)return alert('أدخل الاسم');if(!EMAIL_RE.test(email))return alert('بريد Gmail غير صالح');if(!x&&person(email))return alert('هذا البريد مضاف مسبقاً');
+  if(!(m>0)||!(a>=0)||!Number.isFinite(c)||!Number.isFinite(o))return alert('تحقق من الأرقام');const s=$('#ps').value;if(!s)return alert('أدخل تاريخ المباشرة');
+  const rec=x?{...x}:{id:email,email,widgets:WIDGET_DEFAULT.slice(),active:true,role:'employee'};
+  Object.assign(rec,{name,title:$('#pt2').value.trim(),monthly:m,annual:a,start:s,carry:c,openingOT:o});
+  if(dv&&rec.role!=='developer')rec.role=$('#pr').value;const ac=$('#pact');if(ac&&rec.role!=='developer')rec.active=ac.checked;
+  if(!x&&!dv)rec.role='employee';put('people',rec);closeModal();render()}
+function openBrand(){tmpLogo=null;const b=brand();showModal(`<h2>هوية التطبيق</h2><label class="field">اسم التطبيق<input id="bn" value="${esc(b.name)}" maxlength="40"></label><label class="field">اللون الأساسي<input id="bc" type="color" value="${esc(b.color)}"></label>
+  <div class="row" style="margin:10px 0"><img id="lp" class="logo" ${b.logo?`src="${b.logo}"`:''} style="${b.logo?'':'display:none'}"><label class="btn secondary">اختيار شعار<input type="file" accept="image/*" hidden onchange="pickLogo(event)"></label><button class="btn danger small" onclick="tmpLogo='';$('#lp').style.display='none'">إزالة الشعار</button></div>
+  <div class="notice">يظهر الشعار داخل التطبيق وفي تبويب المتصفح. أيقونة الشاشة الرئيسية للهاتف تُحدَّد عند «إضافة إلى الشاشة الرئيسية» وقد تحتاج إلى إعادة إضافتها.</div><button class="btn block" style="margin-top:12px" onclick="saveBrand()">حفظ</button>`)}
+function pickLogo(ev){const f=ev.target.files[0];if(!f)return;const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=192;const s=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,192,192);tmpLogo=c.toDataURL('image/png');URL.revokeObjectURL(u);const p=$('#lp');p.src=tmpLogo;p.style.display=''};img.onerror=()=>alert('تعذّر قراءة الصورة');img.src=u}
+function saveBrand(){const n=$('#bn').value.trim();if(!n)return alert('أدخل اسم التطبيق');if(!can('editBrand'))return;putSettings(s=>{s.brand.name=n;s.brand.color=$('#bc').value;if(tmpLogo!==null)s.brand.logo=tmpLogo});closeModal();render()}
+
+/* ================= التشغيل ================= */
+function boot(){render();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+/*BOOT*/boot();
 </script></body></html>
