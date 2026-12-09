@@ -193,7 +193,7 @@ function signOut(){if(syncSt.state==='dirty'&&!confirm('توجد تغييرات 
   tok={v:'',exp:0};me='';db=null;ui.page='home';setSync('idle');render()}
 function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(Error('تعذّر تحميل '+src));document.head.appendChild(s)})}
 async function pickFile(){try{
-  if(!apiKey())return askApiKey();
+  if(!apiKey())return askApiKey();if(!/^AIza[0-9A-Za-z_\-]{35}$/.test(apiKey()))return askApiKey('المفتاح المحفوظ غير صالح. صحّحه أو احذفه.');
   await getToken(true);await loadScript('https://apis.google.com/js/api.js');await new Promise(r=>gapi.load('picker',r));
   const mine=new google.picker.DocsView().setIncludeFolders(false).setMimeTypes('application/json');
   const shared=new google.picker.DocsView().setIncludeFolders(false).setOwnedByMe(false).setMimeTypes('application/json');
@@ -201,7 +201,17 @@ async function pickFile(){try{
    .setCallback(async d=>{if(d.action!==google.picker.Action.PICKED)return;const f=d.docs[0];dev.fileId=f.id;saveDev();db=null;loadError='';
      try{await loadDb()}catch(e){loadError=e.message;if(e.code==='nofile'){dev.fileId='';saveDev()}db=null}render()}).build().setVisible(true)
  }catch(e){alert(e.message)}}
-function askApiKey(){showModal(`<h2>مفتاح Google Picker</h2><p class="muted">لاختيار ملف من Drive يلزم مفتاح API (Browser key) مفعّل عليه Google Picker API ومقيَّد بنطاق موقعك. يُحفظ على هذا الجهاز فقط، أو ضعه في الثابت API_KEY_DEFAULT داخل الكود ليعمل لجميع الموظفين.</p><label class="field">API Key<input id="akey" class="ltr" dir="ltr" value="${esc(dev.apiKey||'')}"></label><button class="btn" onclick="dev.apiKey=$('#akey').value.trim();saveDev();closeModal();pickFile()">حفظ ومتابعة</button>`)}
+function askApiKey(msg){showModal(`<h2>مفتاح Google Picker (API Key)</h2>
+  ${msg?`<div class="notice red">${esc(msg)}</div>`:''}
+  <p class="muted">يُستخدم فقط لنافذة اختيار الملف من Google Drive. هذا المفتاح <b>ليس</b> الـ Client ID.</p>
+  <div class="notice">المفتاح الصحيح يبدأ بـ <b dir="ltr">AIza</b> وطوله 39 حرفاً.<br>الـ Client ID (المنتهي بـ <span dir="ltr">.apps.googleusercontent.com</span>) <b>غير مقبول هنا</b>.</div>
+  <label class="field">API Key<input id="akey" dir="ltr" style="text-align:left" placeholder="AIza..." value="${esc(dev.apiKey||'')}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <div class="row"><button class="btn" onclick="saveApiKey()">حفظ ومتابعة</button>${dev.apiKey?'<button class="btn danger" onclick="clearApiKey()">حذف المفتاح المحفوظ</button>':''}</div>`)}
+function saveApiKey(){const k=$('#akey').value.trim();
+  if(/googleusercontent\.com/i.test(k))return askApiKey('أدخلت الـ Client ID. المطلوب هو API Key الذي يبدأ بـ AIza.');
+  if(!/^AIza[0-9A-Za-z_\-]{35}$/.test(k))return askApiKey('صيغة المفتاح غير صحيحة. يجب أن يبدأ بـ AIza وطوله 39 حرفاً بدون مسافات.');
+  dev.apiKey=k;saveDev();closeModal();pickFile()}
+function clearApiKey(){if(!confirm('حذف مفتاح API المحفوظ على هذا الجهاز؟'))return;delete dev.apiKey;saveDev();closeModal();render()}
 async function createFile(){
   if(!confirm('سيتم إنشاء ملف بيانات جديد على Google Drive الخاص بحسابك ('+me+') وستصبح أنت المطوّر (Super Admin) لهذا الملف.\nلا تفعل ذلك إذا كان المطوّر قد أنشأ الملف مسبقاً - اختر الملف الموجود بدلاً من ذلك. متابعة؟'))return;
   try{await getToken(true);const d=newDb(me,myName),b='afs'+Date.now();
@@ -218,7 +228,7 @@ function applyBrand(){const b=brand(),c=/^#[0-9a-f]{6}$/i.test(b.color)?b.color:
   $('#themecolor').content=c;document.title=b.name;$('#bname').textContent=b.name;$('#logo').innerHTML=logoHtml();
   if(b.logo){$('#favicon').href=b.logo;$('#favicon').type='image/png';$('#touchicon').href=b.logo}
   $('#who').textContent=me?(person(me)?`${person(me).name} • ${ROLE_LABEL[person(me).role]}`:me):'AFS • WORKSPACE';
-  $('#foot').textContent=b.name+' • v3.1'}
+  $('#foot').textContent=b.name+' • v3.2'}
 function showModal(html){$('#modalhost').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="spread"><span class="muted">${esc(brand().name)}</span><button class="btn secondary small" onclick="closeModal()">إغلاق ✕</button></div>${html}</div></div>`}
 function closeModal(){$('#modalhost').innerHTML=''}
 function go(p){ui.page=p;render();scrollTo({top:0})}
@@ -239,8 +249,8 @@ function loginView(){return `<div class="card center section"><div class="biglog
   ${dev.email?`<p class="muted">آخر حساب على هذا الجهاز: <span dir="ltr">${esc(dev.email)}</span></p>`:''}</div>`}
 function setupView(){return `<div class="card section"><h2>اختيار ملف البيانات</h2><p class="muted">الحساب: <span dir="ltr">${esc(me)}</span></p>
   <p>جميع البيانات تُحفظ في ملف واحد على Google Drive يحدده المطوّر.</p>
-  <div class="item"><strong>موظف / Admin</strong><small>اختر الملف الذي شاركه المطوّر معك (من «تمت مشاركته معي»).</small><p><button class="btn" onclick="pickFile()">اختيار ملف البيانات</button></p></div>
-  <div class="item"><strong>المطوّر - أول إعداد فقط</strong><small>إنشاء ملف بيانات جديد، وتصبح أنت Super Admin.</small><p><button class="btn secondary" onclick="createFile()">إنشاء ملف جديد</button></p></div>
+  <div class="item"><strong>موظف / Admin</strong><small>اختر الملف الذي شاركه المطوّر معك (من «تمت مشاركته معي»).</small><div class="row" style="margin-top:8px"><button class="btn" onclick="pickFile()">اختيار ملف البيانات</button>${dev.apiKey?`<button class="btn secondary small" onclick="askApiKey()">تعديل / حذف مفتاح API</button>`:''}</div></div>
+  <div class="item"><strong>المطوّر - أول إعداد فقط</strong><small>إنشاء ملف بيانات جديد، وتصبح أنت Super Admin. <b>لا يحتاج API Key.</b></small><p><button class="btn secondary" onclick="createFile()">إنشاء ملف جديد</button></p></div>
   ${loadError?`<div class="notice red">${esc(loadError)}</div>`:''}<p><button class="btn danger small" onclick="signOut()">تسجيل الخروج</button></p></div>`}
 function loadErrView(){return `<div class="card section center"><h2>تعذّر تحميل البيانات</h2><p class="muted">${esc(loadError||'تعذّر الاتصال بملف البيانات')}</p><div class="row" style="justify-content:center"><button class="btn" onclick="retryLoad()">إعادة المحاولة</button><button class="btn secondary" onclick="dev.fileId='';saveDev();render()">اختيار ملف آخر</button><button class="btn danger" onclick="signOut()">خروج</button></div></div>`}
 async function retryLoad(){try{await getToken(true);await loadDb()}catch(e){loadError=e.message;if(e.code==='nofile'){dev.fileId='';saveDev()}db=null}render()}
@@ -382,7 +392,7 @@ function saveProp(id){const r=db.requests.find(x=>x.id===id);const a=$('#pf').va
 /* ---- الإعدادات ---- */
 function settingsView(){const p=person(me),dv=role()==='developer';let h=`<div class="pagehead"><h2>الإعدادات</h2><span class="pill">${ROLE_LABEL[p.role]}</span></div>
   <div class="card"><b>حسابي</b><p class="muted"><span dir="ltr">${esc(me)}</span><br>${esc(p.title||'')} • ساعات شهرية ${fmt(p.monthly)} • سنوية ${fmt(p.annual)} يوم • مباشرة ${esc(p.start||'-')}</p><button class="btn danger small" onclick="signOut()">تسجيل الخروج</button></div>
-  <div class="card section"><b>ملف البيانات (Google Drive)</b><p class="muted">${syncSt.state==='ok'?'متصل ومحفوظ':'الحالة: '+esc(syncSt.state)}${dev.fileId?' • معرّف الملف …'+esc(dev.fileId.slice(-6)):''}</p><div class="row"><button class="btn secondary" onclick="manualSync()">مزامنة الآن</button>${dv?`<button class="btn secondary" onclick="changeFile()">تغيير ملف البيانات</button>`:''}</div>${dv?'<p class="muted">يحدد المطوّر الملف، ويشاركه من Google Drive مع بريد كل موظف (Editor)، ثم يختاره كل موظف مرة واحدة.</p>':''}</div>`;
+  <div class="card section"><b>ملف البيانات (Google Drive)</b><p class="muted">${syncSt.state==='ok'?'متصل ومحفوظ':'الحالة: '+esc(syncSt.state)}${dev.fileId?' • معرّف الملف …'+esc(dev.fileId.slice(-6)):''}</p><div class="row"><button class="btn secondary" onclick="manualSync()">مزامنة الآن</button>${dv?`<button class="btn secondary" onclick="changeFile()">تغيير ملف البيانات</button>`:''}<button class="btn secondary" onclick="askApiKey()">مفتاح API</button></div>${dv?'<p class="muted">يحدد المطوّر الملف، ويشاركه من Google Drive مع بريد كل موظف (Editor)، ثم يختاره كل موظف مرة واحدة.</p>':''}</div>`;
   if(can('manageUsers'))h+=`<div class="card section"><div class="spread"><b>الأشخاص</b><button class="btn small" onclick="openPerson('')">+ إضافة</button></div>${db.people.filter(x=>!x.del).map(x=>`<div class="item"><div class="spread"><div><strong>${esc(x.name)} ${x.active===false?'<span class="pill no">موقوف</span>':''}</strong><small>${esc(x.title||'')} • <span dir="ltr">${esc(x.email)}</span><br>${ROLE_LABEL[x.role]} • ${fmt(x.monthly)} س/شهر • ${fmt(x.annual)} يوم/سنة</small></div>${x.role==='developer'&&!dv?'':`<button class="btn secondary small" onclick="openPerson('${esc(x.id)}')">تعديل</button>`}</div></div>`).join('')}</div>`;
   if(can('editSettings')){const s=db.settings;h+=`<div class="card section"><b>القواعد والعطل الرسمية</b><div class="formgrid"><label class="field">ساعات اليوم المدفوع<input id="sd" type="number" step="0.5" min="1" value="${s.defaults.daily}"></label><label class="field">الساعات الشهرية الافتراضية للموظف الجديد<input id="sm" type="number" min="1" value="${s.defaults.monthly}"></label><label class="field">الإجازة السنوية الافتراضية (أيام)<input id="sa" type="number" min="0" step="0.5" value="${s.defaults.annual}"></label></div><button class="btn small" onclick="saveRules()">حفظ القواعد</button>
    <p><b>العطل الرسمية</b></p>${s.holidays.sort((a,b)=>a.date.localeCompare(b.date)).map((x,i)=>`<div class="spread item"><span>${x.date} - ${esc(x.name)}</span><button class="btn danger small" onclick="delHoliday(${i})">حذف</button></div>`).join('')||'<p class="muted">لا توجد عطل مضافة (تُستثنى السبت والأحد فقط).</p>'}
