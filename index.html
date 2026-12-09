@@ -2,69 +2,81 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="ts-v2">
+<meta name="app-version" content="ts-v3">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#3b2a86">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <title>AFS Timesheet</title>
 <style>
-:root{--bg:#f5f2ea;--card:#fffdf8;--tx:#1d2a2c;--mu:#6d716b;--bd:#e3dac6;--pr:#3b2a86;--ok:#2f7d4f;--er:#b3261e;--wt:#c77700;--an:#4f6bd8;--cp:#8a5cc7;--sk:#d0577b;--ho:#c0392b;--un:#7a7a7a}
-@media(prefers-color-scheme:dark){:root{--bg:#111517;--card:#1b2124;--tx:#ecebe4;--mu:#9aa29d;--bd:#2d3739;--pr:#9b87f0;--ok:#5cc58a;--er:#ff7b72;--wt:#f0a43a}}
+:root{--bg:#f4f2ec;--card:#fff;--tx:#1c2526;--mu:#6b716c;--bd:#e4ddcc;--pr:#3b2a86;--pr2:#ece8fb;--ok:#2f7d4f;--er:#b3261e;--wt:#b86e00;--an:#4f6bd8;--cp:#8a5cc7;--sk:#d0577b;--ho:#c0392b;--r:14px;--gap:12px}
+@media(prefers-color-scheme:dark){:root{--bg:#101416;--card:#1a2023;--tx:#ecebe4;--mu:#9aa29d;--bd:#2c3538;--pr:#9b87f0;--pr2:#2a2546;--ok:#5cc58a;--er:#ff7b72;--wt:#f0a43a}}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding-top:env(safe-area-inset-top)}
-#app{max-width:640px;margin:auto;padding:10px 12px 92px}
-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px 10px}
-header h1{font-size:18px;margin:0;color:var(--pr)}
-h2{font-size:17px;margin:4px 0 10px}h3{font-size:15px;margin:12px 0 6px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px;contain:content}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.wrap{flex-wrap:wrap}
-.mu{color:var(--mu);font-size:12.5px}.ok{color:var(--ok)}.er{color:var(--er)}.wt{color:var(--wt)}
-input,select,textarea{width:100%;padding:10px;margin:4px 0;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;min-width:0}
-input[type=checkbox],input[type=radio]{width:20px;height:20px;margin:0;flex:none}
-button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:9px 13px;cursor:pointer}
-button.p{background:var(--pr);color:#fff;border-color:var(--pr)}button.g{background:var(--ok);color:#fff;border-color:var(--ok)}button.e{color:var(--er)}button:disabled{opacity:.45}
-.full{width:100%}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.kpi{border:1px solid var(--bd);border-radius:10px;padding:8px 4px;text-align:center}.kpi b{display:block;font-size:19px}.kpi span{font-size:11.5px;color:var(--mu)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}.chips button{white-space:nowrap;border-radius:20px;padding:6px 12px}.chips .on{background:var(--pr);color:#fff;border-color:var(--pr)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+#app{max-width:640px;margin:auto;padding:0 14px calc(84px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 2px 10px;background:var(--bg)}
+header h1{font-size:17px;margin:0;color:var(--pr);line-height:1.2}
+.hb{width:42px;height:42px;padding:0;border-radius:50%;font-size:18px;position:relative;flex:none}.hb sup{position:absolute;top:-2px;inset-inline-end:-2px;background:var(--er);color:#fff;border-radius:9px;font-size:10px;padding:1px 5px}
+h2{font-size:18px;margin:0}h3{font-size:14px;margin:16px 0 8px;color:var(--mu);font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:14px;margin-bottom:var(--gap);contain:content}
+.card>h3:first-child{margin-top:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.wrap{flex-wrap:wrap}.st0{justify-content:flex-start}
+.mu{color:var(--mu);font-size:12.5px}.ok{color:var(--ok)}.er{color:var(--er)}.wt{color:var(--wt)}.b{font-weight:700}
+.fld{display:block;margin:0 0 10px}.fld>span{display:block;font-size:12.5px;color:var(--mu);margin-bottom:4px}
+input,select,textarea{width:100%;height:44px;padding:0 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit;min-width:0;margin:0}
+textarea{height:auto;padding:10px 12px}input[type=color]{padding:4px}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;height:20px;flex:none;accent-color:var(--pr)}
+.tsel{display:flex;align-items:center;gap:4px;direction:ltr}.tsel select{padding:0 6px;text-align:center;flex:1}.tsel b{color:var(--mu)}
+button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;line-height:1.2}
+button.p{background:var(--pr);color:#fff;border-color:var(--pr);font-weight:700}button.g{background:var(--ok);color:#fff;border-color:var(--ok);font-weight:700}button.e{color:var(--er)}button.sm{min-height:34px;padding:0 10px;font-size:13px}button:disabled{opacity:.45}
+.full{width:100%}.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.btns{display:grid;gap:8px;margin-top:12px}.btns.two{grid-template-columns:1fr 1fr}
+.kpi{background:var(--bg);border-radius:12px;padding:10px 4px;text-align:center}.kpi b{display:block;font-size:18px;line-height:1.3}.kpi span{font-size:11.5px;color:var(--mu)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{white-space:nowrap;border-radius:20px;min-height:36px;padding:0 14px;flex:none}.chips .on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.chips.wr{flex-wrap:wrap}
 .tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-.tabs button{flex:1;border:0;border-radius:0;background:none;color:var(--mu);padding:7px 0;font-size:10.5px;position:relative;min-width:0}.tabs .on{color:var(--pr);font-weight:800}.tabs i{display:block;font-style:normal;font-size:18px}
-.tabs sup{position:absolute;top:2px;inset-inline-start:55%;background:var(--er);color:#fff;border-radius:9px;font-size:10px;padding:0 5px}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.cal .h{font-size:11px;color:var(--mu);text-align:center}
-.d{min-height:52px;border:1px solid var(--bd);border-radius:8px;padding:2px;font-size:10px;text-align:center;background:var(--card);cursor:pointer;overflow:hidden;line-height:1.25;user-select:none}
-.d b{display:block;font-size:12.5px}.d.we{background:color-mix(in srgb,var(--mu) 12%,var(--card))}
-.d.hol{background:color-mix(in srgb,var(--ho) 14%,var(--card));border-color:color-mix(in srgb,var(--ho) 45%,var(--bd))}
-.d.work{background:color-mix(in srgb,var(--ok) 18%,var(--card));border-color:var(--ok)}
-.d.short{background:color-mix(in srgb,var(--wt) 22%,var(--card));border-color:var(--wt)}
-.d.absent,.d.unpaid{background:color-mix(in srgb,var(--er) 14%,var(--card));border:1px dashed var(--er)}
-.d.annual{background:color-mix(in srgb,var(--an) 28%,var(--card));border-color:var(--an)}
-.d.comp{background:color-mix(in srgb,var(--cp) 28%,var(--card));border-color:var(--cp)}
-.d.sick{background:color-mix(in srgb,var(--sk) 26%,var(--card));border-color:var(--sk)}
-.d.today{outline:2px solid var(--pr);outline-offset:1px}.d.sel{box-shadow:inset 0 0 0 2px var(--pr)}.d.out{opacity:.35}
-.d.pend{background-image:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--wt) 25%,transparent) 5px 9px)}
-.tag{display:block;border-radius:4px;color:#fff;font-size:9.5px;margin-top:1px;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs button{flex:1;border:0;border-radius:0;background:none;color:var(--mu);min-height:58px;padding:6px 0;font-size:10.5px;position:relative;min-width:0;line-height:1.2}.tabs .on{color:var(--pr);font-weight:800}.tabs i{display:block;font-style:normal;font-size:19px;margin-bottom:2px}
+.tabs sup{position:absolute;top:4px;inset-inline-start:55%;background:var(--er);color:#fff;border-radius:9px;font-size:10px;padding:0 5px}
+.mnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:var(--gap)}.mnav b{font-size:16px}.mnav button{width:44px;padding:0;font-size:20px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal .h{font-size:11px;color:var(--mu);text-align:center;padding-bottom:2px}
+.d{min-height:54px;border:1px solid var(--bd);border-radius:9px;padding:3px 1px;font-size:10px;text-align:center;background:var(--card);cursor:pointer;overflow:hidden;line-height:1.25;user-select:none;display:flex;flex-direction:column;align-items:center;gap:1px}
+.d b{font-size:13px}.d.we{background:color-mix(in srgb,var(--mu) 11%,var(--card))}
+.d.hol{background:color-mix(in srgb,var(--ho) 13%,var(--card));border-color:color-mix(in srgb,var(--ho) 45%,var(--bd))}
+.d.work{background:color-mix(in srgb,var(--ok) 16%,var(--card));border-color:var(--ok)}
+.d.short{background:color-mix(in srgb,var(--wt) 20%,var(--card));border-color:var(--wt)}
+.d.absent,.d.unpaid{background:color-mix(in srgb,var(--er) 12%,var(--card));border:1px dashed var(--er)}
+.d.annual{background:color-mix(in srgb,var(--an) 26%,var(--card));border-color:var(--an)}
+.d.comp{background:color-mix(in srgb,var(--cp) 26%,var(--card));border-color:var(--cp)}
+.d.sick{background:color-mix(in srgb,var(--sk) 24%,var(--card));border-color:var(--sk)}
+.d.pre{opacity:.4}.d.today{outline:2px solid var(--pr);outline-offset:1px}.d.sel{box-shadow:inset 0 0 0 2px var(--pr)}.d.out{opacity:.3;cursor:default}
+.d.pend{background-image:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--wt) 28%,transparent) 5px 9px)}
+.tag{display:block;width:100%;border-radius:4px;color:#fff;font-size:9px;padding:0 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tag.lv{background:transparent!important;border:1px dashed;color:var(--tx)}
-.lg{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:11.5px;color:var(--mu);margin-top:8px}.lg i{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:middle;margin-inline-end:3px;border:1px solid var(--bd)}
-.ov{position:fixed;inset:0;background:#0008;z-index:40;display:flex;align-items:flex-end}
-.sh{background:var(--bg);width:100%;max-width:640px;margin:auto auto 0;border-radius:18px 18px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain}
-.kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--bd)}.kv:last-child{border:0}
-.st{font-size:12px;font-weight:700;border-radius:8px;padding:2px 8px;border:1px solid}
-table.t{width:100%;border-collapse:collapse;font-size:12.5px}table.t th,table.t td{border-bottom:1px solid var(--bd);padding:5px 3px;text-align:center}table.t th{color:var(--mu);font-weight:600}
-table.t input{margin:0;padding:5px 2px;font-size:13px;text-align:center}
-.dot{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:middle;margin-inline-end:4px}
-#toast{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;max-width:600px;margin:auto;background:var(--pr);color:#fff;padding:11px 14px;border-radius:12px;z-index:60;display:none}
-.note{border-inline-start:4px solid var(--pr)}.note.new{background:color-mix(in srgb,var(--pr) 9%,var(--card))}
-.box{border:1px solid var(--bd);border-radius:10px;padding:8px 10px;margin:6px 0}
-.av{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:var(--bd);display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
-.av.big{width:84px;height:84px;font-size:28px}
-.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;margin-bottom:6px}.car::-webkit-scrollbar{display:none}
-.bn{flex:0 0 100%;scroll-snap-align:center;border-radius:18px;padding:18px;color:#fff;min-height:118px;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden}
+.lg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11.5px;color:var(--mu);margin-top:10px}.lg i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-inline-end:4px}
+.ov{position:fixed;inset:0;background:#0009;z-index:40;display:flex;align-items:flex-end}
+.sh{background:var(--bg);width:100%;max-width:640px;margin:auto auto 0;border-radius:20px 20px 0 0;padding:0 16px calc(16px + env(safe-area-inset-bottom));max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain}
+.shh{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 12px;border-bottom:1px solid var(--bd);margin-bottom:12px}
+.shh .x{width:38px;min-height:38px;padding:0;border-radius:50%;flex:none}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--bd) 60%,transparent)}.kv:last-child{border:0}.kv>span:first-child{color:var(--mu);font-size:13.5px}.kv>b{text-align:end}
+.st{font-size:11.5px;font-weight:700;border-radius:20px;padding:3px 10px;border:1px solid;white-space:nowrap}
+.tw{overflow-x:auto;margin:0 -4px}table.t{width:100%;border-collapse:collapse;font-size:12.5px}table.t th,table.t td{border-bottom:1px solid var(--bd);padding:7px 4px;text-align:center;white-space:nowrap}table.t th{color:var(--mu);font-weight:600;font-size:11.5px}table.t td:first-child,table.t th:first-child{text-align:start}
+table.t select{height:36px;font-size:13px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:0;margin-inline-end:6px;flex:none}
+#toast{position:fixed;top:calc(12px + env(safe-area-inset-top));left:14px;right:14px;max-width:600px;margin:auto;background:var(--tx);color:var(--bg);padding:12px 16px;border-radius:12px;z-index:60;display:none;font-weight:600}
+.note{border-inline-start:4px solid var(--pr)}.note.new{background:var(--pr2)}
+.box{background:var(--bg);border-radius:12px;padding:10px 12px;margin:8px 0}.box.ok{color:var(--ok);font-weight:700}.box.er{color:var(--er);font-weight:700}
+.av{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;background:var(--bd);display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+.av.big{width:76px;height:76px;font-size:28px}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none}.car::-webkit-scrollbar{display:none}
+.bn{flex:0 0 100%;scroll-snap-align:center;border-radius:18px;padding:18px 20px;color:#fff;min-height:124px;display:flex;align-items:center;gap:16px;position:relative;overflow:hidden}
 .bn:after{content:'';position:absolute;inset-inline-end:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:#fff2}
-.bn i{font-style:normal;font-size:40px}.bn b{display:block;font-size:26px}.bn span{opacity:.92;font-size:13.5px}
-.dots{display:flex;justify-content:center;gap:5px;margin-bottom:10px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--bd)}.dots i.on{background:var(--pr);width:18px;border-radius:4px}
-.opt{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--bd);border-radius:10px;margin:6px 0;cursor:pointer}.opt.on{border-color:var(--pr);box-shadow:inset 0 0 0 2px var(--pr)}
-.login{text-align:center;margin-top:12vh}.login img{width:96px;height:96px;border-radius:24px}
+.bn i{font-style:normal;font-size:40px}.bn b{display:block;font-size:24px;line-height:1.25;margin:2px 0}.bn span{opacity:.92;font-size:13px}
+.dots{display:flex;justify-content:center;gap:5px;margin:8px 0 14px}.dots i{width:7px;height:7px;border-radius:4px;background:var(--bd);transition:width .2s}.dots i.on{background:var(--pr);width:18px}
+.opt{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--bd);border-radius:12px;margin:0 0 8px;cursor:pointer;background:var(--card)}.opt.on{border-color:var(--pr);box-shadow:inset 0 0 0 1px var(--pr);background:var(--pr2)}
+.emp{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd);cursor:pointer}.emp:last-child{border:0}.emp .nm{flex:1;min-width:0}.emp .nm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.login{text-align:center;padding-top:14vh}.login img{width:92px;height:92px;border-radius:24px}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:18px 0 8px}.sec h3{margin:0}
 </style>
 </head>
 <body>
@@ -80,115 +92,126 @@ r_super:['سوبر أدمن','Super admin','Super-Admin'],r_admin:['أدمن','A
 all:['الكل','All','Alle'],
 k_work:['دوام كامل','Full day','Voller Tag'],k_short:['أقل من 8 ساعات','Under 8 h','Unter 8 Std.'],k_absent:['غياب / بدون تسجيل','Absent / not logged','Abwesend / fehlt'],
 k_annual:['إجازة سنوية','Annual leave','Jahresurlaub'],k_comp:['من الساعات المتراكمة','From overtime','Aus Überstunden'],k_sick:['إجازة مرضية','Sick leave','Krankheit'],k_hol:['عطلة رسمية','Public holiday','Feiertag'],
-k_unpaid:['إجازة غير مغطاة (0 ساعة)','Uncovered leave (0 h)','Nicht gedeckt (0 Std.)'],
+k_unpaid:['إجازة غير مغطاة (0 ساعة)','Uncovered leave (0 h)','Nicht gedeckt (0 Std.)'],k_pre:['قبل بدء الحساب','Before tracking start','Vor Erfassungsbeginn'],k_review:['بانتظار تدقيق الموظف','Awaiting employee review','Wartet auf Prüfung'],
 lt_regular:['إجازة اعتيادية','Regular leave','Urlaub'],lt_comp:['إجازة تعويضية','Comp. leave','Freizeitausgleich'],lt_sick:['إجازة مرضية','Sick leave','Krankheit'],
 worked:['الساعات المحتسبة','Credited hours','Angerechnete Std.'],req:['المطلوب','Required','Soll'],diff:['الفرق','Difference','Differenz'],
 bank:['الساعات المتراكمة','Overtime balance','Überstundenkonto'],alLeft:['الإجازة السنوية المتبقية','Annual leave left','Resturlaub'],sickUsed:['المرضية المستخدمة','Sick days used','Krankheitstage'],
 covered:['عُوِّض من المتراكم','Covered from overtime','Aus Überstunden ausgeglichen'],
 achieved:['✓ تحقق المطلوب {0}','✓ Target of {0} reached','✓ Soll von {0} erreicht'],
-notAch:['⚠ ينقص {0} ولا يغطيه الرصيد','⚠ {0} missing, not covered by the balance','⚠ {0} fehlen, nicht gedeckt'],
-bankAfter:['الرصيد بعد هذا الشهر','Balance after this month','Saldo nach diesem Monat'],
+notAch:['⚠ ينقص {0} ولا يغطيه الرصيد','⚠ {0} missing, not covered','⚠ {0} fehlen, nicht gedeckt'],
+bankAfter:['الرصيد بعد الشهر','Balance after month','Saldo nach Monat'],
 days:['يوم','day(s)','Tag(e)'],hours:['ساعة','h','Std.'],
 start:['الحضور','Start','Beginn'],end:['الانصراف','End','Ende'],brk:['الاستراحة (دقيقة)','Break (min)','Pause (Min.)'],
 save:['حفظ','Save','Speichern'],close:['إغلاق','Close','Schließen'],del:['حذف','Delete','Löschen'],
 clearDay:['مسح التسجيل','Clear entry','Eintrag löschen'],planned:['حسب الجدول','From schedule','Laut Plan'],
 reqLeave:['＋ طلب إجازة','＋ Request leave','＋ Urlaub beantragen'],
-type:['نوع الإجازة','Leave type','Urlaubsart'],from:['من','From','Von'],to:['إلى','To','Bis'],note:['ملاحظة','Note','Notiz'],
+type:['نوع الإجازة','Leave type','Urlaubsart'],from:['من','From','Von'],to:['إلى','To','Bis'],note:['ملاحظة (اختياري)','Note (optional)','Notiz (optional)'],
 workdays:['أيام العمل المحتسبة','Working days counted','Gezählte Arbeitstage'],
 holExcl:['عطل رسمية مستثناة','Public holidays excluded','Ausgenommene Feiertage'],
 useAnnual:['من الإجازة السنوية','From annual leave','Vom Jahresurlaub'],useComp:['من الساعات المتراكمة','From overtime','Aus Überstunden'],
-unpaid:['غير مغطاة — تُحتسب 0 ساعة','Not covered — counts 0 h','Nicht gedeckt — 0 Std.'],
+unpaid:['غير مغطاة — 0 ساعة','Not covered — 0 h','Nicht gedeckt — 0 Std.'],
 send:['إرسال الطلب','Send request','Antrag senden'],
-uncovWarn:['تنبيه: {0} يوم غير مغطى ولن يُحتسب ساعات عمل','Warning: {0} day(s) are not covered and count no hours','Achtung: {0} Tag(e) nicht gedeckt, zählen 0 Std.'],
-errDates:['اختر يوم البداية ثم يوم النهاية من التقويم','Pick the start day, then the end day on the calendar','Start- und Endtag im Kalender wählen'],errNoDays:['لا توجد أيام عمل في الفترة','No working days in this period','Keine Arbeitstage im Zeitraum'],
-errOverlap:['تتداخل مع إجازة أخرى','Overlaps another leave','Überschneidet sich mit anderem Urlaub'],
-sickOver:['يتجاوز الحد المرضي المحدد','Exceeds the set sick-day limit','Überschreitet das Kranktage-Limit'],
-inbox:['طلبات بانتظار قرارك','Requests awaiting your decision','Anträge zur Entscheidung'],
+uncovWarn:['{0} يوم غير مغطى ولن يُحتسب ساعات عمل','{0} day(s) are not covered and count no hours','{0} Tag(e) nicht gedeckt, zählen 0 Std.'],
+errDates:['اختر يوم البداية ثم يوم النهاية من التقويم','Pick the start day, then the end day','Start- und Endtag im Kalender wählen'],errNoDays:['لا توجد أيام عمل في الفترة','No working days in this period','Keine Arbeitstage im Zeitraum'],
+errOverlap:['تتداخل مع إجازة أخرى','Overlaps another leave','Überschneidet sich mit anderem Urlaub'],errPre:['الفترة قبل بداية الحساب','Period is before tracking start','Zeitraum vor Erfassungsbeginn'],
+sickOver:['يتجاوز الحد المرضي المحدد','Exceeds the sick-day limit','Überschreitet das Kranktage-Limit'],
+inbox:['بانتظار قرارك','Awaiting your decision','Zur Entscheidung'],
 myReq:['طلباتي','My requests','Meine Anträge'],none:['لا يوجد','None','Keine'],
 s_pending:['بانتظار الموافقة','Pending','Ausstehend'],s_ok:['موافق عليها','Approved','Genehmigt'],s_no:['مرفوضة','Rejected','Abgelehnt'],s_counter:['فترة مقترحة','Alternative proposed','Gegenvorschlag'],s_withdrawn:['مسحوبة','Withdrawn','Zurückgezogen'],s_cancel:['ملغاة','Cancelled','Storniert'],
-approve:['موافقة','Approve','Genehmigen'],reject:['رفض','Reject','Ablehnen'],propose:['اقتراح فترة أخرى','Propose other dates','Anderen Zeitraum vorschlagen'],
+approve:['موافقة','Approve','Genehmigen'],reject:['رفض','Reject','Ablehnen'],propose:['اقتراح فترة أخرى','Propose other dates','Anderer Zeitraum'],
 accept:['قبول المقترح','Accept proposal','Vorschlag annehmen'],withdraw:['سحب الطلب','Withdraw','Zurückziehen'],cancelLv:['إلغاء الإجازة','Cancel leave','Urlaub stornieren'],
 proposed:['المقترح','Proposed','Vorgeschlagen'],
-recSick:['تسجيل إجازة مرضية لموظف','Record sick leave for an employee','Krankheit für Mitarbeiter erfassen'],
+recSick:['تسجيل إجازة مرضية','Record sick leave','Krankheit erfassen'],
 employee:['الموظف','Employee','Mitarbeiter'],onLeave:['مجازون هذا الشهر','On leave this month','Diesen Monat im Urlaub'],
 newPlan:['＋ إعداد تايم شيت','＋ Create timesheet','＋ Zeitplan erstellen'],
 month:['الشهر','Month','Monat'],period:['الفترة','Period','Zeitraum'],fullMonth:['شهر كامل','Full month','Ganzer Monat'],range:['من – إلى','From – to','Von – bis'],
-reqHours:['الساعات المطلوبة','Required hours','Soll-Stunden'],
+reqHours:['الساعات المطلوبة','Required hours','Soll-Std.'],
 saveSend:['حفظ وطلب موافقة الموظف','Save & ask employee to approve','Speichern & Zustimmung anfordern'],
-p_pend_emp:['بانتظار موافقة الموظف','Awaiting employee','Wartet auf Mitarbeiter'],p_pend_admin:['تعديل بانتظار الأدمن','Change awaiting admin','Änderung wartet auf Admin'],p_ok:['معتمد','Approved','Freigegeben'],
+p_pend_emp:['بانتظار الموظف','Awaiting employee','Wartet auf Mitarbeiter'],p_pend_admin:['تعديل بانتظار الأدمن','Change awaiting admin','Änderung wartet auf Admin'],p_ok:['معتمد','Approved','Freigegeben'],
 open:['فتح','Open','Öffnen'],planned_h:['مجدولة','Scheduled','Geplant'],
 editPlan:['تعديل الجدول','Edit schedule','Plan bearbeiten'],sendChange:['إرسال التعديل للأدمن','Send change to admin','Änderung an Admin senden'],
 approvePlan:['موافقة على الجدول','Approve schedule','Plan bestätigen'],approveChange:['قبول التعديل','Accept change','Änderung annehmen'],rejectChange:['رفض التعديل','Reject change','Änderung ablehnen'],
 addDay:['إضافة يوم','Add day','Tag hinzufügen'],
 pdf:['🖨 PDF','🖨 PDF','🖨 PDF'],wa:['💬 واتساب','💬 WhatsApp','💬 WhatsApp'],
-closeMonth:['🔒 إغلاق الشهر وإصدار التقرير','🔒 Close month & issue report','🔒 Monat abschließen & Bericht'],reopen:['إعادة فتح الشهر','Reopen month','Monat wieder öffnen'],
+closeMonth:['🔒 إغلاق الشهر وإصدار التقرير','🔒 Close month & issue report','🔒 Monat abschließen'],reopen:['إعادة فتح الشهر','Reopen month','Monat wieder öffnen'],
 closed:['مغلق','Closed','Abgeschlossen'],openM:['مفتوح','Open','Offen'],
-closeConfirm:['إغلاق الشهر يرحّل الفرق إلى الساعات المتراكمة لكل موظف. متابعة؟','Closing carries each employee’s difference into their overtime balance. Continue?','Beim Abschluss wird die Differenz ins Überstundenkonto übertragen. Fortfahren?'],
-notEnded:['لا يمكن إغلاق الشهر قبل انتهائه','A month can’t be closed before it ends','Ein Monat kann erst nach Ende abgeschlossen werden'],
+closeConfirm:['إغلاق الشهر يرحّل الفرق إلى الساعات المتراكمة لكل موظف. متابعة؟','Closing carries each difference into the overtime balance. Continue?','Differenz wird ins Überstundenkonto übertragen. Fortfahren?'],
+notEnded:['لا يمكن إغلاق الشهر قبل انتهائه','A month can’t be closed before it ends','Monat erst nach Ende abschließbar'],
 report:['التقرير الشهري','Monthly report','Monatsbericht'],daysWorked:['أيام العمل','Days worked','Arbeitstage'],leaveDays:['أيام الإجازة','Leave days','Urlaubstage'],
-bankH:['الساعات المتراكمة (ساعة)','Accumulated overtime (h)','Überstunden (Std.)'],alDays:['الإجازة السنوية المتبقية (يوم)','Annual leave left (days)','Resturlaub (Tage)'],
-workedH:['ساعات العمل الفعلية (خارج الإجازة)','Hours actually worked (outside leave)','Tatsächlich gearbeitet (außer Urlaub)'],
-fillMine:['تعبئة من بياناتي','Fill from my data','Meine Daten übernehmen'],
-simTitle:['محاكاة الشهر (نفس حساب التايم شيت)','Month simulation (same engine as the timesheet)','Monatssimulation (gleiche Berechnung)'],
-simAfterAl:['المتبقي من السنوية بعدها','Annual left afterwards','Resturlaub danach'],simAfterBank:['المتبقي من المتراكم بعد الشهر','Overtime left after the month','Überstunden nach dem Monat'],
-simApply:['تنفيذ: إرسال كطلب إجازة حقيقي','Apply: send as a real leave request','Übernehmen: als echten Antrag senden'],
-simWorkHint:['أيام العمل خارج الإجازة تُحسب 8 ساعات، ويمكنك تعديل المجموع','Working days outside the leave count 8 h each; you can edit the total','Arbeitstage außerhalb des Urlaubs zählen 8 Std.; Summe änderbar'],
-detectLoc:['📍 تحديد الولاية من موقعي','📍 Detect state from my location','📍 Bundesland per Standort'],
-locNotDE:['الموقع خارج ألمانيا — بقيت الولاية الحالية','Location is outside Germany — state unchanged','Standort außerhalb Deutschlands — unverändert'],
-locFail:['تعذّر تحديد الموقع','Could not get the location','Standort nicht verfügbar'],
+bankH:['الساعات المتراكمة (ساعة)','Overtime (h)','Überstunden (Std.)'],alDays:['الإجازة المتبقية (يوم)','Annual leave left (days)','Resturlaub (Tage)'],
+workedH:['ساعات العمل الفعلية','Hours actually worked','Tatsächliche Std.'],
+fillMine:['من بياناتي','From my data','Meine Daten'],
+maxH:['الحد الممكن (كل أيام العمل × 8)','Maximum possible (all workdays × 8)','Maximal möglich (alle Arbeitstage × 8)'],lostH:['خُصم بسبب الأيام غير المغطاة','Lost to uncovered days','Abzug für ungedeckte Tage'],simTitle:['محاكاة الإجازة (نفس حساب التايم شيت)','Leave simulation (same engine as the timesheet)','Urlaubssimulation (gleiche Berechnung)'],
+simAfterAl:['السنوية بعدها','Annual left afterwards','Resturlaub danach'],simAfterBank:['المتراكم بعد الشهر','Overtime after the month','Überstunden danach'],
+simApply:['تنفيذ: إرسال كطلب إجازة','Apply: send as leave request','Als Antrag senden'],
+detectLoc:['📍 الولاية من موقعي','📍 State from my location','📍 Bundesland per Standort'],
+locNotDE:['الموقع خارج ألمانيا','Location is outside Germany','Standort außerhalb Deutschlands'],locFail:['تعذّر تحديد الموقع','Could not get the location','Standort nicht verfügbar'],
 holsIn:['العطل الرسمية في {0}','Public holidays in {0}','Feiertage in {0}'],
-lang:['اللغة','Language','Sprache'],employees:['الموظفون','Employees','Mitarbeiter'],addEmp:['＋ إضافة موظف','＋ Add employee','＋ Mitarbeiter hinzufügen'],
-name:['الاسم الكامل','Full name','Vollständiger Name'],short:['الاختصار','Short name','Kürzel'],color:['اللون','Color','Farbe'],role:['الصلاحية','Role','Rolle'],
-phone:['رقم الهاتف','Phone','Telefon'],email:['البريد الإلكتروني (Gmail للدخول)','Email (Gmail for sign-in)','E-Mail (Gmail zur Anmeldung)'],hire:['تاريخ التعيين','Hire date','Eintrittsdatum'],
+lang:['اللغة','Language','Sprache'],employees:['الموظفون','Employees','Mitarbeiter'],addEmp:['＋ موظف','＋ Employee','＋ Mitarbeiter'],
+name:['الاسم الكامل','Full name','Vollständiger Name'],short:['الاختصار','Short','Kürzel'],color:['اللون','Color','Farbe'],role:['الصلاحية','Role','Rolle'],
+phone:['رقم الهاتف','Phone','Telefon'],email:['البريد (Gmail للدخول)','Email (Gmail sign-in)','E-Mail (Gmail-Anmeldung)'],hire:['تاريخ التعيين','Hire date','Eintrittsdatum'],
 needFields:['الاسم الكامل والهاتف والبريد مطلوبة','Full name, phone and email are required','Name, Telefon und E-Mail sind Pflicht'],dupEmail:['البريد مستخدم لموظف آخر','Email already used','E-Mail bereits vergeben'],
-sickMax:['الحد السنوي للمرضية','Yearly sick-day limit','Jährl. Kranktage-Limit'],
-workSet:['إعدادات الدوام (تُنشر للجميع)','Work settings (published to everyone)','Arbeitszeit (gilt für alle)'],dayStart:['بداية الدوام','Start','Beginn'],dayEnd:['نهاية الدوام','End','Ende'],
-monthly:['الساعات الشهرية المطلوبة','Required monthly hours','Monatliche Soll-Std.'],state:['الولاية (العطل الألمانية)','State (German holidays)','Bundesland (Feiertage)'],
-dedTitle:['طريقة استقطاع الإجازة الاعتيادية','How regular leave is deducted','Abzug bei regulärem Urlaub'],
+sickMax:['حد المرضية السنوي','Yearly sick limit','Kranktage-Limit'],
+secBasic:['البيانات الأساسية','Basic data','Stammdaten'],secCalc:['بدء الحساب في البرنامج (السوبر أدمن)','Start of tracking in the app (super admin)','Erfassungsbeginn (Super-Admin)'],
+trackFrom:['بدء الحساب من شهر','Start tracking from month','Erfassung ab Monat'],openBank:['الساعات المتراكمة في البداية','Opening overtime','Überstunden zu Beginn'],openAl:['الإجازات المتبقية في البداية','Opening annual leave','Resturlaub zu Beginn'],
+alYear:['الإجازة السنوية (يوم/سنة)','Annual leave (days/year)','Jahresurlaub (Tage/Jahr)'],
+trackHint:['أدخل الرصيد الافتتاحي كما هو في أول يوم من شهر بدء الحساب. الأيام قبل هذا الشهر لا تدخل في الحساب، وتُضاف الإجازة السنوية تلقائياً في كل ذكرى تعيين تقع من بداية هذا الشهر فصاعداً.','Enter the opening balances as of the first day of the start month. Earlier days are not counted; annual leave is added automatically on every hire anniversary from that month onwards.','Anfangssalden zum 1. Tag des Startmonats eingeben. Frühere Tage zählen nicht; Jahresurlaub wird an jedem Eintrittsjahrestag ab diesem Monat gutgeschrieben.'],
+nextAcc:['الإضافة السنوية القادمة','Next annual addition','Nächste Gutschrift'],accNote:['أُضيفت {0} يوم إجازة سنوية (ذكرى التعيين {1})','{0} annual leave days added (hire anniversary {1})','{0} Urlaubstage gutgeschrieben (Jahrestag {1})'],
+workSet:['إعدادات الدوام (تُنشر للجميع)','Work settings (for everyone)','Arbeitszeit (für alle)'],dayStart:['بداية الدوام','Start','Beginn'],dayEnd:['نهاية الدوام','End','Ende'],
+monthly:['الساعات الشهرية','Monthly hours','Monatliche Std.'],state:['الولاية (العطل)','State (holidays)','Bundesland (Feiertage)'],
+dedTitle:['استقطاع الإجازة الاعتيادية','Deduction of regular leave','Abzug regulärer Urlaub'],
 ded_bank_first:['من المتراكم أولاً ثم السنوية','Overtime first, then annual','Erst Überstunden, dann Urlaub'],ded_annual_first:['من السنوية أولاً ثم المتراكم','Annual first, then overtime','Erst Urlaub, dann Überstunden'],
 ded_annual:['من السنوية فقط','Annual leave only','Nur Jahresurlaub'],ded_bank:['من المتراكم فقط','Overtime only','Nur Überstunden'],
-publish:['📢 حفظ ونشر لجميع الموظفين','📢 Save & publish to all employees','📢 Speichern & an alle veröffentlichen'],
-calcNote:['8 ساعات يومياً × 5 أيام + 30 دقيقة استراحة (08:00–16:30). الإجازة المغطاة والعطل الرسمية = 8 ساعات، والإجازة غير المغطاة = 0. الفائض يتراكم ويُرحَّل، والنقص يُعوَّض من الرصيد.','8 h a day × 5 days + 30 min break (08:00–16:30). Covered leave and public holidays = 8 h, uncovered leave = 0. Surplus carries over, shortfalls are covered from the balance.','8 Std./Tag × 5 Tage + 30 Min. Pause (08:00–16:30). Gedeckter Urlaub und Feiertage = 8 Std., ungedeckt = 0. Plus wird übertragen, Minus ausgeglichen.'],
-backup:['النسخ الاحتياطي على Google Drive','Google Drive backup','Google-Drive-Sicherung'],pickFolder:['اختيار مجلد الباك اب','Choose backup folder','Sicherungsordner wählen'],
-driveNone:['لم يُحدَّد مجلد بعد','No folder selected yet','Noch kein Ordner gewählt'],syncNow:['مزامنة الآن','Sync now','Jetzt synchronisieren'],
+publish:['📢 حفظ ونشر للجميع','📢 Save & publish to all','📢 Speichern & veröffentlichen'],
+calcNote:['8 ساعات يومياً × 5 أيام + 30 دقيقة استراحة (08:00–16:30). الإجازة المغطاة والعطل = 8 ساعات، وغير المغطاة = 0. الفائض يتراكم ويُرحَّل، والنقص يُعوَّض من الرصيد.','8 h/day × 5 days + 30 min break (08:00–16:30). Covered leave and holidays = 8 h, uncovered = 0. Surplus carries over; shortfalls are covered from the balance.','8 Std./Tag × 5 Tage + 30 Min. Pause (08:00–16:30). Gedeckter Urlaub/Feiertage = 8 Std., ungedeckt = 0.'],
+backup:['النسخ على Google Drive','Google Drive','Google Drive'],pickFolder:['اختيار المجلد','Choose folder','Ordner wählen'],
+driveNone:['لم يُحدَّد مجلد','No folder selected','Kein Ordner gewählt'],syncNow:['مزامنة الآن','Sync now','Jetzt synchronisieren'],
 synced:['تمت المزامنة ✓','Synced ✓','Synchronisiert ✓'],syncFail:['فشلت المزامنة: ','Sync failed: ','Sync fehlgeschlagen: '],
 exportJ:['تصدير JSON','Export JSON','JSON exportieren'],importJ:['استيراد JSON','Import JSON','JSON importieren'],
 saved:['تم الحفظ ✓','Saved ✓','Gespeichert ✓'],sure:['هل أنت متأكد؟','Are you sure?','Sind Sie sicher?'],
 notifs:['الإشعارات','Notifications','Mitteilungen'],noNotifs:['لا توجد إشعارات','No notifications','Keine Mitteilungen'],
 n_lvReq:['{0} طلب {1}: {2}','{0} requested {1}: {2}','{0} beantragt {1}: {2}'],
-n_lvOk:['تمت الموافقة على إجازتك: {0}','Your leave was approved: {0}','Ihr Urlaub wurde genehmigt: {0}'],
-n_lvNo:['رُفضت/أُلغيت إجازتك: {0}','Your leave was rejected/cancelled: {0}','Ihr Urlaub wurde abgelehnt/storniert: {0}'],
-n_lvCounter:['اقترح {0} فترة أخرى لإجازتك: {1}','{0} proposed other dates for your leave: {1}','{0} schlägt einen anderen Zeitraum vor: {1}'],
-n_lvAcc:['{0} قبل الفترة المقترحة: {1}','{0} accepted the proposed dates: {1}','{0} hat den Vorschlag angenommen: {1}'],
-n_lvRej:['{0} رفض الفترة المقترحة','{0} rejected the proposed dates','{0} hat den Vorschlag abgelehnt'],
-n_lvWd:['{0} سحب طلب الإجازة','{0} withdrew the leave request','{0} hat den Antrag zurückgezogen'],
-n_plan:['تايم شيت {0} بانتظار موافقتك','Your timesheet for {0} awaits your approval','Ihr Zeitplan für {0} wartet auf Zustimmung'],
-n_planOk:['{0} وافق على تايم شيت {1}','{0} approved the timesheet for {1}','{0} hat den Zeitplan {1} bestätigt'],
+n_lvOk:['تمت الموافقة على إجازتك: {0}','Your leave was approved: {0}','Urlaub genehmigt: {0}'],
+n_lvNo:['رُفضت/أُلغيت إجازتك: {0}','Your leave was rejected/cancelled: {0}','Urlaub abgelehnt/storniert: {0}'],
+n_lvCounter:['اقترح {0} فترة أخرى لإجازتك: {1}','{0} proposed other dates: {1}','{0} schlägt anderen Zeitraum vor: {1}'],
+n_lvAcc:['{0} قبل الفترة المقترحة: {1}','{0} accepted the proposal: {1}','{0} hat angenommen: {1}'],
+n_lvRej:['{0} رفض الفترة المقترحة','{0} rejected the proposal','{0} hat abgelehnt'],
+n_lvWd:['{0} سحب طلب الإجازة','{0} withdrew the request','{0} hat zurückgezogen'],
+n_plan:['تايم شيت {0} بانتظار موافقتك','Your timesheet for {0} awaits approval','Zeitplan {0} wartet auf Zustimmung'],
+n_planOk:['{0} وافق على تايم شيت {1}','{0} approved timesheet {1}','{0} hat Zeitplan {1} bestätigt'],
 n_planChg:['{0} طلب تعديل تايم شيت {1}','{0} requested a change to {1}','{0} möchte {1} ändern'],
-n_chgOk:['تم قبول تعديلك على {0}','Your change to {0} was accepted','Ihre Änderung an {0} wurde angenommen'],
-n_chgNo:['رُفض تعديلك على {0}','Your change to {0} was rejected','Ihre Änderung an {0} wurde abgelehnt'],
-n_sick:['سُجّلت لك إجازة مرضية: {0}','Sick leave recorded for you: {0}','Krankheit für Sie erfasst: {0}'],
-n_cfg:['{0} نشر إعدادات دوام جديدة تنطبق عليك','{0} published new work settings that apply to you','{0} hat neue Arbeitszeit-Einstellungen veröffentlicht'],
+n_chgOk:['قُبل تعديلك على {0}','Your change to {0} was accepted','Änderung an {0} angenommen'],
+n_chgNo:['رُفض تعديلك على {0}','Your change to {0} was rejected','Änderung an {0} abgelehnt'],
+n_sick:['سُجّلت لك إجازة مرضية: {0}','Sick leave recorded: {0}','Krankheit erfasst: {0}'],
+n_cfg:['{0} نشر إعدادات دوام جديدة','{0} published new work settings','{0} hat neue Einstellungen veröffentlicht'],
+n_review:['{0} أدخل تايم شيت سابق ({1}) بانتظار تدقيقك','{0} entered a past timesheet ({1}) for your review','{0} hat Zeiten ({1}) zur Prüfung erfasst'],
+n_revOk:['{0} صادق على التايم شيت ({1})','{0} confirmed the timesheet ({1})','{0} hat bestätigt ({1})'],n_revNo:['{0} رفض التايم شيت ({1})','{0} rejected the timesheet ({1})','{0} hat abgelehnt ({1})'],
+pastTs:['📝 إدخال تايم شيت سابق','📝 Enter past timesheet','📝 Vergangene Zeiten erfassen'],
+pastHint:['حدّد الأيام وأوقاتها، ثم تُرسل للموظف للتدقيق. لا تُحتسب حتى يوافق.','Set the days and times; they go to the employee for review and count only after approval.','Tage/Zeiten festlegen; zählen erst nach Bestätigung.'],
+sendReview:['إرسال للموظف للتدقيق','Send to employee for review','Zur Prüfung senden'],
+toReview:['تايم شيت بانتظار تدقيقك','Timesheets awaiting your review','Zeiten zur Prüfung'],confirmAll:['مصادقة وتثبيت','Confirm & lock in','Bestätigen'],rejectAll:['رفض','Reject','Ablehnen'],
+byWho:['أدخله {0}','Entered by {0}','Erfasst von {0}'],sentReview:['بانتظار تدقيق الموظف','Awaiting employee review','Wartet auf Prüfung'],
 leaveOf:['مجاز','on leave','im Urlaub'],
-asUser:['تبديل المستخدم (وضع التجربة على جهاز واحد)','Switch user (single-device mode)','Benutzer wechseln (Einzelgerät)'],
-waHint:['اختر المحادثة أو الكروب في واتساب','Pick the chat or group in WhatsApp','Chat oder Gruppe in WhatsApp wählen'],
+asUser:['تبديل المستخدم (وضع جهاز واحد)','Switch user (single-device mode)','Benutzer wechseln'],
+waHint:['اختر المحادثة أو الكروب','Pick the chat or group','Chat oder Gruppe wählen'],
 total:['المجموع','Total','Summe'],
-profile:['خلاصة الموظف','Employee summary','Mitarbeiterübersicht'],tenure:['مدة الخدمة','Time in service','Betriebszugehörigkeit'],
+profile:['خلاصة الموظف','Employee summary','Übersicht'],tenure:['مدة الخدمة','Time in service','Zugehörigkeit'],
 ymd:['{0} سنة، {1} شهر، {2} يوم','{0} y, {1} m, {2} d','{0} J., {1} M., {2} T.'],totalDays:['إجمالي الأيام','Total days','Tage gesamt'],
 photo:['📷 تغيير الصورة','📷 Change photo','📷 Foto ändern'],
 banners:['البانرات المعروضة','Banners to show','Angezeigte Banner'],
 b_today:['اليوم','Today','Heute'],b_month:['هذا الشهر','This month','Dieser Monat'],b_bank:['الساعات المتراكمة','Overtime','Überstunden'],b_al:['الإجازة السنوية','Annual leave','Jahresurlaub'],
 b_sick:['المرضية','Sick days','Krankheitstage'],b_next:['إجازتي القادمة','My next leave','Nächster Urlaub'],b_pend:['بانتظار قرارك','Awaiting you','Wartet auf Sie'],b_ten:['مدة الخدمة','Service','Zugehörigkeit'],b_team:['المجازون اليوم','On leave today','Heute im Urlaub'],
 noneNext:['لا توجد إجازة قادمة','No upcoming leave','Kein geplanter Urlaub'],
-signIn:['الدخول بحساب Google','Sign in with Google','Mit Google anmelden'],offline:['متابعة بدون مزامنة (هذا الجهاز فقط)','Continue offline (this device only)','Offline fortfahren (nur dieses Gerät)'],
-notAllowed:['البريد {0} غير مضاف. اطلب من الأدمن إضافتك.','{0} is not registered. Ask the admin to add you.','{0} ist nicht registriert. Bitte Admin fragen.'],
-signOut:['تسجيل الخروج','Sign out','Abmelden'],noFile:['لم يُعثر على ملف البيانات المشترك. اطلب من السوبر أدمن مشاركته.','Shared data file not found. Ask the super admin to share it.','Gemeinsame Datei nicht gefunden. Super-Admin fragen.'],
+signIn:['الدخول بحساب Google','Sign in with Google','Mit Google anmelden'],offline:['متابعة بدون مزامنة (هذا الجهاز فقط)','Continue offline (this device only)','Offline fortfahren'],
+notAllowed:['البريد {0} غير مضاف. اطلب من الأدمن إضافتك.','{0} is not registered. Ask the admin.','{0} ist nicht registriert.'],
+signOut:['تسجيل الخروج','Sign out','Abmelden'],noFile:['لم يُعثر على ملف البيانات المشترك.','Shared data file not found.','Gemeinsame Datei nicht gefunden.'],
 loginSub:['الدوام والإجازات والجداول','Time, leave and schedules','Zeit, Urlaub und Dienstpläne'],
 };
 const LI={ar:0,en:1,de:2};
 let lang=localStorage.tsLang||((navigator.language||'').startsWith('de')?'de':(navigator.language||'').startsWith('ar')?'ar':'en');
 const t=(k,...a)=>{let s=(W[k]||[k,k,k])[LI[lang]];a.forEach((v,i)=>s=s.split('{'+i+'}').join(v));return s};
 const LOC=()=>({ar:'ar-IQ-u-nu-latn',en:'en-GB',de:'de-DE'})[lang];
+
 /* ================= utils ================= */
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),uid=()=>Math.random().toString(36).slice(2,10);
 const pad=n=>String(n).padStart(2,'0'),ymd=(y,m,d)=>y+'-'+pad(m)+'-'+pad(d);
@@ -200,30 +223,43 @@ const days=(a,b)=>{const o=[];for(let d=a;d<=b&&o.length<800;d=addD(d,1))o.push(
 const tm=s=>{const p=String(s||'').split(':');return(+p[0]||0)*60+(+p[1]||0)};
 const iso=x=>'\u2066'+x+'\u2069',hm=m=>{m=Math.round(m||0);const a=Math.abs(m);return iso((m<0?'−':'')+Math.floor(a/60)+':'+pad(a%60))},sg=m=>m>0?iso('+')+hm(m):hm(m);
 const clean=s=>String(s).replace(/[\u2066\u2069]/g,'');
-const fmtCache={};const fmt=(o)=>{const k=lang+JSON.stringify(o);return fmtCache[k]||(fmtCache[k]=new Intl.DateTimeFormat(LOC(),o))};
+const fmtCache={};const fmt=o=>{const k=lang+JSON.stringify(o);return fmtCache[k]||(fmtCache[k]=new Intl.DateTimeFormat(LOC(),o))};
 const mtitle=m=>fmt({month:'long',year:'numeric'}).format(s2d(mFirst(m)));
 const dlong=s=>fmt({weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(s2d(s));
 const dshort=s=>iso(fmt({day:'numeric',month:'short'}).format(s2d(s)));
+const dfull=s=>iso(fmt({day:'numeric',month:'short',year:'numeric'}).format(s2d(s)));
 const wdn=s=>fmt({weekday:'short'}).format(s2d(s));
+const dtime=ms=>iso(fmt({day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(ms)));/* 24 h */
 const rng=(a,b)=>dshort(a)+(b&&b!==a?' → '+dshort(b):'');
 function tenure(h){if(!h)return null;const a=s2d(h),b=s2d(today());if(b<a)return{y:0,m:0,d:0,tot:0};let y=b.getFullYear()-a.getFullYear(),m=b.getMonth()-a.getMonth(),d=b.getDate()-a.getDate();
  if(d<0){m--;d+=new Date(b.getFullYear(),b.getMonth(),0).getDate()}if(m<0){y--;m+=12}return{y,m,d,tot:Math.round((b-a)/864e5)}}
+/* 24-hour time selector (no AM/PM anywhere) */
+function tsel(id,v){const[h,m]=(v||'08:00').split(':').map(Number),mins=[...new Set([...Array(12)].map((_,i)=>i*5).concat(m))].sort((a,b)=>a-b);
+ return`<div class="tsel" id="${id}"><select data-h aria-label="HH">${[...Array(24)].map((_,i)=>`<option ${i===h?'selected':''}>${pad(i)}</option>`).join('')}</select><b>:</b><select data-m aria-label="MM">${mins.map(i=>`<option ${i===m?'selected':''}>${pad(i)}</option>`).join('')}</select></div>`}
+const tval=(root,id)=>{const b=root.querySelector('#'+id);return b?b.querySelector('[data-h]').value+':'+b.querySelector('[data-m]').value:''};
+const fld=(label,inner)=>`<label class="fld"><span>${label}</span>${inner}</label>`;
 
 /* ================= data ================= */
 const PAL=['#1f8a8d','#e8743b','#6070dc','#c2417a','#2f7d4f','#a8761b','#7a5cc7','#0f6fa8','#b3261e','#5a6b2f'];
 const BANNERS=['today','month','bank','al','sick','next','pend','team','ten'];
 const DEF=()=>({rev:0,cfg:{start:'08:00',end:'16:30',brk:30,monthly:160,state:'HE',ded:'bank_first'},me:'e1',
- emps:[{id:'e1',name:'Ali Al-Sarraf',short:'ALI',phone:'',email:'',hire:'',color:PAL[0],role:'super',al:13,bank:16*60,sickMax:10,sickUsed:0,banners:BANNERS.slice()}],plans:[],att:{},leaves:[],closed:{},notes:[]});
+ emps:[{id:'e1',name:'Ali Al-Sarraf',short:'ALI',phone:'',email:'',hire:'',color:PAL[0],role:'super',al:13,bank:16*60,alYear:30,trackFrom:today().slice(0,7),sickMax:10,sickUsed:0,banners:BANNERS.slice()}],plans:[],att:{},leaves:[],closed:{},notes:[]});
 let S;try{S=JSON.parse(localStorage.afsTS||'null')}catch(_){S=null}if(!S)S=DEF();
 function norm(){['plans','leaves','notes','emps'].forEach(k=>S[k]=S[k]||[]);S.att=S.att||{};S.closed=S.closed||{};S.cfg=Object.assign(DEF().cfg,S.cfg||{});S.rev=S.rev||0;
- S.leaves.forEach(l=>{if(l.type==='annual')l.type='regular';if(!l.kinds){l.kinds={};(l.list||[]).forEach(d=>l.kinds[d]=l.type==='sick'?'sick':(l.compDays||[]).includes(d)?'comp':'annual')}});
- S.emps.forEach(e=>{e.banners=e.banners||BANNERS.slice()})}
+ S.leaves.forEach(l=>{if(l.type==='annual')l.type='regular';l.kinds=l.kinds||{}});
+ S.emps.forEach(e=>{e.banners=e.banners||BANNERS.slice();e.alYear=e.alYear??30;e.trackFrom=e.trackFrom||'';e.sickMax=e.sickMax||0;e.sickUsed=e.sickUsed||0})}
 norm();
-let VER=0;/* bumps on every change -> caches */
+let VER=0;
 const emp=id=>S.emps.find(e=>e.id===id),me=()=>emp(S.me)||S.emps[0];
 const isSuper=()=>me().role==='super',isAdmin=()=>['super','admin'].includes(me().role),canPlan=()=>['super','admin','planner'].includes(me().role);
 const admins=()=>S.emps.filter(e=>['super','admin'].includes(e.role)).map(e=>e.id);
 function notify(to,k,...a){(Array.isArray(to)?to:[to]).filter(x=>x&&x!==S.me).forEach(x=>S.notes.push({id:uid(),to:x,k,a,at:Date.now(),read:false}));S.notes=S.notes.slice(-400)}
+const tStart=e=>e&&e.trackFrom?mFirst(e.trackFrom):'';
+/* annual leave is added automatically on every hire anniversary on/after the tracking start */
+function anniv(e,after){if(!e.hire)return'';const md=e.hire.slice(5);let y=+after.slice(0,4);for(let i=0;i<300;i++,y++){let d=y+'-'+md;if(md==='02-29'&&dim(y,2)<29)d=y+'-02-28';if(d>after)return d}return''}
+function accrue(){let ch=false;const T=today();S.emps.forEach(e=>{if(!e.hire||!e.trackFrom||!(e.alYear>0))return;let last=e.lastAcc||addD(tStart(e),-1),d;
+  while((d=anniv(e,last))&&d<=T){if(d>e.hire){e.al=Math.round((e.al+e.alYear)*100)/100;S.notes.push({id:uid(),to:e.id,k:'accNote',a:[e.alYear,d],at:Date.now(),read:false});ch=true}last=d}
+  if(last!==e.lastAcc){e.lastAcc=last;ch=true}});return ch}
 
 /* ================= German public holidays (computed locally) ================= */
 const STATES={BW:'Baden-Württemberg',BY:'Bayern',BE:'Berlin',BB:'Brandenburg',HB:'Bremen',HH:'Hamburg',HE:'Hessen',MV:'Mecklenburg-Vorpommern',NI:'Niedersachsen',NW:'Nordrhein-Westfalen',RP:'Rheinland-Pfalz',SL:'Saarland',SN:'Sachsen',ST:'Sachsen-Anhalt',SH:'Schleswig-Holstein',TH:'Thüringen'};
@@ -244,48 +280,48 @@ function hols(y,st){st=st||S.cfg.state;const key=y+st;if(HC[key])return HC[key];
 const holName=s=>{const h=hols(+s.slice(0,4)).get(s);return h?h[LI[lang]]:''};
 const isWork=s=>dow(s)<5&&!holName(s);
 
-/* ================= calculation engine (used by the timesheet AND the simulator) ================= */
-const DAY=()=>tm(S.cfg.end)-tm(S.cfg.start)-S.cfg.brk; /* 08:00–16:30 − 30 min = 480 */
+/* ================= calculation engine (timesheet AND simulator) ================= */
+const DAY=()=>tm(S.cfg.end)-tm(S.cfg.start)-S.cfg.brk;
 const span=(s,e,b)=>{const a=tm(s);let z=tm(e);if(z<a)z+=1440;return Math.max(0,z-a-(b==null?S.cfg.brk:b))};
 const ORDER={bank_first:['comp','annual'],annual_first:['annual','comp'],annual:['annual'],bank:['comp']};
-/* give every leave day a source: annual / comp (overtime) / unpaid (not covered = 0 h) / sick */
 function allocate(type,list,al,bankMin,policy){const kinds={},n={annual:0,comp:0,unpaid:0,sick:0};
  if(type==='sick'){list.forEach(d=>{kinds[d]='sick';n.sick++});return{kinds,...n}}
  const ord=type==='comp'?['comp']:(ORDER[policy||S.cfg.ded]||ORDER.bank_first),cap={annual:Math.max(0,Math.floor(al)),comp:Math.max(0,Math.floor(bankMin/DAY()))};
  list.forEach(d=>{const k=ord.find(x=>cap[x]>0)||'unpaid';if(k!=='unpaid')cap[k]--;kinds[d]=k;n[k]++});return{kinds,...n}}
 const leaveDays=(a,b)=>{const all=days(a,b);return{list:all.filter(isWork),hol:all.filter(d=>dow(d)<5&&holName(d))}};
 const dayCredit=k=>k==='unpaid'?0:DAY();
-/* fast index of leaves: emp -> date -> {l,k} (rebuilt only when data changes) */
 let IDX=null,IDXv=-1;
 function idx(){if(IDXv===VER)return IDX;IDX={ok:{},pend:{}};S.leaves.forEach(l=>{const box=l.st==='ok'?IDX.ok:['pending','counter'].includes(l.st)?IDX.pend:null;if(!box)return;const m=box[l.emp]||(box[l.emp]={});(l.list||[]).forEach(d=>m[d]={l,k:(l.kinds||{})[d]||'annual'})});IDXv=VER;return IDX}
 const leaveAt=(id,d)=>(idx().ok[id]||{})[d],pendAt=(id,d)=>(idx().pend[id]||{})[d];
 const planOf=(id,m)=>S.plans.find(p=>p.emp===id&&p.ym===m);
 const okDays=p=>p?(p.st==='ok'?p.days:(p.okDays||null)):null;
-function dayInfo(id,d){const h=holName(d),we=dow(d)>=5,lv=leaveAt(id,d),a=(S.att[id]||{})[d],p=planOf(id,d.slice(0,7)),od=okDays(p),pd=od&&od[d];
+const attAt=(id,d)=>(S.att[id]||{})[d];
+function dayInfo(id,d){const e=emp(id);if(tStart(e)&&d<tStart(e))return{k:'pre',min:0};
+ const h=holName(d),we=dow(d)>=5,lv=leaveAt(id,d),a0=attAt(id,d),a=a0&&a0.st!=='p'?a0:null,rv=a0&&a0.st==='p',p=planOf(id,d.slice(0,7)),od=okDays(p),pd=od&&od[d];
  if(lv&&!we&&!h)return{k:lv.k,min:dayCredit(lv.k),lv:lv.l};
  if(a){const min=span(a.s,a.e,a.b);return{k:min>=DAY()?'work':'short',min,src:'att',a}}
- if(pd){const min=span(pd.s,pd.e,pd.b);return{k:min>=DAY()?'work':'short',min,src:'plan',a:pd}}
+ if(pd){const min=span(pd.s,pd.e,pd.b);return{k:min>=DAY()?'work':'short',min,src:'plan',a:pd,rv}}
  if(h&&!we)return{k:'hol',min:DAY(),h};
- if(we)return{k:'we',min:0};
+ if(we)return{k:'we',min:0,rv};
  const inPlan=od?(d>=p.from&&d<=p.to):true;
- if(inPlan&&d<=today())return{k:'absent',min:0};
- return{k:'none',min:0}}
+ if(inPlan&&d<=today())return{k:'absent',min:0,rv,ra:a0};
+ return{k:'none',min:0,rv,ra:a0}}
 const MS={};
 function monthStat(id,m){const c=S.closed[m];if(c&&c.rows[id])return Object.assign({closed:true},c.rows[id]);
- const key=VER+'|'+id+'|'+m+'|'+today();if(MS[key])return MS[key];
- const p=planOf(id,m),req=(p&&okDays(p)?+p.req:+S.cfg.monthly)*60;let cr=0;const n={work:0,short:0,absent:0,annual:0,comp:0,sick:0,hol:0,unpaid:0};
- days(mFirst(m),mLast(m)).forEach(d=>{const x=dayInfo(id,d);cr+=x.min;if(n[x.k]!=null)n[x.k]++});
- const e=emp(id)||{},bank=e.bank||0,diff=cr-req,cov=diff<0?Math.min(-diff,Math.max(0,bank)):0;
- return MS[key]={cr,req,diff,n,bankBefore:bank,cov,bankAfter:bank+diff,ok:diff>=0||bank+diff>=0,al:e.al||0,sick:e.sickUsed||0}}
-/* simulator: the same rules on virtual numbers for one month */
-function simulate(m,a,b,bankH,al,outsideH,policy){const D=DAY(),wd=days(mFirst(m),mLast(m)).filter(isWork),{list:all,hol}=leaveDays(a,b),list=all.filter(d=>d.startsWith(m)),A=allocate('regular',all,al,bankH*60,policy),
+ const key=VER+'|'+id+'|'+m+'|'+today();if(MS[key])return MS[key];const e=emp(id)||{},pre=e.trackFrom&&m<e.trackFrom;
+ const p=planOf(id,m),req=pre?0:(p&&okDays(p)?+p.req:+S.cfg.monthly)*60;let cr=0;const n={work:0,short:0,absent:0,annual:0,comp:0,sick:0,hol:0,unpaid:0};
+ if(!pre)days(mFirst(m),mLast(m)).forEach(d=>{const x=dayInfo(id,d);cr+=x.min;if(n[x.k]!=null)n[x.k]++});
+ const bank=e.bank||0,diff=cr-req,cov=diff<0?Math.min(-diff,Math.max(0,bank)):0;
+ return MS[key]={cr,req,diff,n,pre,bankBefore:bank,cov,bankAfter:bank+diff,ok:diff>=0||bank+diff>=0,al:e.al||0,sick:e.sickUsed||0}}
+function simulate(m,a,b,bankH,al,policy){const D=DAY(),wd=days(mFirst(m),mLast(m)).filter(isWork),{list:all,hol}=leaveDays(a,b),list=all.filter(d=>d.startsWith(m)),A=allocate('regular',all,al,bankH*60,policy),
  inMonth={annual:0,comp:0,unpaid:0};list.forEach(d=>inMonth[A.kinds[d]]++);
- const outside=wd.filter(d=>!list.includes(d)),hd=days(mFirst(m),mLast(m)).filter(d=>dow(d)<5&&holName(d)).length,defOut=(outside.length+hd)*D,outMin=outsideH==null?defOut:outsideH*60,
- leaveMin=(inMonth.annual+inMonth.comp)*D,cr=leaveMin+outMin,req=+S.cfg.monthly*60,diff=cr-req,bankMid=bankH*60-A.comp*D,cov=diff<0?Math.min(-diff,Math.max(0,bankMid)):0;
- return{list,all,hol,A,inMonth,outside,hd,defOut,outMin,leaveMin,cr,req,diff,cov,bankAfter:bankMid+diff,alAfter:al-A.annual,ok:diff>=0||bankMid+diff>=0}}
+ const outside=wd.filter(d=>!list.includes(d)),hd=days(mFirst(m),mLast(m)).filter(d=>dow(d)<5&&holName(d)).length,cr=(inMonth.annual+inMonth.comp+outside.length+hd)*D,req=+S.cfg.monthly*60,diff=cr-req;
+ return{list,all,hol,A,inMonth,outside,hd,cr,req,diff,alAfter:al-A.annual}}
+
 /* ================= UI helpers ================= */
-function toast(m){const x=$('#toast');x.textContent=m;x.style.display='block';clearTimeout(x.h);x.h=setTimeout(()=>x.style.display='none',3200)}
-function sheet(h){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="sh">${h}</div>`;o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o);return o}
+function toast(m){const x=$('#toast');x.textContent=m;x.style.display='block';clearTimeout(x.h);x.h=setTimeout(()=>x.style.display='none',3000)}
+function sheet(title,body){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class="sh"><div class="shh"><h2>${title}</h2><button type="button" class="x" aria-label="close">✕</button></div><div class="shb">${body||''}</div></div>`;
+ o.onclick=e=>{if(e.target===o)o.remove()};o.querySelector('.x').onclick=()=>o.remove();document.body.appendChild(o);return o}
 const KC={work:'var(--ok)',short:'var(--wt)',absent:'var(--er)',annual:'var(--an)',comp:'var(--cp)',sick:'var(--sk)',hol:'var(--ho)',unpaid:'var(--er)'};
 const legend=(ks=['work','short','absent','annual','comp','unpaid','sick','hol'])=>`<div class="lg">${ks.map(k=>`<span><i style="background:${KC[k]}"></i>${t('k_'+k)}</span>`).join('')}</div>`;
 const stBadge=(k,cls)=>`<span class="st ${cls}">${k}</span>`;
@@ -293,7 +329,7 @@ const LVI={annual:'🌴',comp:'⏱',sick:'🤒',unpaid:'✕'};
 const avatar=(e,big)=>e.photo?`<img class="av ${big?'big':''}" src="${e.photo}" alt="">`:`<span class="av ${big?'big':''}" style="background:${e.color}">${esc((e.name||'?').trim()[0]||'?')}</span>`;
 let tab='home',ym=today().slice(0,7),calWho='';
 const navArrows=()=>lang==='ar'?['›','‹']:['‹','›'];
-function nav(){const[a,b]=navArrows();return`<div class="card row"><button data-m="-1">${a}</button><b>${mtitle(ym)}</b><button data-m="1">${b}</button></div>`}
+function nav(){const[a,b]=navArrows();return`<div class="mnav"><button data-m="-1" aria-label="prev">${a}</button><b>${mtitle(ym)}</b><button data-m="1" aria-label="next">${b}</button></div>`}
 function bindNav(){document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ym=addM(ym,+b.dataset.m);render()})}
 let WDH=null;
 function calGrid(m,cell){const y=+m.slice(0,4),mo=+m.slice(5,7),f=dow(mFirst(m)),T=today(),out=[];
@@ -301,42 +337,47 @@ function calGrid(m,cell){const y=+m.slice(0,4),mo=+m.slice(5,7),f=dow(mFirst(m))
  for(let i=0;i<f;i++)out.push('<div></div>');
  for(let d=1;d<=dim(y,mo);d++){const s=ymd(y,mo,d),c=cell(s);out.push(`<div class="d ${c.cls||''}${s===T?' today':''}" data-day="${s}"><b>${d}</b>${c.html||''}</div>`)}
  return`<div class="cal">${WDH.h}${out.join('')}</div>`}
-/* ---- range picker on the calendar (used everywhere instead of date fields) ---- */
-function rangePicker(box,o){let vm=(o.a||today()).slice(0,7),a=o.a||'',b=o.b||'',step=a&&!b?'to':'from';
+/* range picker on the calendar (used instead of date fields) */
+function rangePicker(box,o){let vm=(o.a||o.start||today()).slice(0,7),a=o.a||'',b=o.b||'',step=a&&!b?'to':'from';
  const draw=()=>{const[l,r]=navArrows(),lo=a&&b?(a<b?a:b):a,hi=a&&b?(a<b?b:a):a;
-  box.innerHTML=`<div class="row" style="margin-bottom:6px"><button type="button" data-pm="-1">${l}</button><b>${mtitle(vm)}</b><button type="button" data-pm="1">${r}</button></div>`+
+  box.innerHTML=`<div class="mnav" style="margin-bottom:8px">${o.years?`<button type="button" data-pm="-12">${l+l}</button>`:''}<button type="button" data-pm="-1">${l}</button><b>${mtitle(vm)}</b><button type="button" data-pm="1">${r}</button>${o.years?`<button type="button" data-pm="12">${r+r}</button>`:''}</div>`+
   calGrid(vm,d=>{const c=o.mark?o.mark(d,lo,hi):{cls:dow(d)>=5?'we':holName(d)?'hol':''};let cls=c.cls||'';if(lo&&d>=lo&&d<=(hi||lo))cls+=' sel';if(o.min&&d<o.min||o.max&&d>o.max)cls+=' out';return{cls,html:c.html||(holName(d)&&dow(d)<5?'<span>🏛</span>':'')}})+
-  `<div class="mu" style="margin-top:6px">${lo?`📅 <b>${rng(lo,hi)}</b>`:t('errDates')}</div>`;
+  `<div class="mu" style="margin-top:8px">${lo?`📅 <b>${o.single?dfull(lo):rng(lo,hi)}</b>`:(o.hint||t('errDates'))}</div>`;
   box.querySelectorAll('[data-pm]').forEach(x=>x.onclick=()=>{vm=addM(vm,+x.dataset.pm);draw()});
   box.querySelectorAll('[data-day]').forEach(x=>x.onclick=()=>{const d=x.dataset.day;if(o.min&&d<o.min||o.max&&d>o.max)return;if(o.single){a=b=d}else if(step==='from'){a=d;b='';step='to'}else{if(d<a){b=a;a=d}else b=d;step='from'}draw();o.on&&o.on(a,b||a)})};
  draw();return{get:()=>[a,b||a],set:(x,y)=>{a=x;b=y;vm=x.slice(0,7);step='from';draw()},redraw:draw,goto:m=>{vm=m;draw()}}}
+/* a year picker for month selection (calendar style) */
+function monthPicker(box,o){let y=+(o.v||today().slice(0,7)).slice(0,4),v=o.v||'';const draw=()=>{const[l,r]=navArrows();
+ box.innerHTML=`<div class="mnav" style="margin-bottom:8px"><button type="button" data-py="-1">${l}</button><b>${iso(y)}</b><button type="button" data-py="1">${r}</button></div><div class="cal" style="grid-template-columns:repeat(4,1fr)">${[...Array(12)].map((_,i)=>{const m=y+'-'+pad(i+1);return`<div class="d ${m===v?'sel annual':''}" data-mo="${m}" style="min-height:40px;justify-content:center"><b style="font-size:12px">${fmt({month:'short'}).format(s2d(mFirst(m)))}</b></div>`}).join('')}</div>`;
+ box.querySelectorAll('[data-py]').forEach(x=>x.onclick=()=>{y+=+x.dataset.py;draw()});box.querySelectorAll('[data-mo]').forEach(x=>x.onclick=()=>{v=x.dataset.mo;draw();o.on&&o.on(v)})};draw();return{get:()=>v}}
 
 /* ================= Home + moving banners ================= */
 function nextLeave(id){const T=today();return S.leaves.filter(l=>l.emp===id&&['ok','pending','counter'].includes(l.st)&&l.to>=T).sort((a,b)=>a.from<b.from?-1:1)[0]}
+const pendCount=()=>{const m=me();return(isAdmin()?S.leaves.filter(l=>l.st==='pending').length:0)+S.leaves.filter(l=>l.emp===m.id&&l.st==='counter').length+S.plans.filter(p=>(p.emp===m.id&&p.st==='pend_emp')||(canPlan()&&p.st==='pend_admin')).length+reviewBatches(m.id).length};
 function bannerData(k){const m=me(),T=today(),s=monthStat(m.id,T.slice(0,7)),x=dayInfo(m.id,T),te=tenure(m.hire);
  switch(k){
- case'today':return['📍',t('b_today'),x.k==='we'||x.k==='none'?dlong(T):t('k_'+x.k),x.min?hm(x.min):'','#1f8a8d','#0d3b3e'];
+ case'today':return['📍',t('b_today'),['we','none','pre'].includes(x.k)?dshort(T):t('k_'+x.k),x.min?hm(x.min):'','#1f8a8d','#0d3b3e'];
  case'month':return['📊',t('b_month'),hm(s.cr)+' / '+hm(s.req),t('diff')+' '+sg(s.diff),'#6070dc','#2c3a8f'];
  case'bank':return['⏱',t('b_bank'),hm(m.bank),'≈ '+Math.floor(Math.max(0,m.bank)/DAY())+' '+t('days'),'#8a5cc7','#4a2a86'];
- case'al':return['🌴',t('b_al'),iso(m.al)+' '+t('days'),t('alLeft'),'#4f6bd8','#1f3a9a'];
+ case'al':{const n=anniv(m,today());return['🌴',t('b_al'),iso(m.al)+' '+t('days'),n?t('nextAcc')+' '+dfull(n):'','#4f6bd8','#1f3a9a']}
  case'sick':return['🤒',t('b_sick'),m.sickUsed+(m.sickMax?' / '+m.sickMax:''),t('sickUsed'),'#d0577b','#8a2148'];
  case'next':{const l=nextLeave(m.id);return['✈️',t('b_next'),l?rng(l.from,l.to):t('noneNext'),l?lvSt(l)[0]:'','#ec7a40','#a8431b']}
- case'pend':{const n=(isAdmin()?S.leaves.filter(l=>l.st==='pending').length:0)+S.leaves.filter(l=>l.emp===m.id&&l.st==='counter').length+S.plans.filter(p=>(p.emp===m.id&&p.st==='pend_emp')||(canPlan()&&p.st==='pend_admin')).length;return['🔔',t('b_pend'),String(n),'','#b3261e','#6d1712']}
+ case'pend':return['🔔',t('b_pend'),String(pendCount()),'','#b3261e','#6d1712'];
  case'team':{const L=S.emps.filter(e=>leaveAt(e.id,T));return['👥',t('b_team'),String(L.length),L.map(e=>e.short).join(' · '),'#2f7d4f','#14482b']}
  case'ten':return['🏅',t('b_ten'),te?t('ymd',te.y,te.m,te.d):'—',te?t('totalDays')+' '+te.tot:'','#a8761b','#5e3f08']}}
-function vHome(){const m=me(),list=(m.banners||BANNERS).filter(k=>BANNERS.includes(k)),te=tenure(m.hire);
- return`<div class="car" id="car">${list.map(k=>{const[i,a,b,c,g1,g2]=bannerData(k);return`<div class="bn" data-bk="${k}" style="background:linear-gradient(135deg,${g1},${g2})"><i>${i}</i><div><span>${a}</span><b>${b}</b><span>${c}</span></div></div>`}).join('')}</div>
- <div class="dots" id="dots">${list.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
- <div class="card"><div class="row" style="justify-content:flex-start;gap:12px">${avatar(m,1)}<div><b style="font-size:17px">${esc(m.name)}</b><div class="mu">${t('r_'+m.role)}</div><div class="mu" dir="ltr">${esc(m.email)}${m.phone?' · '+esc(m.phone):''}</div></div></div>
- <h3>${t('profile')}</h3><div class="kv"><span>${t('hire')}</span><b>${m.hire?dshort(m.hire)+' '+iso(m.hire.slice(0,4)):'—'}</b></div>
- <div class="kv"><span>${t('tenure')}</span><b>${te?t('ymd',te.y,te.m,te.d):'—'}</b></div><div class="kv"><span>${t('totalDays')}</span><b>${te?te.tot:'—'}</b></div>
- <div class="kv"><span>${t('alLeft')}</span><b>${iso(m.al)}</b></div><div class="kv"><span>${t('bank')}</span><b>${hm(m.bank)}</b></div><div class="kv"><span>${t('sickUsed')}</span><b>${m.sickUsed}${m.sickMax?' / '+m.sickMax:''}</b></div>
- <input type="file" id="ph" accept="image/*" hidden><button class="full" id="phb" style="margin-top:8px">${t('photo')}</button></div>
- <div class="card"><b>${t('banners')}</b><div class="chips" style="flex-wrap:wrap;margin-top:6px">${BANNERS.map(k=>`<button data-bt="${k}" class="${list.includes(k)?'on':''}">${t('b_'+k)}</button>`).join('')}</div></div>`}
+function profileHtml(m){const te=tenure(m.hire),n=anniv(m,today());return`<div class="row st0" style="gap:14px;margin-bottom:6px">${avatar(m,1)}<div style="min-width:0"><b style="font-size:17px">${esc(m.name)}</b><div class="mu">${t('r_'+m.role)}</div><div class="mu" dir="ltr" style="text-align:start">${esc(m.email||'')}</div><div class="mu" dir="ltr" style="text-align:start">${esc(m.phone||'')}</div></div></div>
+ <div class="kv"><span>${t('hire')}</span><b>${m.hire?dfull(m.hire):'—'}</b></div><div class="kv"><span>${t('tenure')}</span><b>${te?t('ymd',te.y,te.m,te.d):'—'}</b></div><div class="kv"><span>${t('totalDays')}</span><b>${te?te.tot:'—'}</b></div>
+ <div class="kv"><span>${t('trackFrom')}</span><b>${m.trackFrom?mtitle(m.trackFrom):'—'}</b></div><div class="kv"><span>${t('alLeft')}</span><b>${iso(m.al)} ${t('days')}</b></div><div class="kv"><span>${t('nextAcc')}</span><b>${n?dfull(n)+' (+'+m.alYear+')':'—'}</b></div>
+ <div class="kv"><span>${t('bank')}</span><b>${hm(m.bank)}</b></div><div class="kv"><span>${t('sickUsed')}</span><b>${m.sickUsed}${m.sickMax?' / '+m.sickMax:''}</b></div>`}
+function vHome(){const m=me(),list=(m.banners||BANNERS).filter(k=>BANNERS.includes(k));
+ return`${list.length?`<div class="car" id="car" dir="ltr">${list.map(k=>{const[i,a,b,c,g1,g2]=bannerData(k);return`<div class="bn" dir="${lang==='ar'?'rtl':'ltr'}" style="background:linear-gradient(135deg,${g1},${g2})"><i>${i}</i><div style="min-width:0"><span>${a}</span><b>${b}</b><span>${c}</span></div></div>`}).join('')}</div>
+ <div class="dots" id="dots">${list.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}
+ <div class="card"><h3>${t('profile')}</h3>${profileHtml(m)}<input type="file" id="ph" accept="image/*" hidden><button class="full" id="phb" style="margin-top:10px">${t('photo')}</button></div>
+ <div class="card"><h3>${t('banners')}</h3><div class="chips wr">${BANNERS.map(k=>`<button data-bt="${k}" class="${list.includes(k)?'on':''}">${t('b_'+k)}</button>`).join('')}</div></div>`}
 let carT=null;
 function bHome(){const c=$('#car'),dots=[...document.querySelectorAll('#dots i')];clearInterval(carT);
- if(c&&dots.length>1){let i=0;const upd=()=>{const w=c.clientWidth+10;i=Math.round(Math.abs(c.scrollLeft)/w);dots.forEach((d,j)=>d.classList.toggle('on',j===i))};c.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
-  carT=setInterval(()=>{if(document.hidden||!document.body.contains(c))return;const w=c.clientWidth+10;i=(i+1)%dots.length;c.scrollTo({left:(lang==='ar'?-1:1)*i*w,behavior:'smooth'})},4000)}
+ if(c&&dots.length>1){let i=0;c.addEventListener('scroll',()=>requestAnimationFrame(()=>{i=Math.round(c.scrollLeft/(c.clientWidth+12));dots.forEach((d,j)=>d.classList.toggle('on',j===i))}),{passive:true});
+  carT=setInterval(()=>{if(document.hidden||!document.body.contains(c))return;i=(i+1)%dots.length;c.scrollTo({left:i*(c.clientWidth+12),behavior:'smooth'})},4500)}
  document.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{const m=me(),k=b.dataset.bt,l=m.banners||BANNERS.slice();m.banners=l.includes(k)?l.filter(x=>x!==k):BANNERS.filter(x=>l.includes(x)||x===k);commit();render()});
  $('#phb').onclick=()=>$('#ph').click();$('#ph').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const k=Math.min(1,256/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);me().photo=cv.toDataURL('image/jpeg',.8);commit();render()};im.src=URL.createObjectURL(f)}}
 
@@ -344,68 +385,68 @@ function bHome(){const c=$('#car'),dots=[...document.querySelectorAll('#dots i')
 function vCal(){const team=canPlan();if(!team)calWho=S.me;const who=calWho;let h=nav();
  if(team)h+=`<div class="chips"><button data-who="" class="${who?'':'on'}">👥 ${t('all')}</button>${S.emps.map(e=>`<button data-who="${e.id}" class="${who===e.id?'on':''}"><span class="dot" style="background:${e.color}"></span>${esc(e.short)}</button>`).join('')}</div>`;
  if(who){h+=`<div class="card">${calGrid(ym,d=>{const x=dayInfo(who,d),pd=pendAt(who,d);
-   const lab={work:hm(x.min),short:hm(x.min),absent:'✕',annual:'🌴',comp:'⏱',sick:'🤒',unpaid:'✕',hol:'🏛',we:'',none:''}[x.k];
-   return{cls:x.k+(pd&&isWork(d)?' pend':''),html:`<span>${lab}</span>`}})}${legend()}</div>`+statCard(who,ym)}
+   const lab={work:hm(x.min),short:hm(x.min),absent:'✕',annual:'🌴',comp:'⏱',sick:'🤒',unpaid:'✕',hol:'🏛',we:'',none:'',pre:''}[x.k];
+   return{cls:x.k+((pd&&isWork(d))||x.rv?' pend':''),html:`<span>${lab}</span>${x.rv?'<span>📝</span>':''}`}})}${legend()}<div class="lg"><span>📝 ${t('k_review')}</span><span>▨ ${t('s_pending')}</span></div></div>`+statCard(who,ym)}
  else{const onLv=S.emps.filter(e=>S.leaves.some(l=>l.emp===e.id&&l.st==='ok'&&l.list.some(d=>d.startsWith(ym))));
   h+=`<div class="card">${calGrid(ym,d=>{let html='';S.emps.forEach(e=>{const lv=leaveAt(e.id,d);if(lv&&isWork(d)){html+=`<span class="tag lv" style="border-color:${e.color}">${LVI[lv.k]}${esc(e.short)}</span>`;return}
     const p=planOf(e.id,d.slice(0,7)),pd=p&&p.days[d];if(pd)html+=`<span class="tag" style="background:${e.color};opacity:${p.st==='ok'?1:.55}">${esc(e.short)}</span>`});
    return{cls:holName(d)&&dow(d)<5?'hol':dow(d)>=5?'we':'',html}})}
-  <div class="lg">${S.emps.map(e=>`<span><i style="background:${e.color}"></i>${esc(e.short)} = ${esc(e.name)}</span>`).join('')}</div></div>`;
-  if(onLv.length)h+=`<div class="card"><b>🌴 ${t('onLeave')}</b>${onLv.map(e=>{const n=S.leaves.filter(l=>l.emp===e.id&&l.st==='ok').reduce((a,l)=>a+l.list.filter(d=>d.startsWith(ym)).length,0);return`<div class="kv"><span><span class="dot" style="background:${e.color}"></span>${esc(e.name)}</span><b>${n} ${t('days')}</b></div>`}).join('')}</div>`}
+  <div class="lg">${S.emps.map(e=>`<span><i style="background:${e.color}"></i>${esc(e.short)} · ${esc(e.name)}</span>`).join('')}</div></div>`;
+  if(onLv.length)h+=`<div class="card"><h3>🌴 ${t('onLeave')}</h3>${onLv.map(e=>{const n=S.leaves.filter(l=>l.emp===e.id&&l.st==='ok').reduce((a,l)=>a+l.list.filter(d=>d.startsWith(ym)).length,0);return`<div class="kv"><span><span class="dot" style="background:${e.color}"></span>${esc(e.name)}</span><b>${n} ${t('days')}</b></div>`}).join('')}</div>`}
  return h}
 function statCard(id,m){const s=monthStat(id,m),e=emp(id);
- return`<div class="card"><div class="row"><b>${esc(e.name)} — ${mtitle(m)}</b>${s.closed?stBadge('🔒 '+t('closed'),''):''}</div>
- <div class="g3" style="margin-top:8px"><div class="kpi"><b>${hm(s.cr)}</b><span>${t('worked')}</span></div><div class="kpi"><b>${hm(s.req)}</b><span>${t('req')}</span></div><div class="kpi"><b class="${s.diff<0?'er':'ok'}">${sg(s.diff)}</b><span>${t('diff')}</span></div></div>
- <div style="margin-top:8px">${s.ok?`<b class="ok">${t('achieved',hm(s.req))}</b>`:`<b class="er">${t('notAch',hm(-(s.bankBefore+s.diff)))}</b>`}</div>
+ if(s.pre)return`<div class="card"><b>${esc(e.name)}</b><p class="mu">${t('k_pre')} (${mtitle(e.trackFrom)})</p></div>`;
+ return`<div class="card"><div class="row"><b>${esc(e.name)}</b>${s.closed?stBadge('🔒 '+t('closed'),''):''}</div>
+ <div class="g3" style="margin:10px 0"><div class="kpi"><b>${hm(s.cr)}</b><span>${t('worked')}</span></div><div class="kpi"><b>${hm(s.req)}</b><span>${t('req')}</span></div><div class="kpi"><b class="${s.diff<0?'er':'ok'}">${sg(s.diff)}</b><span>${t('diff')}</span></div></div>
+ <div class="box ${s.ok?'ok':'er'}">${s.ok?t('achieved',hm(s.req)):t('notAch',hm(-(s.bankBefore+s.diff)))}</div>
  ${s.cov?`<div class="kv"><span>${t('covered')}</span><b class="wt">${hm(s.cov)}</b></div>`:''}
  <div class="kv"><span>${t('bank')}</span><b>${sg(s.bankBefore)}</b></div><div class="kv"><span>${t('bankAfter')}</span><b class="${s.bankAfter<0?'er':'ok'}">${sg(s.bankAfter)}</b></div>
  <div class="kv"><span>${t('alLeft')}</span><b>${iso(s.al)} ${t('days')}</b></div><div class="kv"><span>${t('sickUsed')}</span><b>${s.sick}${e.sickMax?' / '+e.sickMax:''}</b></div>
- <div class="mu">${Object.keys(s.n).filter(k=>s.n[k]).map(k=>t('k_'+k)+' '+s.n[k]).join(' · ')}</div></div>`}
+ <div class="mu" style="margin-top:6px">${Object.keys(s.n).filter(k=>s.n[k]).map(k=>t('k_'+k)+' '+s.n[k]).join(' · ')}</div></div>`}
 function dayOpen(d){const who=calWho;
- if(!who){const rows=S.emps.map(e=>{const x=dayInfo(e.id,d);return`<div class="kv"><span><span class="dot" style="background:${e.color}"></span>${esc(e.name)}</span><b>${x.k==='we'||x.k==='none'?'—':t('k_'+x.k)}${x.a?' '+iso(x.a.s+'–'+x.a.e):''}</b></div>`}).join('');
-  const o=sheet(`<h2>${dlong(d)}</h2>${holName(d)?`<p class="er">🏛 ${esc(holName(d))}</p>`:''}<div class="card">${rows}</div><button class="full" id="x">${t('close')}</button>`);o.querySelector('#x').onclick=()=>o.remove();return}
- const x=dayInfo(who,d),cl=!!S.closed[d.slice(0,7)],can=!cl&&(who===S.me||isAdmin())&&!x.lv,a=x.a||{s:S.cfg.start,e:S.cfg.end,b:S.cfg.brk};
- const o=sheet(`<h2>${dlong(d)}</h2>${holName(d)?`<p class="er">🏛 ${esc(holName(d))}</p>`:''}<div class="card"><div class="kv"><span>${esc(emp(who).name)}</span><b>${x.k==='we'||x.k==='none'?'—':t('k_'+x.k)}</b></div><div class="kv"><span>${t('worked')}</span><b>${hm(x.min)}</b></div>${x.src==='plan'?`<div class="mu">${t('planned')}</div>`:''}</div>
- ${can?`<div class="g3"><div><div class="mu">${t('start')}</div><input type="time" id="s" value="${a.s}"></div><div><div class="mu">${t('end')}</div><input type="time" id="e" value="${a.e}"></div><div><div class="mu">${t('brk')}</div><input type="number" id="b" value="${a.b??S.cfg.brk}" min="0" step="5"></div></div><div class="mu" id="pv"></div>
- <button class="p full" id="sv" style="margin-top:8px">${t('save')}</button>${(S.att[who]||{})[d]?`<button class="e full" id="cl" style="margin-top:6px">${t('clearDay')}</button>`:''}`:''}<button class="full" id="x" style="margin-top:6px">${t('close')}</button>`),q=s=>o.querySelector(s);
- q('#x').onclick=()=>o.remove();if(!can)return;const pv=()=>{q('#pv').textContent=t('worked')+': '+clean(hm(span(q('#s').value,q('#e').value,+q('#b').value||0)))};['#s','#e','#b'].forEach(s=>q(s).oninput=pv);pv();
- q('#sv').onclick=()=>{(S.att[who]=S.att[who]||{})[d]={s:q('#s').value,e:q('#e').value,b:+q('#b').value||0};commit();o.remove();render();toast(t('saved'))};
+ if(!who){const rows=S.emps.map(e=>{const x=dayInfo(e.id,d);return`<div class="kv"><span><span class="dot" style="background:${e.color}"></span>${esc(e.name)}</span><b>${['we','none'].includes(x.k)?'—':t('k_'+x.k)}${x.a?' '+iso(x.a.s+'–'+x.a.e):''}</b></div>`}).join('');
+  sheet(dlong(d),`${holName(d)?`<p class="er">🏛 ${esc(holName(d))}</p>`:''}<div class="card">${rows}</div>`);return}
+ const e=emp(who),x=dayInfo(who,d),cl=!!S.closed[d.slice(0,7)],own=who===S.me,can=!cl&&x.k!=='pre'&&(own||isAdmin())&&!x.lv,a0=attAt(who,d),a=a0||x.a||{s:S.cfg.start,e:S.cfg.end,b:S.cfg.brk};
+ const o=sheet(dlong(d),`${holName(d)?`<p class="er">🏛 ${esc(holName(d))}</p>`:''}<div class="card"><div class="kv"><span>${esc(e.name)}</span><b>${['we','none'].includes(x.k)?'—':t('k_'+x.k)}</b></div><div class="kv"><span>${t('worked')}</span><b>${hm(x.min)}</b></div>${x.src==='plan'?`<div class="mu">${t('planned')}</div>`:''}${a0&&a0.st==='p'?`<div class="box wt">📝 ${t('k_review')} · ${t('byWho',esc((emp(a0.by)||{}).name||''))}</div>`:''}</div>
+ ${can?`<div class="card"><div class="g2">${fld(t('start'),tsel('s',a.s))}${fld(t('end'),tsel('e',a.e))}</div>${fld(t('brk'),`<input type="number" id="b" value="${a.b??S.cfg.brk}" min="0" step="5" inputmode="numeric">`)}<div class="box" id="pv"></div>
+ ${!own?`<p class="mu">${t('pastHint')}</p>`:''}<div class="btns"><button class="p" id="sv">${own?t('save'):t('sendReview')}</button>${a0?`<button class="e" id="cl">${t('clearDay')}</button>`:''}</div></div>`:''}`),q=s=>o.querySelector(s);
+ if(!can)return;const pv=()=>{q('#pv').innerHTML=t('worked')+': <b>'+hm(span(tval(o,'s'),tval(o,'e'),+q('#b').value||0))+'</b>'};o.querySelectorAll('select,input').forEach(i=>i.oninput=i.onchange=pv);pv();
+ q('#sv').onclick=()=>{(S.att[who]=S.att[who]||{})[d]=Object.assign({s:tval(o,'s'),e:tval(o,'e'),b:+q('#b').value||0},own?{}:{st:'p',by:S.me,bt:'d'+d});if(!own)notify(who,'n_review',me().name,clean(dshort(d)));commit();o.remove();render();toast(t('saved'))};
  const c=q('#cl');if(c)c.onclick=()=>{delete S.att[who][d];commit();o.remove();render()}}
 function bCal(){bindNav();document.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>{calWho=b.dataset.who;render()});$('#v').onclick=e=>{const c=e.target.closest('[data-day]');if(c)dayOpen(c.dataset.day)}}
+
 /* ================= Leave tab ================= */
 const lvSt=l=>({pending:[t('s_pending'),'wt'],ok:[t('s_ok'),'ok'],no:[t('s_no'),'er'],counter:[t('s_counter'),'wt'],withdrawn:[t('s_withdrawn'),'mu'],cancel:[t('s_cancel'),'mu']})[l.st];
 const ltIcon={regular:'🌴',comp:'⏱',sick:'🤒'};
-const splitTxt=a=>[a.annual?'🌴 '+a.annual:'',a.comp?'⏱ '+a.comp:'',a.unpaid?'✕ '+a.unpaid:'',a.sick?'🤒 '+a.sick:''].filter(Boolean).join(' + ');
 const cntKinds=k=>{const n={annual:0,comp:0,unpaid:0,sick:0};Object.values(k||{}).forEach(v=>n[v]++);return n};
+const splitTxt=a=>[a.annual?'🌴 '+a.annual:'',a.comp?'⏱ '+a.comp:'',a.unpaid?'✕ '+a.unpaid:'',a.sick?'🤒 '+a.sick:''].filter(Boolean).join(' + ');
 function lvCard(l,mode){const e=emp(l.emp)||{},st=lvSt(l);let act='';
- if(mode==='admin'&&l.st==='pending')act=`<div class="row wrap" style="margin-top:8px"><button class="g" data-la="ok" data-id="${l.id}">${t('approve')}</button><button data-la="counter" data-id="${l.id}">${t('propose')}</button><button class="e" data-la="no" data-id="${l.id}">${t('reject')}</button></div>`;
- if(mode==='mine'&&l.st==='counter')act=`<div class="box"><b>${t('proposed')}: ${rng(l.cf,l.ct)}</b></div><div class="row wrap"><button class="g" data-la="acc" data-id="${l.id}">${t('accept')}</button><button class="e" data-la="rej" data-id="${l.id}">${t('reject')}</button><button data-la="wd" data-id="${l.id}">${t('withdraw')}</button></div>`;
- if(mode==='mine'&&l.st==='pending')act=`<button data-la="wd" data-id="${l.id}" style="margin-top:8px">${t('withdraw')}</button>`;
- if(mode==='admin'&&l.st==='ok')act=`<button class="e" data-la="cancel" data-id="${l.id}" style="margin-top:8px">${t('cancelLv')}</button>`;
- return`<div class="card"><div class="row"><b><span class="dot" style="background:${e.color}"></span>${esc(e.name)} · ${ltIcon[l.type]} ${t('lt_'+l.type)}</b>${stBadge(st[0],st[1])}</div>
- <div>${rng(l.from,l.to)} · <b>${l.list.length}</b> ${t('days')} <span class="mu">(${splitTxt(cntKinds(l.kinds))})</span></div>${l.note?`<div class="mu">${esc(l.note)}</div>`:''}${l.st==='counter'&&mode!=='mine'?`<div class="mu">${t('proposed')}: ${rng(l.cf,l.ct)}</div>`:''}${act}</div>`}
+ if(mode==='admin'&&l.st==='pending')act=`<div class="btns" style="grid-template-columns:1fr 1fr 1fr"><button class="g sm" data-la="ok" data-id="${l.id}">${t('approve')}</button><button class="sm" data-la="counter" data-id="${l.id}">${t('propose')}</button><button class="e sm" data-la="no" data-id="${l.id}">${t('reject')}</button></div>`;
+ if(mode==='mine'&&l.st==='counter')act=`<div class="box"><b>${t('proposed')}: ${rng(l.cf,l.ct)}</b></div><div class="btns" style="grid-template-columns:1fr 1fr 1fr"><button class="g sm" data-la="acc" data-id="${l.id}">${t('accept')}</button><button class="e sm" data-la="rej" data-id="${l.id}">${t('reject')}</button><button class="sm" data-la="wd" data-id="${l.id}">${t('withdraw')}</button></div>`;
+ if(mode==='mine'&&l.st==='pending')act=`<div class="btns"><button class="sm" data-la="wd" data-id="${l.id}">${t('withdraw')}</button></div>`;
+ if(mode==='admin'&&l.st==='ok')act=`<div class="btns"><button class="e sm" data-la="cancel" data-id="${l.id}">${t('cancelLv')}</button></div>`;
+ return`<div class="card"><div class="row"><b class="row st0" style="gap:0"><span class="dot" style="background:${e.color}"></span>${esc(e.name)}</b>${stBadge(st[0],st[1])}</div>
+ <div class="kv"><span>${ltIcon[l.type]} ${t('lt_'+l.type)}</span><b>${rng(l.from,l.to)}</b></div><div class="kv"><span>${l.list.length} ${t('days')}</span><b>${splitTxt(cntKinds(l.kinds))}</b></div>${l.note?`<div class="mu">${esc(l.note)}</div>`:''}${l.st==='counter'&&mode!=='mine'?`<div class="mu">${t('proposed')}: ${rng(l.cf,l.ct)}</div>`:''}${act}</div>`}
 function vLv(){const m=me(),mine=S.leaves.filter(l=>l.emp===S.me).sort((a,b)=>b.at-a.at);
  let h=`<div class="card"><div class="g3"><div class="kpi"><b>${iso(m.al)}</b><span>🌴 ${t('alLeft')}</span></div><div class="kpi"><b>${hm(m.bank)}</b><span>⏱ ${t('bank')}</span></div><div class="kpi"><b>${m.sickUsed}${m.sickMax?'/'+m.sickMax:''}</b><span>🤒 ${t('sickUsed')}</span></div></div>
- <div class="mu" style="margin-top:6px">${t('dedTitle')}: <b>${t('ded_'+S.cfg.ded)}</b></div>
- <button class="p full" id="nl" style="margin-top:10px">${t('reqLeave')}</button>${isSuper()?`<button class="full" id="ns" style="margin-top:6px">🤒 ${t('recSick')}</button>`:''}</div>`;
+ <div class="mu" style="margin-top:10px">${t('dedTitle')}: <b>${t('ded_'+S.cfg.ded)}</b></div><div class="btns${isSuper()?' two':''}"><button class="p" id="nl">${t('reqLeave')}</button>${isSuper()?`<button id="ns">🤒 ${t('recSick')}</button>`:''}</div></div>`;
  if(isAdmin()){const inb=S.leaves.filter(l=>l.st==='pending'&&(l.emp!==S.me||isSuper()));h+=`<h3>${t('inbox')} (${inb.length})</h3>${inb.map(l=>lvCard(l,'admin')).join('')||`<p class="mu">${t('none')}</p>`}`;
   const ok=S.leaves.filter(l=>['ok','counter'].includes(l.st)&&l.emp!==S.me&&l.list.some(d=>d.startsWith(ym)));if(ok.length)h+=`<h3>${mtitle(ym)}</h3>${ok.map(l=>lvCard(l,'admin')).join('')}`}
  h+=`<h3>${t('myReq')}</h3>${mine.map(l=>lvCard(l,'mine')).join('')||`<p class="mu">${t('none')}</p>`}`;return h}
 function leaveForm(opts={}){const sick=!!opts.sick,l0=opts.counter,e0=l0?emp(l0.emp):me();let typ=sick?'sick':l0?l0.type:'regular',A=null;
- const o=sheet(`<h2>${l0?t('propose'):sick?t('recSick'):t('reqLeave')}</h2>
- ${sick?`<div class="mu">${t('employee')}</div><select id="em">${S.emps.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('')}</select>`:''}
- ${!sick&&!l0?`<div class="mu">${t('type')}</div><div id="ty">${['regular','comp','sick'].map(k=>`<div class="opt ${k===typ?'on':''}" data-ty="${k}">${ltIcon[k]} <b>${t('lt_'+k)}</b>${k==='regular'?` <span class="mu">— ${t('ded_'+S.cfg.ded)}</span>`:''}</div>`).join('')}</div>`:''}
- <div class="card" id="rp"></div><input id="nt" placeholder="${t('note')}"><div class="card" id="pv"></div><button class="p full" id="sv">${l0?t('propose'):sick?t('save'):t('send')}</button>`),q=s=>o.querySelector(s);
+ const o=sheet(l0?t('propose'):sick?t('recSick'):t('reqLeave'),`${sick?fld(t('employee'),`<select id="em">${S.emps.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('')}</select>`):''}
+ ${!sick&&!l0?`<div class="fld"><span>${t('type')}</span>${['regular','comp','sick'].map(k=>`<div class="opt ${k===typ?'on':''}" data-ty="${k}">${ltIcon[k]} <div><b>${t('lt_'+k)}</b>${k==='regular'?`<div class="mu">${t('ded_'+S.cfg.ded)}</div>`:''}</div></div>`).join('')}</div>`:''}
+ <div class="card" id="rp"></div><div class="card" id="pv"></div>${fld(t('note'),'<input id="nt">')}<div class="btns"><button class="p" id="sv">${l0?t('propose'):sick?t('save'):t('send')}</button></div>`),q=s=>o.querySelector(s);
  const who=()=>sick?emp(q('#em').value):e0;
- const calc=([a,b])=>{const w=who();if(!a)return{err:t('errDates')};const{list,hol}=leaveDays(a,b);if(!list.length)return{err:t('errNoDays'),hol,list};
+ const calc=([a,b])=>{const w=who();if(!a)return{err:t('errDates')};if(tStart(w)&&a<tStart(w))return{err:t('errPre')};const{list,hol}=leaveDays(a,b);if(!list.length)return{err:t('errNoDays'),hol,list};
   const clash=S.leaves.some(l=>l.emp===w.id&&l!==l0&&['pending','ok','counter'].includes(l.st)&&l.list.some(d=>list.includes(d)));
-  const al=w.al,bank=w.bank;A=allocate(typ,list,al,bank);return{w,a,b,list,hol,A,err:clash?t('errOverlap'):'',warn:typ==='sick'&&w.sickMax&&w.sickUsed+list.length>w.sickMax?t('sickOver'):''}};
+  A=allocate(typ,list,w.al,w.bank);return{w,list,hol,A,err:clash?t('errOverlap'):'',warn:typ==='sick'&&w.sickMax&&w.sickUsed+list.length>w.sickMax?t('sickOver'):''}};
  const mark=d=>{const k=A&&A.kinds[d];if(k)return{cls:k,html:`<span>${LVI[k]}</span>`};return{cls:dow(d)>=5?'we':holName(d)?'hol':''}};
- const pv=()=>{const r=calc(P.get());let h='';
+ const pv=()=>{A=null;const r=calc(P.get());let h='';
   if(r.list&&r.list.length){h+=`<div class="kv"><span>${t('workdays')}</span><b>${r.list.length}</b></div>`;
-   if(r.hol.length)h+=`<div class="mu">🏛 ${t('holExcl')}: ${r.hol.map(d=>dshort(d)+' '+esc(holName(d))).join('، ')}</div>`;
-   if(typ!=='sick')h+=`${r.A.annual?`<div class="kv"><span><i class="dot" style="background:var(--an)"></i>${t('useAnnual')}</span><b>${r.A.annual} → ${t('alLeft')} ${iso(r.w.al-r.A.annual)}</b></div>`:''}${r.A.comp?`<div class="kv"><span><i class="dot" style="background:var(--cp)"></i>${t('useComp')}</span><b>${r.A.comp} (${hm(r.A.comp*DAY())}) → ${hm(r.w.bank-r.A.comp*DAY())}</b></div>`:''}${r.A.unpaid?`<div class="kv er"><span><i class="dot" style="background:var(--er)"></i>${t('unpaid')}</span><b>${r.A.unpaid}</b></div><p class="er">⚠ ${t('uncovWarn',r.A.unpaid)}</p>`:''}`}
-  if(r.err)h+=`<p class="er">⚠ ${r.err}</p>`;if(r.warn)h+=`<p class="wt">⚠ ${r.warn}</p>`;q('#pv').innerHTML=h+legend(['annual','comp','unpaid','sick','hol']);q('#sv').disabled=!!r.err;P.redraw()};
+   if(r.hol.length)h+=`<div class="kv"><span>🏛 ${t('holExcl')}</span><b>${r.hol.length}</b></div>`;
+   if(typ!=='sick')h+=`${r.A.annual?`<div class="kv"><span><i class="dot" style="background:var(--an)"></i>${t('useAnnual')}</span><b>${r.A.annual} → ${iso(r.w.al-r.A.annual)}</b></div>`:''}${r.A.comp?`<div class="kv"><span><i class="dot" style="background:var(--cp)"></i>${t('useComp')}</span><b>${r.A.comp} (${hm(r.A.comp*DAY())}) → ${hm(r.w.bank-r.A.comp*DAY())}</b></div>`:''}${r.A.unpaid?`<div class="kv"><span><i class="dot" style="background:var(--er)"></i>${t('unpaid')}</span><b class="er">${r.A.unpaid}</b></div><div class="box er">⚠ ${t('uncovWarn',r.A.unpaid)}</div>`:''}`}
+  if(r.err)h+=`<div class="box er">⚠ ${r.err}</div>`;if(r.warn)h+=`<div class="box wt">⚠ ${r.warn}</div>`;q('#pv').innerHTML=h+legend(['annual','comp','unpaid','sick','hol']);q('#sv').disabled=!!r.err;P.redraw()};
  const P=rangePicker(q('#rp'),{a:l0?l0.from:'',b:l0?l0.to:'',mark,on:pv});
  o.querySelectorAll('[data-ty]').forEach(x=>x.onclick=()=>{typ=x.dataset.ty;o.querySelectorAll('[data-ty]').forEach(y=>y.classList.toggle('on',y===x));pv()});
  const em=q('#em');if(em)em.onchange=pv;pv();
@@ -414,114 +455,136 @@ function leaveForm(opts={}){const sick=!!opts.sick,l0=opts.counter,e0=l0?emp(l0.
   else{const l={id:uid(),emp:r.w.id,type:typ,from:r.list[0],to:r.list[r.list.length-1],list:r.list,kinds:r.A.kinds,note,st:sick?'ok':'pending',at:Date.now(),log:[{by:S.me,act:'req',at:Date.now()}]};
    S.leaves.push(l);if(sick){applyLeave(l,1);notify(l.emp,'n_sick',R)}else notify(admins(),'n_lvReq',me().name,'#lt_'+l.type,R)}
   commit();render();toast(t('saved'))}}
-/* balances change only on approval; the split is recomputed with the balances at that moment */
 function applyLeave(l,sign){const e=emp(l.emp);if(!e)return;const n=cntKinds(l.kinds);e.al-=sign*n.annual;e.bank-=sign*n.comp*DAY();e.sickUsed+=sign*n.sick}
-function lvSubmit(id,list){const l=S.leaves.find(x=>x.id===id),e=emp(l.emp),A=allocate(l.type,list,e.al,e.bank);l.list=list;l.kinds=A.kinds;l.from=list[0];l.to=list[list.length-1];l.st='ok';applyLeave(l,1)}
+function lvSubmit(l,list){const e=emp(l.emp),A=allocate(l.type,list,e.al,e.bank);Object.assign(l,{list,kinds:A.kinds,from:list[0],to:list[list.length-1],st:'ok'});applyLeave(l,1)}
 function lvAct(id,a){const l=S.leaves.find(x=>x.id===id);if(!l)return;const R=()=>clean(rng(l.from,l.to));
  if(a==='counter')return leaveForm({counter:l});
- if(a==='ok'){lvSubmit(id,l.list);notify(l.emp,'n_lvOk',R())}
+ if(a==='ok'){lvSubmit(l,l.list);notify(l.emp,'n_lvOk',R())}
  if(a==='no'){l.st='no';notify(l.emp,'n_lvNo',R())}
- if(a==='acc'){lvSubmit(id,l.cList);notify(admins(),'n_lvAcc',emp(l.emp).name,R())}
+ if(a==='acc'){lvSubmit(l,l.cList);notify(admins(),'n_lvAcc',emp(l.emp).name,R())}
  if(a==='rej'){l.st='no';notify(admins(),'n_lvRej',me().name)}
  if(a==='wd'){l.st='withdrawn';notify(admins(),'n_lvWd',me().name)}
  if(a==='cancel'){if(!confirm(t('sure')))return;applyLeave(l,-1);l.st='cancel';notify(l.emp,'n_lvNo',R())}
  l.log=l.log||[];l.log.push({by:S.me,act:a,at:Date.now()});commit();render()}
 function bLv(){$('#nl').onclick=()=>leaveForm();const ns=$('#ns');if(ns)ns.onclick=()=>leaveForm({sick:true});document.querySelectorAll('[data-la]').forEach(b=>b.onclick=()=>lvAct(b.dataset.id,b.dataset.la))}
 
-/* ================= Schedule (timesheet preparation) ================= */
+/* ================= past timesheet entered by admin -> employee review ================= */
+function reviewBatches(id){const m={};Object.entries(S.att[id]||{}).forEach(([d,a])=>{if(a.st==='p'){(m[a.bt]=m[a.bt]||{bt:a.bt,by:a.by,days:[]}).days.push(d)}});return Object.values(m).map(b=>(b.days.sort(),b))}
+function reviewCard(id,b){const A=S.att[id],tot=b.days.reduce((s,d)=>s+span(A[d].s,A[d].e,A[d].b),0);
+ return`<div class="card"><div class="row"><b>📝 ${rng(b.days[0],b.days[b.days.length-1])}</b>${stBadge(t('k_review'),'wt')}</div><div class="kv"><span>${t('byWho',esc((emp(b.by)||{}).name||''))}</span><b>${b.days.length} ${t('days')} · ${hm(tot)}</b></div>
+ <details><summary class="mu" style="cursor:pointer;padding:6px 0">${t('open')}</summary><div class="tw"><table class="t">${b.days.map(d=>`<tr><td>${dshort(d)} <span class="mu">${wdn(d)}</span></td><td>${iso(A[d].s)}–${iso(A[d].e)}</td><td>${hm(span(A[d].s,A[d].e,A[d].b))}</td></tr>`).join('')}</table></div></details>
+ ${id===S.me?`<div class="btns two"><button class="g" data-rv="ok" data-bt="${b.bt}">${t('confirmAll')}</button><button class="e" data-rv="no" data-bt="${b.bt}">${t('rejectAll')}</button></div>`:''}</div>`}
+function pastSheet(){let m=addM(today().slice(0,7),-1);const o=sheet(t('pastTs'),`<p class="mu">${t('pastHint')}</p>${fld(t('employee'),`<select id="em">${S.emps.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('')}</select>`)}
+ <div class="fld"><span>${t('month')}</span><div class="card" id="mp" style="margin:0"></div></div><div class="card" id="tb"></div><div class="btns"><button class="p" id="sv">${t('sendReview')}</button></div>`),q=s=>o.querySelector(s);
+ const rows=()=>{const id=q('#em').value,e=emp(id),T=today(),st=tStart(e);return days(mFirst(m),mLast(m)).filter(d=>d<=T&&(!st||d>=st)&&isWork(d)&&!leaveAt(id,d)&&!(attAt(id,d)&&attAt(id,d).st!=='p'))};
+ const draw=()=>{const id=q('#em').value,R=rows();q('#tb').innerHTML=R.length?`<div class="tw"><table class="t"><tr><th>✓</th><th>${t('month')}</th><th>${t('start')}</th><th>${t('end')}</th><th>${t('hours')}</th></tr>${R.map(d=>{const a=attAt(id,d);return`<tr data-r="${d}"><td><input type="checkbox" checked></td><td>${+d.slice(8)} <span class="mu">${wdn(d)}</span>${holName(d)?' 🏛':''}</td><td>${tsel('s'+d,a?a.s:S.cfg.start)}</td><td>${tsel('e'+d,a?a.e:S.cfg.end)}</td><td data-h></td></tr>`}).join('')}</table></div>`:`<p class="mu">${t('none')}</p>`;
+  const up=tr=>{const d=tr.dataset.r;tr.querySelector('td[data-h]').innerHTML=tr.querySelector('input').checked?hm(span(tval(tr,'s'+d),tval(tr,'e'+d),S.cfg.brk)):'—'};q('#tb').querySelectorAll('tr[data-r]').forEach(tr=>{up(tr);tr.querySelectorAll('select,input').forEach(i=>i.onchange=()=>up(tr))})};
+ monthPicker(q('#mp'),{v:m,on:v=>{m=v;draw()}});q('#em').onchange=draw;draw();
+ q('#sv').onclick=()=>{const id=q('#em').value,bt=uid(),sel=[...q('#tb').querySelectorAll('tr[data-r]')].filter(tr=>tr.querySelector('input').checked);if(!sel.length)return toast(t('none'));
+  if(S.closed[m])return toast(t('closed'));const own=id===S.me;S.att[id]=S.att[id]||{};sel.forEach(tr=>{const d=tr.dataset.r;S.att[id][d]=Object.assign({s:tval(tr,'s'+d),e:tval(tr,'e'+d),b:S.cfg.brk},own?{}:{st:'p',by:S.me,bt})});
+  if(!own)notify(id,'n_review',me().name,mtitle(m));commit();o.remove();render();toast(t('saved'))}}
+function reviewAct(ok,bt){const A=S.att[S.me]||{},ds=Object.keys(A).filter(d=>A[d].bt===bt&&A[d].st==='p');if(!ds.length)return;const by=A[ds[0]].by;
+ ds.forEach(d=>{if(ok){delete A[d].st;delete A[d].bt}else delete A[d]});notify(by,ok?'n_revOk':'n_revNo',me().name,clean(rng(ds[0],ds[ds.length-1])));commit();render();toast(t('saved'))}
+
+/* ================= Schedule ================= */
 const pSt=p=>({pend_emp:[t('p_pend_emp'),'wt'],pend_admin:[t('p_pend_admin'),'wt'],ok:[t('p_ok'),'ok']})[p.st];
 const planMin=d=>Object.values(d||{}).reduce((a,x)=>a+span(x.s,x.e,x.b),0);
-function vPlan(){const cl=!!S.closed[ym],list=S.plans.filter(p=>p.ym===ym&&(canPlan()||p.emp===S.me));let h=nav();
+function vPlan(){const cl=!!S.closed[ym],list=S.plans.filter(p=>p.ym===ym&&(canPlan()||p.emp===S.me)),rb=reviewBatches(S.me);let h='';
+ if(rb.length)h+=`<h3>${t('toReview')} (${rb.length})</h3>${rb.map(b=>reviewCard(S.me,b)).join('')}`;
+ if(isAdmin()){const sent=S.emps.filter(e=>e.id!==S.me).flatMap(e=>reviewBatches(e.id).map(b=>({e,b})));h+=`<div class="btns" style="margin-bottom:12px"><button id="past">${t('pastTs')}</button></div>`;
+  if(sent.length)h+=`<h3>${t('sentReview')}</h3>${sent.map(({e,b})=>`<div class="kv"><span><span class="dot" style="background:${e.color}"></span>${esc(e.name)}</span><b>${rng(b.days[0],b.days[b.days.length-1])} · ${b.days.length} ${t('days')}</b></div>`).join('')}`}
+ h+=`<h3>${t('tPlan')}</h3>`+nav();
  if(canPlan()&&!cl){const lv=S.emps.filter(e=>S.leaves.some(l=>l.emp===e.id&&l.st==='ok'&&l.list.some(d=>d.startsWith(ym))));
-  h+=`<div class="card"><button class="p full" id="np">${t('newPlan')}</button>${lv.length?`<div class="mu" style="margin-top:8px">🌴 ${t('onLeave')}: ${lv.map(e=>`<b style="color:${e.color}">${esc(e.name)}</b>`).join('، ')}</div>`:''}</div>`}
- h+=list.map(p=>{const e=emp(p.emp)||{},st=pSt(p);return`<div class="card"><div class="row"><b><span class="dot" style="background:${e.color}"></span>${esc(e.name)}</b>${stBadge(st[0],st[1])}</div>
-  <div class="mu">${rng(p.from,p.to)} · ${t('req')} ${p.req} ${t('hours')} · ${t('planned_h')} ${hm(planMin(p.days))}</div><div class="row" style="margin-top:8px"><button data-po="${p.id}">${t('open')}</button>${canPlan()&&!cl?`<button class="e" data-pd="${p.id}">${t('del')}</button>`:''}</div></div>`}).join('')||`<p class="mu">${t('none')}</p>`;
- if(list.length&&canPlan())h+=`<div class="row"><button class="full" id="pp">${t('pdf')}</button><button class="full" id="pw">${t('wa')}</button></div>`;
+  h+=`<div class="card"><button class="p full" id="np">${t('newPlan')}</button>${lv.length?`<div class="mu" style="margin-top:10px">🌴 ${t('onLeave')}: ${lv.map(e=>`<b style="color:${e.color}">${esc(e.name)}</b>`).join('، ')}</div>`:''}</div>`}
+ h+=list.map(p=>{const e=emp(p.emp)||{},st=pSt(p);return`<div class="card"><div class="row"><b class="row st0" style="gap:0"><span class="dot" style="background:${e.color}"></span>${esc(e.name)}</b>${stBadge(st[0],st[1])}</div>
+  <div class="kv"><span>${t('period')}</span><b>${rng(p.from,p.to)}</b></div><div class="kv"><span>${t('req')} / ${t('planned_h')}</span><b>${p.req}:00 / ${hm(planMin(p.days))}</b></div><div class="btns${canPlan()&&!cl?' two':''}"><button class="sm" data-po="${p.id}">${t('open')}</button>${canPlan()&&!cl?`<button class="e sm" data-pd="${p.id}">${t('del')}</button>`:''}</div></div>`}).join('')||`<p class="mu">${t('none')}</p>`;
+ if(list.length&&canPlan())h+=`<div class="btns two"><button id="pp">${t('pdf')}</button><button id="pw">${t('wa')}</button></div>`;
  return h}
-function genDays(id,a,b,s,e){const o={};days(a,b).forEach(d=>{if(isWork(d)&&!leaveAt(id,d)&&!pendAt(id,d))o[d]={s,e,b:S.cfg.brk}});return o}
-function newPlan(){let m=ym,full=true;const o=sheet(`<h2>${t('newPlan')}</h2><div class="mu">${t('employee')}</div><select id="em"></select>
- <div class="mu">${t('period')}</div><div class="chips"><button data-pm2="full" class="on">${t('fullMonth')}</button><button data-pm2="range">${t('range')}</button></div>
+function genDays(id,a,b,s,e){const o={},st=tStart(emp(id));days(a,b).forEach(d=>{if(isWork(d)&&(!st||d>=st)&&!leaveAt(id,d)&&!pendAt(id,d))o[d]={s,e,b:S.cfg.brk}});return o}
+function newPlan(){let m=ym,full=true;const o=sheet(t('newPlan'),`${fld(t('employee'),'<select id="em"></select>')}
+ <div class="fld"><span>${t('period')}</span><div class="chips"><button data-pm2="full" class="on">${t('fullMonth')}</button><button data-pm2="range">${t('range')}</button></div></div>
  <div class="card" id="rp"></div>
- <div class="g3"><div><div class="mu">${t('reqHours')}</div><input type="number" id="rh" value="${S.cfg.monthly}" step="0.5"></div><div><div class="mu">${t('start')}</div><input type="time" id="s" value="${S.cfg.start}"></div><div><div class="mu">${t('end')}</div><input type="time" id="e" value="${S.cfg.end}"></div></div>
- <div class="card" id="pv"></div><button class="p full" id="sv">${t('saveSend')}</button>`),q=s=>o.querySelector(s);
- const fillEmp=()=>{const v=q('#em').value;q('#em').innerHTML=S.emps.map(e=>{const n=S.leaves.filter(l=>l.emp===e.id&&l.st==='ok').reduce((a,l)=>a+l.list.filter(d=>d.startsWith(m)).length,0);return`<option value="${e.id}">${esc(e.name)}${n?' 🌴 '+n+' '+t('days'):''}${planOf(e.id,m)?' ✓':''}</option>`}).join('');if(v)q('#em').value=v};
+ <div class="card"><div class="g2">${fld(t('start'),tsel('s',S.cfg.start))}${fld(t('end'),tsel('e',S.cfg.end))}</div>${fld(t('reqHours'),`<input type="number" id="rh" value="${S.cfg.monthly}" step="0.5" inputmode="decimal">`)}</div>
+ <div class="card" id="pv"></div><div class="btns"><button class="p" id="sv">${t('saveSend')}</button></div>`),q=s=>o.querySelector(s);
+ const fillEmp=()=>{const v=q('#em').value;q('#em').innerHTML=S.emps.map(e=>{const n=S.leaves.filter(l=>l.emp===e.id&&l.st==='ok').reduce((a,l)=>a+l.list.filter(d=>d.startsWith(m)).length,0);return`<option value="${e.id}">${esc(e.name)}${n?' 🌴'+n:''}${planOf(e.id,m)?' ✓':''}</option>`}).join('');if(v)q('#em').value=v};
  const per=()=>full?[mFirst(m),mLast(m)]:P.get();
  const mark=d=>{const id=q('#em').value,lv=leaveAt(id,d);if(lv&&isWork(d))return{cls:lv.k,html:`<span>${LVI[lv.k]}</span>`};return{cls:dow(d)>=5?'we':holName(d)?'hol':''}};
  const pv=()=>{const[a,b]=per(),id=q('#em').value;if(!a||a.slice(0,7)!==b.slice(0,7)){q('#pv').innerHTML=`<span class="er">${t('errDates')}</span>`;return}m=a.slice(0,7);
-  const D=genDays(id,a,b,q('#s').value,q('#e').value),lv=days(a,b).filter(d=>isWork(d)&&leaveAt(id,d)).length;
+  const D=genDays(id,a,b,tval(o,'s'),tval(o,'e')),lv=days(a,b).filter(d=>isWork(d)&&leaveAt(id,d)).length;
   q('#pv').innerHTML=`<div class="kv"><span>${t('month')}</span><b>${mtitle(m)}</b></div><div class="kv"><span>${t('workdays')}</span><b>${Object.keys(D).length}</b></div>${lv?`<div class="kv"><span>🌴 ${t('leaveDays')}</span><b>${lv}</b></div>`:''}<div class="kv"><span>${t('planned_h')}</span><b>${hm(planMin(D)+lv*DAY())}</b></div><div class="kv"><span>${t('req')}</span><b>${hm((+q('#rh').value||0)*60)}</b></div>`};
- const P=rangePicker(q('#rp'),{a:mFirst(m),b:mLast(m),mark,on:(a)=>{if(full){m=a.slice(0,7);P.set(mFirst(m),mLast(m))}fillEmp();pv()}});
+ const P=rangePicker(q('#rp'),{a:mFirst(m),b:mLast(m),mark,on:a=>{if(full){m=a.slice(0,7);P.set(mFirst(m),mLast(m))}fillEmp();pv()}});
  o.querySelectorAll('[data-pm2]').forEach(x=>x.onclick=()=>{full=x.dataset.pm2==='full';o.querySelectorAll('[data-pm2]').forEach(y=>y.classList.toggle('on',y===x));if(full)P.set(mFirst(m),mLast(m));pv()});
- ['#em','#rh','#s','#e'].forEach(s=>q(s).oninput=q(s).onchange=()=>{P.redraw();pv()});fillEmp();pv();
+ o.querySelectorAll('#em,#rh,select').forEach(s=>s.addEventListener('change',()=>{P.redraw();pv()}));q('#rh').oninput=pv;fillEmp();pv();
  q('#sv').onclick=()=>{const[a,b]=per(),id=q('#em').value;if(!a||a.slice(0,7)!==b.slice(0,7))return toast(t('errDates'));m=a.slice(0,7);if(S.closed[m])return toast(t('closed'));
-  S.plans=S.plans.filter(p=>!(p.emp===id&&p.ym===m));S.plans.push({id:uid(),emp:id,ym:m,from:a,to:b,req:+q('#rh').value||S.cfg.monthly,days:genDays(id,a,b,q('#s').value,q('#e').value),st:'pend_emp',by:S.me,at:Date.now()});
+  S.plans=S.plans.filter(p=>!(p.emp===id&&p.ym===m));S.plans.push({id:uid(),emp:id,ym:m,from:a,to:b,req:+q('#rh').value||S.cfg.monthly,days:genDays(id,a,b,tval(o,'s'),tval(o,'e')),st:'pend_emp',by:S.me,at:Date.now()});
   notify(id,'n_plan',m);commit();o.remove();ym=m;render();toast(t('saved'))}}
 function planSheet(pid){const p=S.plans.find(x=>x.id===pid);if(!p)return;const cl=!!S.closed[p.ym],mine=p.emp===S.me,adm=canPlan();let D=JSON.parse(JSON.stringify(p.days)),edit=false;
- const o=sheet(''),sh=o.firstChild,fin=()=>{commit();o.remove();render();toast(t('saved'))};
- const draw=()=>{const base=p.st==='pend_admin'?(p.okDays||{}):null,rows=days(mFirst(p.ym),mLast(p.ym)).filter(d=>D[d]||(d>=p.from&&d<=p.to&&isWork(d))||leaveAt(p.emp,d));
-  const st=pSt(p);sh.innerHTML=`<div class="row"><h2>${esc(emp(p.emp).name)} — ${mtitle(p.ym)}</h2>${stBadge(st[0],st[1])}</div><div class="mu">${t('req')} ${p.req} ${t('hours')} · ${t('planned_h')} <b>${hm(planMin(D))}</b></div>
-  <table class="t"><tr><th></th><th>${t('start')}</th><th>${t('end')}</th><th>${t('hours')}</th></tr>${rows.map(d=>{const x=D[d],lv=leaveAt(p.emp,d),ch=base&&JSON.stringify(base[d]||null)!==JSON.stringify(x||null);
-   return`<tr style="${ch?'background:color-mix(in srgb,var(--wt) 18%,transparent)':''}"><td style="text-align:start">${dshort(d)} <span class="mu">${wdn(d)}</span>${ch?' ✎':''}</td>${lv&&!x?`<td colspan="3">${LVI[lv.k]} ${t('k_'+lv.k)}</td>`:edit?`<td><input type="time" data-d="${d}" data-k="s" value="${x?x.s:''}"></td><td><input type="time" data-d="${d}" data-k="e" value="${x?x.e:''}"></td><td>${x?hm(span(x.s,x.e,x.b)):'—'}</td>`:`<td>${x?iso(x.s):'—'}</td><td>${x?iso(x.e):'—'}</td><td>${x?hm(span(x.s,x.e,x.b)):'—'}</td>`}</tr>`}).join('')}</table>
-  ${edit?`<div class="card" id="adp" style="margin-top:8px"></div>`:''}<div id="act" style="display:grid;gap:6px;margin-top:10px"></div>`;
-  const act=sh.querySelector('#act'),B=(cls,txt,fn)=>{const b=document.createElement('button');b.className=cls+' full';b.textContent=txt;b.onclick=fn;act.appendChild(b)};
+ const o=sheet(esc(emp(p.emp).name)+' · '+mtitle(p.ym)),sh=o.querySelector('.shb'),fin=()=>{commit();o.remove();render();toast(t('saved'))};
+ const draw=()=>{const base=p.st==='pend_admin'?(p.okDays||{}):null,rows=days(mFirst(p.ym),mLast(p.ym)).filter(d=>D[d]||(d>=p.from&&d<=p.to&&isWork(d))||leaveAt(p.emp,d)),st=pSt(p);
+  sh.innerHTML=`<div class="row" style="margin-bottom:8px">${stBadge(st[0],st[1])}<span class="mu">${t('req')} ${p.req}:00 · ${t('planned_h')} <b>${hm(planMin(D))}</b></span></div>
+  <div class="tw"><table class="t"><tr><th></th><th>${t('start')}</th><th>${t('end')}</th><th>${t('hours')}</th></tr>${rows.map(d=>{const x=D[d],lv=leaveAt(p.emp,d),ch=base&&JSON.stringify(base[d]||null)!==JSON.stringify(x||null);
+   return`<tr style="${ch?'background:color-mix(in srgb,var(--wt) 16%,transparent)':''}"><td>${dshort(d)} <span class="mu">${wdn(d)}</span>${ch?' ✎':''}</td>${lv&&!x?`<td colspan="3">${LVI[lv.k]} ${t('k_'+lv.k)}</td>`:edit?`<td>${tsel('s'+d,x?x.s:S.cfg.start)}</td><td>${tsel('e'+d,x?x.e:S.cfg.end)}</td><td><button class="sm e" data-rm="${d}">✕</button></td>`:`<td>${x?iso(x.s):'—'}</td><td>${x?iso(x.e):'—'}</td><td>${x?hm(span(x.s,x.e,x.b)):'—'}</td>`}</tr>`}).join('')}</table></div>
+  ${edit?`<h3>＋ ${t('addDay')}</h3><div class="card" id="adp"></div>`:''}<div class="btns" id="act"></div>`;
+  const act=sh.querySelector('#act'),B=(cls,txt,fn)=>{const b=document.createElement('button');b.className=cls;b.textContent=txt;b.onclick=fn;act.appendChild(b)};
+  const collect=()=>{if(edit)sh.querySelectorAll('tr').forEach(tr=>{const s=tr.querySelector('.tsel[id^=s]');if(!s)return;const d=s.id.slice(1);D[d]={s:tval(tr,'s'+d),e:tval(tr,'e'+d),b:(D[d]||{}).b??S.cfg.brk}})};
   if(!cl){if(mine&&p.st==='pend_emp'&&!edit)B('g',t('approvePlan'),()=>{p.st='ok';p.okDays=JSON.parse(JSON.stringify(p.days));notify(p.by,'n_planOk',emp(p.emp).name,p.ym);fin()});
    if((mine||adm)&&!edit)B('',t('editPlan'),()=>{edit=true;draw()});
-   if(edit)B('p',mine&&!adm?t('sendChange'):t('saveSend'),()=>{const prev=p.st==='ok'?JSON.parse(JSON.stringify(p.days)):p.okDays;p.days=D;
+   if(edit)B('p',mine&&!adm?t('sendChange'):t('saveSend'),()=>{collect();const prev=p.st==='ok'?JSON.parse(JSON.stringify(p.days)):p.okDays;p.days=D;
     if(mine&&!adm){p.okDays=prev||null;p.st='pend_admin';notify(admins(),'n_planChg',emp(p.emp).name,p.ym)}else if(mine&&adm){p.st='ok';p.okDays=JSON.parse(JSON.stringify(D))}else{p.st='pend_emp';notify(p.emp,'n_plan',p.ym)}fin()});
    if(adm&&!mine&&p.st==='pend_admin'&&!edit){B('g',t('approveChange'),()=>{p.st='ok';p.okDays=JSON.parse(JSON.stringify(p.days));notify(p.emp,'n_chgOk',p.ym);fin()});B('e',t('rejectChange'),()=>{if(p.okDays){p.days=JSON.parse(JSON.stringify(p.okDays));p.st='ok'}else p.st='pend_emp';notify(p.emp,'n_chgNo',p.ym);fin()})}}
-  B('',t('close'),()=>o.remove());
-  sh.querySelectorAll('[data-d]').forEach(i=>i.onchange=()=>{const d=i.dataset.d,x=D[d]||{s:S.cfg.start,e:S.cfg.end,b:S.cfg.brk};x[i.dataset.k]=i.value;if(!x.s||!x.e)delete D[d];else D[d]=x;draw()});
-  const ad=sh.querySelector('#adp');if(ad){ad.insertAdjacentHTML('beforebegin',`<div class="mu">＋ ${t('addDay')}</div>`);rangePicker(ad,{single:1,a:'',min:mFirst(p.ym),max:mLast(p.ym),on:d=>{D[d]=D[d]||{s:S.cfg.start,e:S.cfg.end,b:S.cfg.brk};draw()}}).goto(p.ym)}};
+  sh.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{collect();delete D[b.dataset.rm];draw()});
+  const ad=sh.querySelector('#adp');if(ad)rangePicker(ad,{single:1,start:mFirst(p.ym),min:mFirst(p.ym),max:mLast(p.ym),hint:t('addDay'),on:d=>{collect();D[d]=D[d]||{s:S.cfg.start,e:S.cfg.end,b:S.cfg.brk};draw()}})};
  draw()}
-function bPlan(){bindNav();const np=$('#np');if(np)np.onclick=newPlan;document.querySelectorAll('[data-po]').forEach(b=>b.onclick=()=>planSheet(b.dataset.po));
+function bPlan(){bindNav();const np=$('#np');if(np)np.onclick=newPlan;const ps=$('#past');if(ps)ps.onclick=pastSheet;document.querySelectorAll('[data-po]').forEach(b=>b.onclick=()=>planSheet(b.dataset.po));
+ document.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>reviewAct(b.dataset.rv==='ok',b.dataset.bt));
  document.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>{if(!confirm(t('sure')))return;S.plans=S.plans.filter(p=>p.id!==b.dataset.pd);commit();render()});
  const pp=$('#pp');if(pp)pp.onclick=()=>printPlan(ym);const pw=$('#pw');if(pw)pw.onclick=()=>shareWA(planText(ym))}
 
 /* ================= export: PDF (print) + WhatsApp ================= */
-function printHtml(body,landscape){const html=`<!doctype html><html dir="${lang==='ar'?'rtl':'ltr'}" lang="${lang}"><head><meta charset="utf-8"><title>AFS Timesheet</title><style>@page{size:A4 ${landscape?'landscape':''};margin:10mm}body{font-family:Arial,sans-serif;font-size:10.5px;color:#111}h1{font-size:16px;margin:0 0 6px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:3px;text-align:center}th{background:#eee}.n{text-align:start;white-space:nowrap}.we{background:#eee}.lv{background:#dfe4fb}.cp{background:#ebe0f7}.ho{background:#f6d9d5}</style></head><body>${body}</body></html>`;
+function printHtml(body,landscape){const html=`<!doctype html><html dir="${lang==='ar'?'rtl':'ltr'}" lang="${lang}"><head><meta charset="utf-8"><title>AFS Timesheet</title><style>@page{size:A4 ${landscape?'landscape':''};margin:10mm}body{font-family:Arial,sans-serif;font-size:10.5px;color:#111}h1{font-size:16px;margin:0 0 8px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #bbb;padding:3px;text-align:center}th{background:#eee}.n{text-align:start;white-space:nowrap}.we{background:#eee}.lv{background:#dfe4fb}.cp{background:#ebe0f7}.ho{background:#f6d9d5}</style></head><body>${body}</body></html>`;
  const w=window.open('','_blank');if(w){w.document.write(html);w.document.close();w.focus();setTimeout(()=>{try{w.print()}catch(_){}},400);return}
  const f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0';document.body.appendChild(f);f.contentWindow.document.write(html);f.contentWindow.document.close();setTimeout(()=>{f.contentWindow.print();setTimeout(()=>f.remove(),6e4)},400)}
 function printPlan(m){const L=days(mFirst(m),mLast(m)),P=S.plans.filter(p=>p.ym===m);
  let h=`<h1>${t('tPlan')} — ${mtitle(m)}</h1><table><tr><th class="n">${t('employee')}</th>${L.map(d=>`<th class="${dow(d)>=5?'we':holName(d)?'ho':''}">${+d.slice(8)}<br>${wdn(d)}</th>`).join('')}<th>${t('total')}</th></tr>`;
  P.forEach(p=>{const e=emp(p.emp);h+=`<tr><td class="n"><b style="color:${e.color}">${esc(e.short)}</b> ${esc(e.name)}</td>${L.map(d=>{const x=p.days[d],lv=leaveAt(p.emp,d);return lv&&isWork(d)?`<td class="${lv.k==='comp'?'cp':'lv'}">${LVI[lv.k]}</td>`:x?`<td>${x.s}<br>${x.e}</td>`:`<td class="${dow(d)>=5?'we':holName(d)?'ho':''}"></td>`}).join('')}<td><b>${clean(hm(planMin(p.days)))}</b></td></tr>`});
  printHtml(h+`</table><p>🌴 ${t('k_annual')} · ⏱ ${t('k_comp')} · 🤒 ${t('k_sick')} · ✕ ${t('k_unpaid')}</p>`,true)}
-function planText(m){return`📅 ${t('tPlan')} — ${mtitle(m)}\n`+S.plans.filter(p=>p.ym===m).map(p=>{const e=emp(p.emp),lv=S.leaves.filter(l=>l.emp===p.emp&&l.st==='ok'&&l.list.some(d=>d.startsWith(m)));return`• ${e.name}: ${clean(rng(p.from,p.to))} · ${clean(hm(planMin(p.days)))} ${t('hours')}${lv.length?' · 🌴 '+lv.map(l=>clean(rng(l.from,l.to))).join(', '):''}`}).join('\n')}
+function planText(m){return`📅 ${t('tPlan')} — ${mtitle(m)}\n`+S.plans.filter(p=>p.ym===m).map(p=>{const e=emp(p.emp),lv=S.leaves.filter(l=>l.emp===p.emp&&l.st==='ok'&&l.list.some(d=>d.startsWith(m)));return`• ${e.name}: ${clean(rng(p.from,p.to))} · ${clean(hm(planMin(p.days)))}${lv.length?' · 🌴 '+lv.map(l=>clean(rng(l.from,l.to))).join(', '):''}`}).join('\n')}
 function shareWA(txt){if(navigator.share){navigator.share({text:txt}).catch(()=>{});return}toast(t('waHint'));window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}
 
 /* ================= Reports ================= */
-function vRep(){const c=S.closed[ym],rows=S.emps.map(e=>({e,s:monthStat(e.id,ym)}));
- let h=nav()+`<div class="card"><div class="row"><b>${t('report')}</b>${stBadge(c?'🔒 '+t('closed'):t('openM'),c?'ok':'wt')}</div><div style="overflow-x:auto"><table class="t"><tr><th>${t('employee')}</th><th>${t('daysWorked')}</th><th>${t('worked')}</th><th>${t('req')}</th><th>${t('diff')}</th><th>${t('bankAfter')}</th><th>${t('alLeft')}</th></tr>
- ${rows.map(({e,s})=>`<tr><td style="text-align:start"><span class="dot" style="background:${e.color}"></span>${esc(e.short)}</td><td>${s.n.work+s.n.short}</td><td>${hm(s.cr)}</td><td>${hm(s.req)}</td><td class="${s.diff<0?'er':'ok'}">${sg(s.diff)}</td><td class="${s.bankAfter<0?'er':''}">${sg(s.bankAfter)}</td><td>${iso(s.al)}</td></tr>`).join('')}</table></div>
- <div class="mu" style="margin-top:6px">🌴/⏱/✕/🤒: ${rows.map(({e,s})=>`${esc(e.short)} ${s.n.annual}/${s.n.comp}/${s.n.unpaid||0}/${s.n.sick}`).join(' · ')}</div></div>`;
- if(isAdmin())h+=c?`<button class="e full" id="ro">${t('reopen')}</button>`:`<button class="p full" id="cm">${t('closeMonth')}</button>`;
- h+=`<div class="row" style="margin-top:8px"><button class="full" id="rp">${t('pdf')}</button><button class="full" id="rw">${t('wa')}</button></div>`;return h}
-function bRep(){bindNav();const cm=$('#cm');if(cm)cm.onclick=()=>{if(mLast(ym)>=today())return toast(t('notEnded'));if(!confirm(t('closeConfirm')))return;const rows={};S.emps.forEach(e=>{const s=monthStat(e.id,ym);e.bank=s.bankAfter;rows[e.id]=Object.assign({},s,{bankAfter:e.bank,al:e.al,sick:e.sickUsed})});S.closed[ym]={at:Date.now(),by:S.me,rows};commit();render();toast(t('saved'))};
+function vRep(){const c=S.closed[ym],rows=S.emps.map(e=>({e,s:monthStat(e.id,ym)})).filter(r=>!r.s.pre);
+ let h=nav()+`<div class="card"><div class="row" style="margin-bottom:8px"><b>${t('report')}</b>${stBadge(c?'🔒 '+t('closed'):t('openM'),c?'ok':'wt')}</div><div class="tw"><table class="t"><tr><th>${t('employee')}</th><th>${t('daysWorked')}</th><th>${t('worked')}</th><th>${t('req')}</th><th>${t('diff')}</th><th>${t('bankAfter')}</th><th>🌴</th></tr>
+ ${rows.map(({e,s})=>`<tr><td><span class="dot" style="background:${e.color}"></span>${esc(e.short)}</td><td>${s.n.work+s.n.short}</td><td>${hm(s.cr)}</td><td>${hm(s.req)}</td><td class="${s.diff<0?'er':'ok'}">${sg(s.diff)}</td><td class="${s.bankAfter<0?'er':''}">${sg(s.bankAfter)}</td><td>${iso(s.al)}</td></tr>`).join('')}</table></div>
+ <div class="mu" style="margin-top:8px">🌴/⏱/✕/🤒: ${rows.map(({e,s})=>`${esc(e.short)} ${s.n.annual}/${s.n.comp}/${s.n.unpaid||0}/${s.n.sick}`).join(' · ')}</div></div>
+ <div class="btns two"><button id="rp">${t('pdf')}</button><button id="rw">${t('wa')}</button></div>`;
+ if(isAdmin())h+=`<div class="btns">${c?`<button class="e" id="ro">${t('reopen')}</button>`:`<button class="p" id="cm">${t('closeMonth')}</button>`}</div>`;return h}
+function bRep(){bindNav();const cm=$('#cm');if(cm)cm.onclick=()=>{if(mLast(ym)>=today())return toast(t('notEnded'));if(!confirm(t('closeConfirm')))return;const rows={};S.emps.forEach(e=>{const s=monthStat(e.id,ym);if(s.pre)return;e.bank=s.bankAfter;rows[e.id]=Object.assign({},s,{bankAfter:e.bank,al:e.al,sick:e.sickUsed})});S.closed[ym]={at:Date.now(),by:S.me,rows};commit();render();toast(t('saved'))};
  const ro=$('#ro');if(ro)ro.onclick=()=>{if(!confirm(t('sure')))return;const c=S.closed[ym];S.emps.forEach(e=>{const r=c.rows[e.id];if(r)e.bank=r.bankBefore});delete S.closed[ym];commit();render()};
- $('#rp').onclick=()=>{const rows=S.emps.map(e=>({e,s:monthStat(e.id,ym)}));printHtml(`<h1>${t('report')} — ${mtitle(ym)}</h1><table><tr><th class="n">${t('employee')}</th><th>${t('daysWorked')}</th><th>${t('worked')}</th><th>${t('req')}</th><th>${t('diff')}</th><th>${t('bankAfter')}</th><th>🌴</th><th>⏱</th><th>✕</th><th>🤒</th><th>${t('alLeft')}</th></tr>${rows.map(({e,s})=>`<tr><td class="n">${esc(e.name)}</td><td>${s.n.work+s.n.short}</td><td>${clean(hm(s.cr))}</td><td>${clean(hm(s.req))}</td><td>${clean(sg(s.diff))}</td><td>${clean(sg(s.bankAfter))}</td><td>${s.n.annual}</td><td>${s.n.comp}</td><td>${s.n.unpaid||0}</td><td>${s.n.sick}</td><td>${s.al}</td></tr>`).join('')}</table>`)};
- $('#rw').onclick=()=>shareWA(`📊 ${t('report')} — ${mtitle(ym)}\n`+S.emps.map(e=>{const s=monthStat(e.id,ym);return`• ${e.name}: ${clean(hm(s.cr))}/${clean(hm(s.req))} · ${t('diff')} ${clean(sg(s.diff))} · ${t('bank')} ${clean(sg(s.bankAfter))} · ${t('alLeft')} ${s.al}`}).join('\n'))}
+ $('#rp').onclick=()=>{const rows=S.emps.map(e=>({e,s:monthStat(e.id,ym)})).filter(r=>!r.s.pre);printHtml(`<h1>${t('report')} — ${mtitle(ym)}</h1><table><tr><th class="n">${t('employee')}</th><th>${t('daysWorked')}</th><th>${t('worked')}</th><th>${t('req')}</th><th>${t('diff')}</th><th>${t('bankAfter')}</th><th>🌴</th><th>⏱</th><th>✕</th><th>🤒</th><th>${t('alLeft')}</th></tr>${rows.map(({e,s})=>`<tr><td class="n">${esc(e.name)}</td><td>${s.n.work+s.n.short}</td><td>${clean(hm(s.cr))}</td><td>${clean(hm(s.req))}</td><td>${clean(sg(s.diff))}</td><td>${clean(sg(s.bankAfter))}</td><td>${s.n.annual}</td><td>${s.n.comp}</td><td>${s.n.unpaid||0}</td><td>${s.n.sick}</td><td>${s.al}</td></tr>`).join('')}</table>`)};
+ $('#rw').onclick=()=>shareWA(`📊 ${t('report')} — ${mtitle(ym)}\n`+S.emps.map(e=>{const s=monthStat(e.id,ym);return s.pre?'':`• ${e.name}: ${clean(hm(s.cr))}/${clean(hm(s.req))} · ${t('diff')} ${clean(sg(s.diff))} · ${t('bank')} ${clean(sg(s.bankAfter))} · 🌴 ${s.al}`}).filter(Boolean).join('\n'))}
+
 /* ================= Simulator = the real engine ================= */
-let SIM={a:'2026-11-02',b:'2026-11-20',bank:32,al:10,out:'',w:140,b2:42};
-function vSim(){return`<div class="card"><h3>🧮 ${t('simTitle')}</h3><div class="mu">${t('dedTitle')}: <b>${t('ded_'+S.cfg.ded)}</b> · 🏛 ${STATES[S.cfg.state]}</div>
- <div class="card" id="srp" style="margin-top:8px"></div>
- <div class="g2"><div><div class="mu">${t('bankH')}</div><input type="number" id="sb" value="${SIM.bank}" step="0.5"></div><div><div class="mu">${t('alDays')}</div><input type="number" id="sa" value="${SIM.al}" step="0.5"></div></div>
- <div class="row"><button class="full" id="mine">${t('fillMine')}</button><button class="full" id="loc">${t('detectLoc')}</button></div><div id="r1" style="margin-top:8px"></div></div>
- <div class="card"><h3>🧮 ${t('b_month')}</h3><div class="g2"><div><div class="mu">${t('workedH')}</div><input type="number" id="sw" value="${SIM.w}" step="0.5"></div><div><div class="mu">${t('bankH')}</div><input type="number" id="s2" value="${SIM.b2}" step="0.5"></div></div><div id="r2"></div></div>
+let SIM={a:'2026-11-02',b:'2026-11-20',bank:32,al:10,w:140,b2:42};
+function vSim(){return`<div class="card"><h3>🧮 ${t('simTitle')}</h3><div class="kv"><span>${t('dedTitle')}</span><b>${t('ded_'+S.cfg.ded)}</b></div><div class="kv"><span>🏛 ${t('state')}</span><b>${STATES[S.cfg.state]}</b></div>
+ <div class="card" id="srp" style="margin:10px 0"></div>
+ <div class="g2">${fld(t('bankH'),`<input type="number" id="sb" value="${SIM.bank}" step="0.5" inputmode="decimal">`)}${fld(t('alDays'),`<input type="number" id="sa" value="${SIM.al}" step="0.5" inputmode="decimal">`)}</div>
+ <div class="btns two" style="margin-top:0"><button id="mine">${t('fillMine')}</button><button id="loc">${t('detectLoc')}</button></div></div><div id="r1"></div>
+ <div class="card"><h3>🧮 ${t('b_month')}</h3><div class="g2">${fld(t('workedH'),`<input type="number" id="sw" value="${SIM.w}" step="0.5" inputmode="decimal">`)}${fld(t('bankH'),`<input type="number" id="s2" value="${SIM.b2}" step="0.5" inputmode="decimal">`)}</div><div id="r2"></div></div>
  <p class="mu">${t('calcNote')}</p>`}
 function bSim(){let P;const run=()=>{[SIM.a,SIM.b]=P.get();SIM.bank=+$('#sb').value||0;SIM.al=+$('#sa').value||0;SIM.w=+$('#sw').value||0;SIM.b2=+$('#s2').value||0;
-  if(!SIM.a){$('#r1').innerHTML=`<p class="mu">${t('errDates')}</p>`}else{const ms=[...new Set(days(SIM.a,SIM.b).map(d=>d.slice(0,7)))];let chain=null,html='',A0=null;
-   ms.forEach((m,i)=>{const r=simulate(m,SIM.a,SIM.b,SIM.bank,SIM.al,null);if(!A0){A0=r;chain=SIM.bank*60-r.A.comp*DAY()}const after=chain+r.diff,ok=r.diff>=0||after>=0,cov=r.diff<0?Math.min(-r.diff,Math.max(0,chain)):0;
-    const hl=days(mFirst(m),mLast(m)).filter(d=>dow(d)<5&&holName(d));
-    html+=`<div class="box"><div class="row"><b>${mtitle(m)}</b>${stBadge(ok?'✓ '+t('achieved',hm(r.req)):t('notAch',hm(-after)),ok?'ok':'er')}</div>
+  if(!SIM.a){$('#r1').innerHTML=''}else{const ms=[...new Set(days(SIM.a,SIM.b).map(d=>d.slice(0,7)))];let chain=null,html='',A0=null;
+   ms.forEach(m=>{const r=simulate(m,SIM.a,SIM.b,SIM.bank,SIM.al);if(!A0){A0=r;chain=SIM.bank*60-r.A.comp*DAY()}const after=chain+r.diff,ok=r.diff>=0||after>=0,cov=r.diff<0?Math.min(-r.diff,Math.max(0,chain)):0,hl=days(mFirst(m),mLast(m)).filter(d=>dow(d)<5&&holName(d));
+    html+=`<div class="card"><div class="row" style="margin-bottom:10px"><b>${mtitle(m)}</b>${stBadge(ok?'✓':'⚠',ok?'ok':'er')}</div>
      ${calGrid(m,d=>{const k=r.A.kinds[d];if(k&&d.startsWith(m))return{cls:k,html:`<span>${LVI[k]}</span>`};if(dow(d)>=5)return{cls:'we'};if(holName(d))return{cls:'hol',html:'<span>🏛</span>'};return{cls:'work',html:'<span>8:00</span>'}})}
-     <div class="kv"><span>${t('workdays')} (${t('k_work')})</span><b>${r.outside.length} × 8 = ${hm(r.outside.length*DAY())}</b></div>${r.hd?`<div class="kv"><span>🏛 ${t('k_hol')}</span><b>${r.hd} × 8 = ${hm(r.hd*DAY())}</b></div>`:''}
-     <div class="kv"><span>🌴 ${t('k_annual')}</span><b>${r.inMonth.annual} × 8 = ${hm(r.inMonth.annual*DAY())}</b></div><div class="kv"><span>⏱ ${t('k_comp')}</span><b>${r.inMonth.comp} × 8 = ${hm(r.inMonth.comp*DAY())}</b></div>
-     ${r.inMonth.unpaid?`<div class="kv er"><span>✕ ${t('k_unpaid')}</span><b>${r.inMonth.unpaid} × 0 = 0:00</b></div>`:''}
-     <div class="kv"><span><b>${t('worked')}</b></span><b>${hm(r.cr)}</b></div><div class="kv"><span>${t('req')}</span><b>${hm(r.req)}</b></div><div class="kv"><span>${t('diff')}</span><b class="${r.diff<0?'er':'ok'}">${sg(r.diff)}</b></div>
+     <div style="margin-top:10px"><div class="kv"><span>${t('k_work')}</span><b>${r.outside.length} × 8 = ${hm(r.outside.length*DAY())}</b></div>${r.hd?`<div class="kv"><span>🏛 ${t('k_hol')}</span><b>${r.hd} × 8 = ${hm(r.hd*DAY())}</b></div>`:''}
+     ${r.inMonth.annual?`<div class="kv"><span>🌴 ${t('k_annual')}</span><b>${r.inMonth.annual} × 8 = ${hm(r.inMonth.annual*DAY())}</b></div>`:''}${r.inMonth.comp?`<div class="kv"><span>⏱ ${t('k_comp')}</span><b>${r.inMonth.comp} × 8 = ${hm(r.inMonth.comp*DAY())}</b></div>`:''}
+     ${r.inMonth.unpaid?`<div class="kv"><span>✕ ${t('k_unpaid')}</span><b class="er">${r.inMonth.unpaid} × 0 = 0:00</b></div>`:''}<div class="kv"><span>${t('maxH')}</span><b>${hm(r.cr+r.inMonth.unpaid*DAY())}</b></div>${r.inMonth.unpaid?`<div class="kv"><span>${t('lostH')}</span><b class="er">${hm(-r.inMonth.unpaid*DAY())}</b></div>`:''}
+     <div class="g3" style="margin:10px 0"><div class="kpi"><b>${hm(r.cr)}</b><span>${t('worked')}</span></div><div class="kpi"><b>${hm(r.req)}</b><span>${t('req')}</span></div><div class="kpi"><b class="${r.diff<0?'er':'ok'}">${sg(r.diff)}</b><span>${t('diff')}</span></div></div>
      ${cov?`<div class="kv"><span>${t('covered')}</span><b class="wt">${hm(cov)}</b></div>`:''}<div class="kv"><span>${t('simAfterBank')}</span><b class="${after<0?'er':'ok'}">${sg(after)}</b></div>
-     ${hl.length?`<div class="mu">🏛 ${t('holsIn',STATES[S.cfg.state])}: ${hl.map(d=>dshort(d)+' '+esc(holName(d))).join('، ')}</div>`:''}</div>`;chain=after});
-   $('#r1').innerHTML=`<div class="kv"><span>${t('workdays')}</span><b>${A0.all.length}</b></div><div class="kv"><span>🌴 ${t('useAnnual')}</span><b>${A0.A.annual}</b></div><div class="kv"><span>⏱ ${t('useComp')}</span><b>${A0.A.comp} (${hm(A0.A.comp*DAY())})</b></div>${A0.A.unpaid?`<div class="kv er"><span>✕ ${t('unpaid')}</span><b>${A0.A.unpaid}</b></div>`:''}<div class="kv"><span>${t('simAfterAl')}</span><b>${iso(A0.alAfter)}</b></div>${A0.hol.length?`<div class="mu">🏛 ${t('holExcl')}: ${A0.hol.map(d=>dshort(d)+' '+esc(holName(d))).join('، ')}</div>`:''}
-   ${html}${legend(['work','annual','comp','unpaid','hol'])}<button class="p full" id="apply" style="margin-top:8px">${t('simApply')}</button>`;
-   $('#apply').onclick=()=>{const list=A0.all;if(!list.length)return toast(t('errNoDays'));const m=me();if(S.leaves.some(l=>l.emp===m.id&&['pending','ok','counter'].includes(l.st)&&l.list.some(d=>list.includes(d))))return toast(t('errOverlap'));
+     <div class="box ${ok?'ok':'er'}">${ok?t('achieved',hm(r.req)):t('notAch',hm(-after))}</div>${hl.length?`<div class="mu">🏛 ${t('holsIn',STATES[S.cfg.state])}: ${hl.map(d=>dshort(d)+' '+esc(holName(d))).join(' · ')}</div>`:''}</div></div>`;chain=after});
+   $('#r1').innerHTML=`<div class="card"><div class="kv"><span>${t('workdays')}</span><b>${A0.all.length}</b></div><div class="kv"><span><i class="dot" style="background:var(--an)"></i>${t('useAnnual')}</span><b>${A0.A.annual}</b></div><div class="kv"><span><i class="dot" style="background:var(--cp)"></i>${t('useComp')}</span><b>${A0.A.comp} (${hm(A0.A.comp*DAY())})</b></div>${A0.A.unpaid?`<div class="kv"><span><i class="dot" style="background:var(--er)"></i>${t('unpaid')}</span><b class="er">${A0.A.unpaid}</b></div>`:''}<div class="kv"><span>${t('simAfterAl')}</span><b>${iso(A0.alAfter)}</b></div>${A0.hol.length?`<div class="mu">🏛 ${t('holExcl')}: ${A0.hol.map(d=>dshort(d)+' '+esc(holName(d))).join(' · ')}</div>`:''}${legend(['work','annual','comp','unpaid','hol'])}</div>
+   ${html}<div class="btns" style="margin-bottom:12px"><button class="p" id="apply">${t('simApply')}</button></div>`;
+   $('#apply').onclick=()=>{const list=A0.all,m=me();if(!list.length)return toast(t('errNoDays'));if(tStart(m)&&list[0]<tStart(m))return toast(t('errPre'));if(S.leaves.some(l=>l.emp===m.id&&['pending','ok','counter'].includes(l.st)&&l.list.some(d=>list.includes(d))))return toast(t('errOverlap'));
     const A=allocate('regular',list,m.al,m.bank);S.leaves.push({id:uid(),emp:m.id,type:'regular',from:list[0],to:list[list.length-1],list,kinds:A.kinds,note:'',st:'pending',at:Date.now(),log:[{by:m.id,act:'req',at:Date.now()}]});notify(admins(),'n_lvReq',m.name,'#lt_regular',clean(rng(list[0],list[list.length-1])));commit();tab='lv';render();toast(t('saved'))}}
   const diff=(SIM.w-S.cfg.monthly)*60,bank=SIM.b2*60,cov=diff<0?Math.min(-diff,Math.max(0,bank)):0,after=bank+diff,ok=diff>=0||after>=0;
   $('#r2').innerHTML=`<div class="kv"><span>${t('diff')}</span><b class="${diff<0?'er':'ok'}">${sg(diff)}</b></div>${cov?`<div class="kv"><span>${t('covered')}</span><b class="wt">${hm(cov)}</b></div>`:''}<div class="kv"><span>${t('bankAfter')}</span><b class="${after<0?'er':'ok'}">${sg(after)}</b></div><div class="box ${ok?'ok':'er'}">${ok?t('achieved',S.cfg.monthly+':00'):t('notAch',hm(-after))}</div>`};
@@ -529,101 +592,129 @@ function bSim(){let P;const run=()=>{[SIM.a,SIM.b]=P.get();SIM.bank=+$('#sb').va
  $('#mine').onclick=()=>{$('#sb').value=Math.round(me().bank/60*100)/100;$('#sa').value=me().al;run()};$('#loc').onclick=()=>detectState(run);run()}
 function detectState(done){if(!navigator.geolocation)return toast(t('locFail'));navigator.geolocation.getCurrentPosition(async p=>{try{const r=await(await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${p.coords.latitude}&lon=${p.coords.longitude}&accept-language=de`)).json(),a=r.address||{};
   if(a.country_code!=='de')return toast(t('locNotDE'));const k=Object.keys(STATES).find(c=>String(a.state||'').includes(STATES[c]));if(!k)return toast(t('locFail'));
-  if(isAdmin()){S.cfg.state=k;commit()}else{S.cfg.state=k}toast('📍 '+STATES[k]);done&&done();render()}catch(_){toast(t('locFail'))}},()=>toast(t('locFail')),{timeout:12000})}
+  S.cfg.state=k;if(isAdmin())commit();else VER++;toast('📍 '+STATES[k]);render()}catch(_){toast(t('locFail'))}},()=>toast(t('locFail')),{timeout:12000})}
 
 /* ================= Settings ================= */
 const ROLES=['super','admin','planner','emp'];
-function vSet(){const A=isAdmin(),D=MODE==='drive';return`<div class="card"><b>${t('lang')}</b><div class="chips" style="margin-top:6px">${[['ar','العربية'],['en','English'],['de','Deutsch']].map(([k,n])=>`<button data-lg="${k}" class="${lang===k?'on':''}">${n}</button>`).join('')}</div></div>
- ${!D?`<div class="card"><b>${t('asUser')}</b><select id="me">${S.emps.map(e=>`<option value="${e.id}" ${e.id===S.me?'selected':''}>${esc(e.name)} — ${t('r_'+e.role)}</option>`).join('')}</select></div>`:''}
- ${A?`<div class="card"><b>${t('workSet')}</b><div class="g3"><div><div class="mu">${t('dayStart')}</div><input type="time" id="cs" value="${S.cfg.start}"></div><div><div class="mu">${t('dayEnd')}</div><input type="time" id="ce" value="${S.cfg.end}"></div><div><div class="mu">${t('brk')}</div><input type="number" id="cb" value="${S.cfg.brk}"></div></div>
- <div class="g2"><div><div class="mu">${t('monthly')}</div><input type="number" id="cm" value="${S.cfg.monthly}"></div><div><div class="mu">${t('state')}</div><select id="cst">${Object.entries(STATES).map(([k,v])=>`<option value="${k}" ${S.cfg.state===k?'selected':''}>${v}</option>`).join('')}</select></div></div>
- <button class="full" id="loc2">${t('detectLoc')}</button><h3>${t('dedTitle')}</h3>${Object.keys(ORDER).map(k=>`<label class="opt ${S.cfg.ded===k?'on':''}"><input type="radio" name="ded" value="${k}" ${S.cfg.ded===k?'checked':''}>${t('ded_'+k)}</label>`).join('')}
- <button class="p full" id="csv" style="margin-top:8px">${t('publish')}</button><p class="mu">${t('calcNote')}</p></div>
- <div class="card"><div class="row"><b>${t('employees')}</b><button id="ae">${t('addEmp')}</button></div>${S.emps.map(e=>`<div class="kv" data-ee="${e.id}" style="cursor:pointer;align-items:center"><span class="row" style="gap:8px;justify-content:flex-start">${avatar(e)}<span>${esc(e.name)}<br><span class="mu">${t('r_'+e.role)} · ${esc(e.email||'—')}</span></span></span><span class="mu">🌴 ${e.al} · ⏱ ${clean(hm(e.bank))}</span></div>`).join('')}</div>`:''}
- ${isSuper()?`<div class="card"><b>☁️ ${t('backup')}</b><div class="mu" style="margin:6px 0">📁 ${esc((S.cfg.folder||{}).name||t('driveNone'))}${D?' · '+esc(LS_EMAIL()):''}</div>
- ${D?`<div class="row"><button class="full" id="pf">${t('pickFolder')}</button><button class="full" id="sn">${t('syncNow')}</button></div>`:`<button class="p full" id="gl">${t('signIn')}</button>`}</div>`:''}
- <div class="card"><div class="row"><button class="full" id="ex">${t('exportJ')}</button>${isSuper()?`<button class="full" id="im">${t('importJ')}</button>`:''}</div><input type="file" id="imf" accept="application/json" hidden>
- <button class="e full" id="so" style="margin-top:6px">${t('signOut')}</button></div><p class="mu" style="text-align:center">AFS Timesheet · ts-v2</p>`}
-function empForm(id){const e=id?emp(id):{id:uid(),name:'',short:'',phone:'',email:'',hire:'',color:PAL[S.emps.length%PAL.length],role:'emp',al:30,bank:0,sickMax:0,sickUsed:0,banners:BANNERS.slice()},sup=isSuper();
- const o=sheet(`<h2>${id?esc(e.name):t('addEmp')}</h2><div class="mu">${t('name')} *</div><input id="n" value="${esc(e.name)}" autocomplete="name">
- <div class="g2"><div><div class="mu">${t('phone')} *</div><input id="ph" type="tel" dir="ltr" value="${esc(e.phone)}"></div><div><div class="mu">${t('short')}</div><input id="s" maxlength="4" value="${esc(e.short)}"></div></div>
- <div class="mu">${t('email')} *</div><input id="em" type="email" dir="ltr" autocapitalize="none" value="${esc(e.email)}">
- <div class="mu">${t('hire')}</div><div class="card" id="hp"></div>
- <div class="g2"><div><div class="mu">${t('color')}</div><input type="color" id="c" value="${e.color}" style="height:44px"></div><div><div class="mu">${t('role')}</div><select id="r" ${sup?'':'disabled'}>${ROLES.map(r=>`<option value="${r}" ${e.role===r?'selected':''}>${t('r_'+r)}</option>`).join('')}</select></div></div>
- <div class="g2"><div><div class="mu">${t('alDays')}</div><input type="number" id="al" value="${e.al}" step="0.5"></div><div><div class="mu">${t('bankH')}</div><input type="number" id="bk" value="${Math.round(e.bank/60*100)/100}" step="0.25"></div></div>
- <div class="g2"><div><div class="mu">${t('sickMax')}</div><input type="number" id="sm" value="${e.sickMax}" ${sup?'':'disabled'}></div><div><div class="mu">${t('sickUsed')}</div><input type="number" id="su" value="${e.sickUsed}" ${sup?'':'disabled'}></div></div>
- <button class="p full" id="sv">${t('save')}</button>${id&&id!==S.me&&sup?`<button class="e full" id="dl" style="margin-top:6px">${t('del')}</button>`:''}`),q=s=>o.querySelector(s);
- let hire=e.hire;const H=rangePicker(q('#hp'),{single:1,a:e.hire||'',on:d=>{hire=d}});if(e.hire)H.goto(e.hire.slice(0,7));
+function vSet(){const A=isAdmin(),D=MODE==='drive';return`<div class="card"><h3>${t('lang')}</h3><div class="chips" style="padding:0">${[['ar','العربية'],['en','English'],['de','Deutsch']].map(([k,n])=>`<button data-lg="${k}" class="${lang===k?'on':''}">${n}</button>`).join('')}</div></div>
+ ${!D?`<div class="card">${fld(t('asUser'),`<select id="me">${S.emps.map(e=>`<option value="${e.id}" ${e.id===S.me?'selected':''}>${esc(e.name)} — ${t('r_'+e.role)}</option>`).join('')}</select>`)}</div>`:''}
+ ${A?`<div class="card"><h3>${t('workSet')}</h3><div class="g2">${fld(t('dayStart'),tsel('cs',S.cfg.start))}${fld(t('dayEnd'),tsel('ce',S.cfg.end))}</div>
+ <div class="g2">${fld(t('brk'),`<input type="number" id="cb" value="${S.cfg.brk}" inputmode="numeric">`)}${fld(t('monthly'),`<input type="number" id="cm" value="${S.cfg.monthly}" inputmode="decimal">`)}</div>
+ ${fld(t('state'),`<select id="cst">${Object.entries(STATES).map(([k,v])=>`<option value="${k}" ${S.cfg.state===k?'selected':''}>${v}</option>`).join('')}</select>`)}<button class="full" id="loc2" style="margin-bottom:12px">${t('detectLoc')}</button>
+ <div class="fld"><span>${t('dedTitle')}</span>${Object.keys(ORDER).map(k=>`<label class="opt ${S.cfg.ded===k?'on':''}"><input type="radio" name="ded" value="${k}" ${S.cfg.ded===k?'checked':''}>${t('ded_'+k)}</label>`).join('')}</div>
+ <p class="mu">${t('calcNote')}</p><button class="p full" id="csv">${t('publish')}</button></div>
+ <div class="card"><div class="row" style="margin-bottom:4px"><h3 style="margin:0">${t('employees')} (${S.emps.length})</h3><button class="sm p" id="ae">${t('addEmp')}</button></div>${S.emps.map(e=>`<div class="emp" data-ee="${e.id}">${avatar(e)}<div class="nm"><b>${esc(e.name)}</b><span class="mu">${t('r_'+e.role)} · ${e.trackFrom?mtitle(e.trackFrom):'—'}</span></div><span class="mu" style="text-align:end">🌴 ${e.al}<br>⏱ ${clean(hm(e.bank))}</span></div>`).join('')}</div>`:''}
+ ${isSuper()?`<div class="card"><h3>☁️ ${t('backup')}</h3><div class="kv"><span>📁</span><b>${esc((S.cfg.folder||{}).name||t('driveNone'))}</b></div>${D?`<div class="kv"><span>👤</span><b dir="ltr">${esc(LS_EMAIL())}</b></div>`:''}
+ <div class="btns${D?' two':''}">${D?`<button id="pf">${t('pickFolder')}</button><button id="sn">${t('syncNow')}</button>`:`<button class="p" id="gl">${t('signIn')}</button>`}</div></div>`:''}
+ <div class="card"><div class="btns${isSuper()?' two':''}" style="margin-top:0"><button id="ex">${t('exportJ')}</button>${isSuper()?`<button id="im">${t('importJ')}</button>`:''}</div><input type="file" id="imf" accept="application/json" hidden>
+ <div class="btns"><button class="e" id="so">${t('signOut')}</button></div></div><p class="mu" style="text-align:center">AFS Timesheet · ts-v3</p>`}
+function empForm(id){const e=id?emp(id):{id:uid(),name:'',short:'',phone:'',email:'',hire:'',color:PAL[S.emps.length%PAL.length],role:'emp',al:0,bank:0,alYear:30,trackFrom:today().slice(0,7),sickMax:0,sickUsed:0,banners:BANNERS.slice()},sup=isSuper();
+ const o=sheet(id?esc(e.name):t('addEmp'),`<h3>${t('secBasic')}</h3>${fld(t('name')+' *',`<input id="n" value="${esc(e.name)}" autocomplete="name">`)}
+ <div class="g2">${fld(t('phone')+' *',`<input id="ph" type="tel" dir="ltr" value="${esc(e.phone)}">`)}${fld(t('short'),`<input id="s" maxlength="4" value="${esc(e.short)}">`)}</div>
+ ${fld(t('email')+' *',`<input id="em" type="email" dir="ltr" autocapitalize="none" value="${esc(e.email)}">`)}
+ <div class="g2">${fld(t('color'),`<input type="color" id="c" value="${e.color}">`)}${fld(t('role'),`<select id="r" ${sup?'':'disabled'}>${ROLES.map(r=>`<option value="${r}" ${e.role===r?'selected':''}>${t('r_'+r)}</option>`).join('')}</select>`)}</div>
+ <div class="fld"><span>${t('hire')}</span><div class="card" id="hp" style="margin:0"></div></div>
+ ${sup?`<h3>${t('secCalc')}</h3><div class="fld"><span>${t('trackFrom')}</span><div class="card" id="tp" style="margin:0"></div></div>
+ <div class="g2">${fld(t('openBank'),`<input type="number" id="bk" value="${Math.round(e.bank/60*100)/100}" step="0.25" inputmode="decimal">`)}${fld(t('openAl'),`<input type="number" id="al" value="${e.al}" step="0.5" inputmode="decimal">`)}</div>
+ <div class="g3">${fld(t('alYear'),`<input type="number" id="ay" value="${e.alYear}" step="0.5" inputmode="decimal">`)}${fld(t('sickMax'),`<input type="number" id="sm" value="${e.sickMax}" inputmode="numeric">`)}${fld(t('sickUsed'),`<input type="number" id="su" value="${e.sickUsed}" inputmode="numeric">`)}</div><p class="mu">${t('trackHint')}</p>`:''}
+ <div class="btns"><button class="p" id="sv">${t('save')}</button>${id&&id!==S.me&&sup?`<button class="e" id="dl">${t('del')}</button>`:''}</div>`),q=s=>o.querySelector(s);
+ let hire=e.hire,tf=e.trackFrom;rangePicker(q('#hp'),{single:1,years:1,a:e.hire||'',start:e.hire||today(),max:today(),on:d=>{hire=d}});if(sup)monthPicker(q('#tp'),{v:tf,on:v=>{tf=v}});
  q('#sv').onclick=async()=>{const n=q('#n').value.trim(),ph=q('#ph').value.trim(),em=q('#em').value.trim().toLowerCase();if(!n||!ph||!/^\S+@\S+\.\S+$/.test(em))return toast(t('needFields'));
   if(S.emps.some(x=>x.id!==e.id&&(x.email||'').toLowerCase()===em))return toast(t('dupEmail'));const was=e.email;
-  Object.assign(e,{name:n,phone:ph,email:em,hire,short:(q('#s').value.trim()||n.slice(0,3)).toUpperCase(),color:q('#c').value,role:sup?q('#r').value:e.role,al:+q('#al').value||0,bank:Math.round((+q('#bk').value||0)*60),sickMax:sup?+q('#sm').value||0:e.sickMax,sickUsed:sup?+q('#su').value||0:e.sickUsed});
-  if(!id)S.emps.push(e);commit();o.remove();render();toast(t('saved'));if(MODE==='drive'&&em!==was){try{await driveShare(em)}catch(x){toast(t('syncFail')+x.message)}}};
- const d=q('#dl');if(d)d.onclick=async()=>{if(!confirm(t('sure')))return;S.emps=S.emps.filter(x=>x.id!==id);S.plans=S.plans.filter(p=>p.emp!==id);S.leaves=S.leaves.filter(l=>l.emp!==id);commit();o.remove();render();if(MODE==='drive'&&e.email){try{await driveUnshare(e.email)}catch(_){}}}}
+  Object.assign(e,{name:n,phone:ph,email:em,hire,short:(q('#s').value.trim()||n.slice(0,3)).toUpperCase(),color:q('#c').value,role:sup?q('#r').value:e.role});
+  if(sup){const nb=Math.round((+q('#bk').value||0)*60),na=+q('#al').value||0,restart=tf!==e.trackFrom||!id;Object.assign(e,{bank:nb,al:na,alYear:+q('#ay').value||0,sickMax:+q('#sm').value||0,sickUsed:+q('#su').value||0,trackFrom:tf});if(restart)e.lastAcc=addD(mFirst(tf),-1)}
+  if(!id)S.emps.push(e);accrue();commit();o.remove();render();toast(t('saved'));if(MODE==='drive'&&em!==was){try{await driveShare(em)}catch(x){toast(t('syncFail')+x.message)}}};
+ const d=q('#dl');if(d)d.onclick=async()=>{if(!confirm(t('sure')))return;S.emps=S.emps.filter(x=>x.id!==id);S.plans=S.plans.filter(p=>p.emp!==id);S.leaves=S.leaves.filter(l=>l.emp!==id);delete S.att[id];commit();o.remove();render();if(MODE==='drive'&&e.email){try{await driveUnshare(e.email)}catch(_){}}}}
 function bSet(){document.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{lang=b.dataset.lg;localStorage.tsLang=lang;render()});const ms=$('#me');if(ms)ms.onchange=e=>{S.me=e.target.value;localStorage.tsMe=S.me;calWho='';render()};
- const sv=$('#csv');if(sv)sv.onclick=()=>{Object.assign(S.cfg,{start:$('#cs').value||'08:00',end:$('#ce').value||'16:30',brk:+$('#cb').value||0,monthly:+$('#cm').value||160,state:$('#cst').value,ded:(document.querySelector('[name=ded]:checked')||{}).value||'bank_first'});notify(S.emps.map(e=>e.id),'n_cfg',me().name);commit();render();toast(t('saved'))};
- document.querySelectorAll('[name=ded]').forEach(r=>r.onchange=()=>document.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x.contains(document.querySelector('[name=ded]:checked')))));
+ const v=$('#v'),sv=$('#csv');if(sv)sv.onclick=()=>{Object.assign(S.cfg,{start:tval(v,'cs'),end:tval(v,'ce'),brk:+$('#cb').value||0,monthly:+$('#cm').value||160,state:$('#cst').value,ded:(document.querySelector('[name=ded]:checked')||{}).value||'bank_first'});notify(S.emps.map(e=>e.id),'n_cfg',me().name);commit();render();toast(t('saved'))};
+ document.querySelectorAll('[name=ded]').forEach(r=>r.onchange=()=>document.querySelectorAll('label.opt').forEach(x=>x.classList.toggle('on',x.querySelector('input').checked)));
  const l2=$('#loc2');if(l2)l2.onclick=()=>detectState();const ae=$('#ae');if(ae)ae.onclick=()=>empForm();document.querySelectorAll('[data-ee]').forEach(r=>r.onclick=()=>empForm(r.dataset.ee));
  const gl=$('#gl');if(gl)gl.onclick=()=>googleLogin(true);const pf=$('#pf');if(pf)pf.onclick=pickFolder;const sn=$('#sn');if(sn)sn.onclick=()=>pushNow(true);
  $('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='AFS-Timesheet-'+today()+'.json';a.click()};
  const im=$('#im');if(im){im.onclick=()=>$('#imf').click();$('#imf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j.emps)throw 0;const keep=S.me;S=j;S.me=keep;norm();commit();render();toast(t('saved'))}catch(_){toast('JSON ✕')}}}
  $('#so').onclick=()=>{localStorage.removeItem('tsMode');localStorage.removeItem('tsTok');location.reload()}}
-/* ================= Google sign-in + Drive sync ================= */
-const CLIENT_ID='1033990097327-pf634mr827qegf59lu6sp6u1issudakp.apps.googleusercontent.com',SCOPE='https://www.googleapis.com/auth/drive openid email',FILE='AFS_Timesheet.json',DR='https://www.googleapis.com/drive/v3/files',UP='https://www.googleapis.com/upload/drive/v3/files';
-let MODE=localStorage.tsMode||'',tok='',tokExp=0,authP=null,fileId=localStorage.tsFile||'',pushT=null,pushing=false,dirty=false;
-const LS_EMAIL=()=>localStorage.tsEmail||'';
-try{const v=JSON.parse(localStorage.tsTok||'null');if(v&&v.exp>Date.now()+6e4){tok=v.t;tokExp=v.exp}}catch(_){}
-function auth(prompt){if(authP)return authP;authP=new Promise((ok,no)=>{const go=()=>{if(!window.google||!google.accounts)return setTimeout(go,250);
-  google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPE,login_hint:LS_EMAIL()||undefined,callback:r=>{if(!r.access_token)return no(new Error(r.error||'auth'));tok=r.access_token;tokExp=Date.now()+(+r.expires_in||3600)*1e3;localStorage.tsTok=JSON.stringify({t:tok,exp:tokExp});ok()},error_callback:e=>no(new Error(e.type||'auth'))}).requestAccessToken({prompt})};go()}).finally(()=>authP=null);return authP}
-async function api(u,o={},n=0){if(Date.now()>tokExp-6e4)await auth(LS_EMAIL()?'':'select_account');const r=await fetch(u,{...o,headers:{Authorization:'Bearer '+tok,...(o.headers||{})}});if(r.status===401&&n<1){tokExp=0;return api(u,o,1)}if(!r.ok)throw new Error('Drive '+r.status);return r}
-async function findFile(){if(fileId)return fileId;const q=encodeURIComponent(`name='${FILE}' and trashed=false`),r=await(await api(`${DR}?q=${q}&fields=files(id,parents)&supportsAllDrives=true&includeItemsFromAllDrives=true`)).json();fileId=(r.files[0]||{}).id||'';if(fileId)localStorage.tsFile=fileId;return fileId}
-async function pull(){if(!await findFile())return null;return await(await api(`${DR}/${fileId}?alt=media&supportsAllDrives=true`,{cache:'no-store'})).json()}
-async function writeFile(){const body=JSON.stringify(S);if(fileId)await api(`${UP}/${fileId}?uploadType=media&supportsAllDrives=true`,{method:'PATCH',headers:{'Content-Type':'application/json'},body});}
-async function pushNow(show){if(MODE!=='drive'||!fileId){if(show)toast(t('driveNone'));return}clearTimeout(pushT);if(pushing){pushT=setTimeout(pushNow,800);return}pushing=true;
- try{const R=await pull();if(R&&R.rev>S.rev&&!dirty){adopt(R)}else{await writeFile();dirty=false}if(show)toast(t('synced'))}catch(e){toast(t('syncFail')+e.message)}finally{pushing=false}}
-function adopt(R){const keep=S.me;S=R;norm();S.me=keep;const m=S.emps.find(e=>(e.email||'').toLowerCase()===LS_EMAIL());if(m)S.me=m.id;VER++;localStorage.afsTS=JSON.stringify(S)}
-async function poll(){if(MODE!=='drive'||!fileId||dirty||pushing||document.hidden)return;try{const R=await pull();if(R&&R.rev>S.rev){adopt(R);if(!document.querySelector('.ov')&&!document.activeElement.matches('input,select,textarea'))render()}}catch(_){}}
-async function driveShare(email){const f=(S.cfg.folder||{}).id;if(!f)return;await api(`${DR}/${f}/permissions?sendNotificationEmail=false&supportsAllDrives=true`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({role:'writer',type:'user',emailAddress:email})})}
-async function driveUnshare(email){const f=(S.cfg.folder||{}).id;if(!f)return;const r=await(await api(`${DR}/${f}/permissions?fields=permissions(id,emailAddress,role)&supportsAllDrives=true`)).json(),p=(r.permissions||[]).find(x=>(x.emailAddress||'').toLowerCase()===email.toLowerCase());if(p&&p.role!=='owner')await api(`${DR}/${f}/permissions/${p.id}?supportsAllDrives=true`,{method:'DELETE'})}
-function pickFolder(){const st=[{id:'root',n:'My Drive'}],o=sheet('<p class="mu">…</p>'),box=o.firstChild;
- const draw=async()=>{const c=st[st.length-1];try{const q=encodeURIComponent(`'${c.id}' in parents and mimeType='application/vnd.google-apps.folder' and trashed=false`),r=await(await api(`${DR}?q=${q}&orderBy=name&pageSize=200&fields=files(id,name)`)).json();
-  box.innerHTML=`<h2>${t('pickFolder')}</h2><div class="mu">${st.map(x=>esc(x.n)).join(' › ')}</div><div class="row" style="margin:8px 0">${st.length>1?`<button id="up">⬆</button>`:''}<button class="p full" id="ch">✓ ${esc(c.n)}</button></div>${r.files.map(f=>`<div class="opt" data-f="${f.id}" data-n="${esc(f.name)}">📁 ${esc(f.name)}</div>`).join('')}`;
-  box.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>{st.push({id:x.dataset.f,n:x.dataset.n});draw()});const u=box.querySelector('#up');if(u)u.onclick=()=>{st.pop();draw()};
-  box.querySelector('#ch').onclick=async()=>{o.remove();try{S.cfg.folder={id:c.id,name:c.n};if(fileId){const meta=await(await api(`${DR}/${fileId}?fields=parents`)).json();await api(`${DR}/${fileId}?addParents=${c.id}&removeParents=${(meta.parents||[]).join(',')}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:'{}'})}
-    else{const b='afsb',meta=JSON.stringify({name:FILE,parents:[c.id],mimeType:'application/json'});fileId=(await(await api(`${UP}?uploadType=multipart&fields=id`,{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:`--${b}\r\nContent-Type: application/json\r\n\r\n${meta}\r\n--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(S)}\r\n--${b}--`})).json()).id;localStorage.tsFile=fileId}
-    for(const e of S.emps)if(e.email&&e.email!==LS_EMAIL())await driveShare(e.email).catch(()=>{});commit();await pushNow(true);render()}catch(e){toast(t('syncFail')+e.message)}}}catch(e){box.innerHTML=`<p class="er">${esc(e.message)}</p>`}};draw()}
-async function googleLogin(interactive){try{if(interactive||!tok||Date.now()>tokExp-6e4)await auth(interactive?'select_account':'');const u=await(await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+tok}})).json(),email=String(u.email||'').toLowerCase();
-  localStorage.tsEmail=email;MODE='drive';localStorage.tsMode='drive';const R=await pull().catch(()=>null);
-  if(R){adopt(R)}else{/* first run: the super admin of this device owns the new data file */const sup=S.emps.find(e=>e.role==='super');if(sup&&!sup.email)sup.email=email}
-  const m=S.emps.find(e=>(e.email||'').toLowerCase()===email);if(!m)return loginScreen(t('notAllowed',email)+(R?'':' '+t('noFile')));S.me=m.id;VER++;render()}catch(e){loginScreen(e.message)}}
-function loginScreen(msg){$('#app').innerHTML=`<div class="login"><img src="icon-192.png" alt=""><h1 style="color:var(--pr)">AFS ${t('app')}</h1><p class="mu">${t('loginSub')}</p>${msg?`<p class="er">${esc(msg)}</p>`:''}
- <button class="p full" id="gl" style="padding:14px;margin-top:20px">${t('signIn')}</button><button class="full" id="ol" style="margin-top:10px">${t('offline')}</button>
- <div class="chips" style="justify-content:center;margin-top:16px">${[['ar','العربية'],['en','English'],['de','Deutsch']].map(([k,n])=>`<button data-lg="${k}" class="${lang===k?'on':''}">${n}</button>`).join('')}</div></div>`;
- $('#gl').onclick=()=>googleLogin(true);$('#ol').onclick=()=>{MODE='local';localStorage.tsMode='local';render()};document.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{lang=b.dataset.lg;localStorage.tsLang=lang;loginScreen(msg)})}
 
-/* ================= commit: every change goes through here ================= */
-function commit(){VER++;S.rev=(S.rev||0)+1;dirty=true;try{localStorage.afsTS=JSON.stringify(S)}catch(_){}
- if(MODE==='drive'&&fileId){clearTimeout(pushT);pushT=setTimeout(()=>pushNow(false),1200)}else dirty=false}
+/* ================= Google Drive sync ================= */
+const CLIENT_ID=''; /* ← put your OAuth Web Client ID here (see SETUP.md) */
+const FILE='afs-timesheet-data.json',SCOPE='https://www.googleapis.com/auth/drive email';
+let MODE=localStorage.tsMode||'',TOK=null,TOKexp=0,FID='',BASE=0,pushT=null,pullT=null,busy=false;
+const LS_EMAIL=()=>localStorage.tsEmail||'';
+let tokClient=null,tokWait=null;
+function gis(){return new Promise((ok,no)=>{let n=0;const w=()=>{if(window.google&&google.accounts&&google.accounts.oauth2)ok();else if(++n>100)no(new Error('GIS'));else setTimeout(w,100)};w()})}
+async function token(interactive){if(TOK&&Date.now()<TOKexp-60000)return TOK;await gis();
+ if(!tokClient)tokClient=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPE,callback:r=>{const w=tokWait;tokWait=null;if(!w)return;if(r.error)w.no(new Error(r.error));else{TOK=r.access_token;TOKexp=Date.now()+(r.expires_in||3600)*1000;w.ok(TOK)}}});
+ return new Promise((ok,no)=>{tokWait={ok,no};tokClient.requestAccessToken({prompt:interactive?'select_account':'',login_hint:LS_EMAIL()||undefined})})}
+async function api(path,o={}){const tk=await token(false),r=await fetch(path.startsWith('http')?path:'https://www.googleapis.com/drive/v3/'+path,Object.assign({},o,{headers:Object.assign({Authorization:'Bearer '+tk},o.headers||{})}));
+ if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,120));return r.status===204?null:(o.raw?r.text():r.json())}
+async function findFile(){const q=encodeURIComponent(`name='${FILE}' and trashed=false`);const r=await api(`files?q=${q}&orderBy=modifiedTime desc&fields=files(id,parents)&supportsAllDrives=true&includeItemsFromAllDrives=true`);return r.files[0]||null}
+async function readFile(){return JSON.parse(await api(`files/${FID}?alt=media&supportsAllDrives=true`,{raw:1}))}
+async function writeFile(data){await api(`https://www.googleapis.com/upload/drive/v3/files/${FID}?uploadType=media&supportsAllDrives=true`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})}
+async function createFile(data,parent){const meta={name:FILE,mimeType:'application/json'};if(parent)meta.parents=[parent];const fd=new FormData();fd.append('m',new Blob([JSON.stringify(meta)],{type:'application/json'}));fd.append('f',new Blob([JSON.stringify(data)],{type:'application/json'}));
+ const r=await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id&supportsAllDrives=true',{method:'POST',body:fd});return r.id}
+async function driveShare(email){if(!FID||!email)return;await api(`files/${FID}/permissions?sendNotificationEmail=false&supportsAllDrives=true`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'user',role:'writer',emailAddress:email})})}
+async function driveUnshare(email){if(!FID)return;const r=await api(`files/${FID}/permissions?fields=permissions(id,emailAddress,role)&supportsAllDrives=true`);const p=r.permissions.find(x=>(x.emailAddress||'').toLowerCase()===email.toLowerCase()&&x.role!=='owner');if(p)await api(`files/${FID}/permissions/${p.id}?supportsAllDrives=true`,{method:'DELETE'})}
+const STRIP=s=>{const c=JSON.parse(JSON.stringify(s));delete c.me;return c};
+/* merge remote changes into local edits (records keyed by id, attendance keyed by day) */
+function merge(R,L){const byId=(a,b)=>{const m=new Map((a||[]).map(x=>[x.id,x]));(b||[]).forEach(x=>m.set(x.id,x));return[...m.values()]};
+ const att=JSON.parse(JSON.stringify(R.att||{}));Object.entries(L.att||{}).forEach(([e,ds])=>{att[e]=Object.assign(att[e]||{},ds)});
+ const notes=byId(R.notes,L.notes).sort((a,b)=>a.at-b.at).slice(-400);
+ return Object.assign({},R,{cfg:L.cfg,emps:byId(R.emps,L.emps),plans:byId(R.plans,L.plans),leaves:byId(R.leaves,L.leaves),att,notes,closed:Object.assign({},R.closed,L.closed),rev:Math.max(R.rev||0,L.rev||0)})}
+let DIRTY=false;
+async function pushNow(manual){if(MODE!=='drive'||!FID)return;if(busy){clearTimeout(pushT);pushT=setTimeout(pushNow,1500);return}busy=true;
+ try{const R=await readFile();let out=STRIP(S);if((R.rev||0)!==BASE)out=merge(R,out);out.rev=Math.max(out.rev||0,R.rev||0)+1;await writeFile(out);BASE=out.rev;
+  if(out!==S){const keep=S.me;S=out;S.me=keep;norm();VER++;save()}DIRTY=false;if(manual)toast(t('synced'));render()}
+ catch(x){toast(t('syncFail')+x.message)}finally{busy=false}}
+async function pull(){if(MODE!=='drive'||!FID||busy||DIRTY||document.hidden)return;busy=true;try{const R=await readFile();if((R.rev||0)>BASE){const keep=S.me;S=R;S.me=keep;norm();BASE=R.rev||0;VER++;
+  if(accrue())DIRTY=true;save();if(!document.querySelector('.ov'))render();if(DIRTY)schedPush()}}catch(_){}finally{busy=false}}
+const schedPush=()=>{DIRTY=true;clearTimeout(pushT);pushT=setTimeout(pushNow,1200)};
+async function pickFolder(){let o;try{const q=encodeURIComponent("mimeType='application/vnd.google-apps.folder' and trashed=false");const r=await api(`files?q=${q}&orderBy=name&pageSize=200&fields=files(id,name)&supportsAllDrives=true&includeItemsFromAllDrives=true`);
+  o=sheet(t('pickFolder'),`${r.files.length?r.files.map(f=>`<div class="opt" data-fd="${f.id}">📁 ${esc(f.name)}</div>`).join(''):`<p class="mu">${t('none')}</p>`}`);
+  o.querySelectorAll('[data-fd]').forEach(b=>b.onclick=async()=>{const id=b.dataset.fd,f=await api(`files/${FID}?fields=parents&supportsAllDrives=true`);
+   await api(`files/${FID}?addParents=${id}&removeParents=${(f.parents||[]).join(',')}&supportsAllDrives=true`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:'{}'});
+   S.cfg.folder={id,name:b.textContent.replace('📁','').trim()};commit();o.remove();render();toast(t('saved'))})}catch(x){if(o)o.remove();toast(t('syncFail')+x.message)}}
+async function googleLogin(interactive){const box=$('#lmsg');try{if(box)box.textContent='…';await token(interactive);
+ const u=await (await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+TOK}})).json(),email=(u.email||'').toLowerCase();localStorage.tsEmail=email;
+ const f=await findFile();let R;
+ if(f){FID=f.id;R=await readFile()}else{/* first run: the signing-in user becomes the super admin */
+  if(S.emps.some(e=>e.role==='super'&&e.email&&e.email!==email))throw new Error(t('noFile'));
+  const su=S.emps.find(e=>e.role==='super');if(su){su.email=email;if(!su.name||su.name==='Ali Al-Sarraf')su.name=u.name||su.name}R=STRIP(S);R.rev=1;FID=await createFile(R)}
+ const mine=R.emps.find(e=>(e.email||'').toLowerCase()===email);if(!mine){TOK=null;throw new Error(t('notAllowed',email))}
+ S=R;S.me=mine.id;norm();BASE=R.rev||0;MODE='drive';localStorage.tsMode='drive';VER++;if(accrue())schedPush();save();start()}
+ catch(x){if(!interactive||!$('#lmsg')){login()}const b=$('#lmsg');if(b)b.textContent=x.message}}
 
 /* ================= shell ================= */
-const V={home:[vHome,bHome],cal:[vCal,bCal],lv:[vLv,bLv],plan:[vPlan,bPlan],rep:[vRep,bRep],sim:[vSim,bSim],set:[vSet,bSet]};
-const myNotes=()=>S.notes.filter(n=>n.to===S.me);
-const noteTxt=n=>t(n.k,...(n.a||[]).map(a=>String(a).startsWith('#')?t(String(a).slice(1)):/^\d{4}-\d{2}$/.test(a)?mtitle(a):a));
+function save(){try{localStorage.afsTS=JSON.stringify(S);localStorage.tsMe=S.me}catch(_){toast('Storage ✕')}}
+function commit(){S.rev=(S.rev||0);VER++;for(const k in MS)delete MS[k];save();if(MODE==='drive')schedPush()}
+const TABS=[['home','🏠','tHome'],['cal','📅','tCal'],['lv','🌴','tLv'],['plan','🗓','tPlan'],['rep','📊','tRep'],['sim','🧮','tSim'],['set','⚙️','tSet']];
+const VIEWS={home:[()=>vHome(),()=>bHome()],cal:[()=>vCal(),()=>bCal()],lv:[()=>vLv(),()=>bLv()],plan:[()=>vPlan(),()=>bPlan()],rep:[()=>vRep(),()=>bRep()],sim:[()=>vSim(),()=>bSim()],set:[()=>vSet(),()=>bSet()]};
+const unread=()=>S.notes.filter(n=>n.to===S.me&&!n.read).length;
+const noteArg=x=>typeof x!=='string'?x:x[0]==='#'?t(x.slice(1)):/^\d{4}-\d{2}-\d{2}$/.test(x)?clean(dfull(x)):/^\d{4}-\d{2}$/.test(x)?mtitle(x):x;
+function bell(){const L=S.notes.filter(n=>n.to===S.me).sort((a,b)=>b.at-a.at).slice(0,80);const o=sheet(t('notifs'),L.length?L.map(n=>`<div class="kv" style="${n.read?'':'font-weight:600'}"><span>${esc(t(n.k,...(n.a||[]).map(noteArg)))}</span><b class="mu" style="font-weight:400">${dtime(n.at)}</b></div>`).join(''):`<p class="mu">${t('noNotifs')}</p>`);
+ if(L.some(n=>!n.read)){L.forEach(n=>n.read=true);commit();const b=$('#bell sup');if(b)b.remove()}}
 let rq=0;
-function render(){if(!MODE)return loginScreen();if(MODE==='local'&&localStorage.tsMe&&emp(localStorage.tsMe))S.me=localStorage.tsMe;
- cancelAnimationFrame(rq);rq=requestAnimationFrame(paint)}
-function paint(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';const m=me(),un=myNotes().filter(n=>!n.read).length;
- const badge={lv:(isAdmin()?S.leaves.filter(l=>l.st==='pending').length:0)+S.leaves.filter(l=>l.emp===S.me&&l.st==='counter').length,plan:S.plans.filter(p=>(p.emp===S.me&&p.st==='pend_emp')||(canPlan()&&p.st==='pend_admin')).length};
- $('#app').innerHTML=`<header><div class="row" style="gap:8px">${avatar(m)}<div><h1>AFS ${t('app')}</h1><div class="mu">${esc(m.name)} · ${t('r_'+m.role)}${MODE==='drive'?' · ☁️':''}</div></div></div><button id="bell">🔔${un?' '+un:''}</button></header>
- <div id="v">${V[tab][0]()}</div><nav class="tabs">${[['home','🏠','tHome'],['cal','📅','tCal'],['lv','🌴','tLv'],['plan','🗓️','tPlan'],['rep','📊','tRep'],['sim','🧮','tSim'],['set','⚙️','tSet']].map(([k,i,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}"><i>${i}</i>${t(l)}${badge[k]?`<sup>${badge[k]}</sup>`:''}</button>`).join('')}</nav>`;
- document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
- $('#bell').onclick=()=>{const N=myNotes().slice().reverse(),o=sheet(`<h2>${t('notifs')}</h2>${N.map(n=>`<div class="card note ${n.read?'':'new'}">${esc(noteTxt(n))}<div class="mu">${new Date(n.at).toLocaleString(LOC())}</div></div>`).join('')||`<p class="mu">${t('noNotifs')}</p>`}`);if(N.some(n=>!n.read)){N.forEach(n=>n.read=true);commit()}o.addEventListener('click',e=>{if(e.target===o)render()})};
- $('#v').onclick=null;try{V[tab][1]()}catch(e){console.error(e);toast(e.message)}}
-/* no double-tap zoom; pinch-zoom stays available */
-let lastTap=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTap<320&&e.changedTouches.length===1&&!e.target.closest('input,select,textarea'))e.preventDefault();lastTap=n},{passive:false});
+function render(){cancelAnimationFrame(rq);rq=requestAnimationFrame(draw0)}
+function draw0(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=t('app');if(!VIEWS[tab])tab='home';
+ const u=unread(),pc=pendCount(),sy=$('#v')?$('#v').scrollTop:0;
+ $('#app').innerHTML=`<header><div class="row st0" style="gap:10px;min-width:0">${avatar(me())}<div style="min-width:0"><h1>${t(TABS.find(x=>x[0]===tab)[2])}</h1><div class="mu" style="font-size:12px">${esc(me().name)}${MODE==='drive'?' · ☁️':''}</div></div></div><button id="bell" class="sm" aria-label="${t('notifs')}" style="position:relative">🔔${u?`<sup style="position:absolute;top:-4px;inset-inline-end:-4px;background:var(--er);color:#fff;border-radius:9px;font-size:10px;padding:0 5px">${u}</sup>`:''}</button></header>
+ <main id="v">${VIEWS[tab][0]()}</main><nav class="tabs">${TABS.map(([k,i,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}"><span style="font-size:20px;display:block">${i}</span>${t(l)}${k==='lv'&&pc?`<sup>${pc}</sup>`:''}</button>`).join('')}</nav>`;
+ VIEWS[tab][1]();$('#bell').onclick=bell;document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(tab===b.dataset.tab)return;tab=b.dataset.tab;render();scrollTo(0,0)});void sy}
+function login(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ $('#app').innerHTML=`<div class="login"><img src="icon-192.png" alt=""><h1 style="color:var(--pr);margin:14px 0 4px">${t('app')}</h1><p class="mu">${t('loginSub')}</p>
+ <div class="chips" style="justify-content:center;padding:6px 0 14px">${[['ar','العربية'],['en','English'],['de','Deutsch']].map(([k,n])=>`<button data-lg="${k}" class="${lang===k?'on':''}">${n}</button>`).join('')}</div>
+ <div class="card" style="text-align:start">${CLIENT_ID?`<button class="p full" id="gl">${t('signIn')}</button>`:''}<button class="full" id="off" style="margin-top:10px">${t('offline')}</button><p class="mu" id="lmsg" style="margin:10px 0 0"></p></div></div>`;
+ document.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{lang=b.dataset.lg;localStorage.tsLang=lang;login()});
+ const g=$('#gl');if(g)g.onclick=()=>googleLogin(true);$('#off').onclick=()=>{MODE='local';localStorage.tsMode='local';if(accrue())save();start()}}
+function start(){render();clearInterval(pullT);if(MODE==='drive'){pullT=setInterval(pull,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})}
+ setInterval(()=>{if(accrue())commit()},3600000)}
+/* block double-tap zoom on iOS (pinch-zoom stays available) */
+let lastTap=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTap<320&&!e.target.closest('input,select,textarea')){e.preventDefault()}lastTap=n},{passive:false});
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
-setInterval(poll,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(MODE==='drive'){render();googleLogin(false)}else render();
+/* boot */
+if(localStorage.tsMe&&emp(localStorage.tsMe))S.me=localStorage.tsMe;
+if(MODE==='drive'&&CLIENT_ID){$('#app').innerHTML='<div class="login"><img src="icon-192.png" alt=""><p class="mu" id="lmsg">…</p></div>';googleLogin(false).catch(()=>{})}
+else if(MODE==='local'){if(accrue())save();start()}else login();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+
 </script>
 </body>
 </html>

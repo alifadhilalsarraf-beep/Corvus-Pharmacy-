@@ -1,6 +1,19 @@
-# AFS Timesheet ts-v2
-1. ارفع الملفات (index.html, manifest.json, sw.js, icon-192.png, icon-512.png) إلى GitHub Pages.
-2. في Google Cloud → Credentials → نفس Client ID المستخدم في AFS Family: أضف عنوان الموقع الجديد في Authorized JavaScript origins (إن كان عنواناً مختلفاً).
-3. السوبر أدمن: سجّل الدخول بحساب Google → الإعدادات → «اختيار مجلد الباك اب». يُنشأ ملف AFS_Timesheet.json في المجلد ويُشارَك تلقائياً مع بريد كل موظف مضاف.
-4. أضف الموظفين (الاسم الكامل + الهاتف + Gmail إلزامية). يدخل كل موظف ببريده فقط.
-5. المزامنة كل 20 ثانية. وضع «بدون مزامنة» يعمل على جهاز واحد للتجربة.
+# AFS Timesheet – ts-v3
+
+## Run
+Host the folder on any HTTPS static host (e.g. GitHub Pages). Open `index.html`.
+On iPhone: Safari → Share → Add to Home Screen.
+
+## Offline mode
+Works immediately, data stays on the device (localStorage). Use Settings → Export/Import JSON for backup.
+
+## Google Drive sync (shared data for all employees)
+1. Google Cloud Console → new project → enable **Google Drive API**.
+2. OAuth consent screen → External → add the scopes `drive` and `email`; add employees as *Test users* (or publish the app).
+3. Credentials → OAuth client ID → *Web application* → Authorised JavaScript origins = your site URL (e.g. `https://USER.github.io`).
+4. Paste the client ID in `index.html` → `const CLIENT_ID=''`.
+5. The first person to sign in becomes the super admin and the shared file `afs-timesheet-data.json` is created in his Drive.
+6. Super admin adds each employee with full name, phone and e‑mail → the file is shared with that e‑mail automatically. Deleting the employee removes the access.
+7. Settings → Backup folder: choose the Drive folder where the data file is kept.
+
+Notes: sync polls every 30 s and merges simultaneous edits per record. The Google part has not been tested against a live Google account yet.
