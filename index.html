@@ -83,11 +83,14 @@ table.t select{height:36px;font-size:13px}
 .pk.on{border-color:var(--pr);background:var(--pr2)}.pk.dim{opacity:.45;cursor:not-allowed;background:color-mix(in srgb,var(--mu) 8%,var(--card))}
 .pk .nm{flex:1;min-width:0}.pk .tag{font-size:11.5px;color:var(--mu)}
 .hint{font-size:12.5px;padding:8px 10px;border-radius:10px;margin:-2px 0 10px;background:var(--pr2)}.hint.er{background:color-mix(in srgb,var(--er) 12%,var(--card));color:var(--er)}
+.ib{width:42px;height:42px;min-height:42px;padding:0;border-radius:12px;font-size:19px;position:relative;display:inline-flex;align-items:center;justify-content:center}
+.bd{position:absolute;top:-5px;inset-inline-end:-5px;background:var(--er);color:#fff;border-radius:9px;font-size:10.5px;padding:1px 5px;line-height:1.3;font-weight:700}
+.hs{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ti{font-size:20px;display:block;line-height:1.3}
+.nt{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--bd)}.nt.new span{font-weight:700}.nt.new:before{content:'';width:8px;height:8px;border-radius:4px;background:var(--pr);flex:none;margin-top:7px}.nt b{font-weight:400;font-size:11.5px;white-space:nowrap}
 </style>
 </head>
 <body>
 <div id="toast"></div><div id="app"></div>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 'use strict';
 /* ================= i18n: Arabic / English / German ================= */
@@ -160,6 +163,22 @@ lvMonth:['🌴 مجاز {0}','🌴 on leave {0}','🌴 Urlaub {0}'],lvPend:['⏳
 tapDay:['اضغط على أي يوم لتعديل الأسماء. الأسماء الباهتة مجازة أو وصلت حدّها.','Tap a day to edit names. Faded names are on leave or at their limit.','Tag antippen zum Ändern. Blasse Namen: Urlaub oder Limit erreicht.'],existPlans:['ستُستبدل الجداول غير المعتمدة لهذا الشهر للموظفين المختارين.','Unapproved schedules of this month will be replaced for the chosen staff.','Nicht bestätigte Pläne dieses Monats werden ersetzt.'],
 noStaff:['لا يوجد موظفون بهذه الوظيفة','No staff with this position','Keine Mitarbeiter mit dieser Funktion'],ltA_annual:['المتبقي: {0} يوم','Remaining: {0} days','Rest: {0} Tage'],ltA_comp:['الرصيد: {0} ≈ {1} يوم','Balance: {0} ≈ {1} days','Saldo: {0} ≈ {1} Tage'],ltA_sick:['تُحتسب دواماً كاملاً ولا تُخصم من الرصيد','Counted as a full day, no deduction','Voller Tag, kein Abzug'],
 needAdmin:['كل الأنواع تحتاج موافقة الأدمن','All types need admin approval','Alle Arten brauchen Admin-Freigabe'],assigned:['الساعات الموزعة','Assigned hours','Verplante Std.'],
+fbMissing:['لم يُضبط الاتصال بالسيرفر بعد (Firebase). يمكن التجربة على هذا الجهاز فقط.','Server connection (Firebase) not set up yet. You can try it on this device only.','Serververbindung (Firebase) fehlt. Test nur auf diesem Gerät.'],
+emailL:['البريد الإلكتروني','E-mail','E-Mail'],pass:['كلمة المرور (6 أحرف على الأقل)','Password (min. 6 characters)','Passwort (mind. 6 Zeichen)'],signInE:['دخول','Sign in','Anmelden'],
+firstTime:['أول مرة؟ إنشاء كلمة مرور','First time? Create password','Erstes Mal? Passwort erstellen'],forgot:['نسيت كلمة المرور','Forgot password','Passwort vergessen'],
+verifySent:['أرسلنا رابط تأكيد إلى {0}. افتح الرابط ثم اضغط «تم التأكيد». (تحقق من البريد غير المرغوب فيه)','We sent a confirmation link to {0}. Open it, then tap “Confirmed”. (Check spam)','Bestätigungslink an {0} gesendet. Öffnen und dann „Bestätigt“ tippen. (Spam prüfen)'],
+verified:['تم التأكيد – دخول','Confirmed – continue','Bestätigt – weiter'],resend:['إعادة الإرسال','Resend','Erneut senden'],notYet:['لم يتم التأكيد بعد','Not confirmed yet','Noch nicht bestätigt'],
+resetSent:['أرسلنا رابط تغيير كلمة المرور إلى {0}','Password reset link sent to {0}','Link zum Zurücksetzen an {0} gesendet'],notMember:['هذا البريد غير مسجّل. اطلب من السوبر أدمن إضافتك أولاً.','This e-mail is not registered. Ask the super admin to add you first.','E-Mail nicht registriert. Bitte zuerst vom Super-Admin hinzufügen lassen.'],
+wrongPass:['البريد أو كلمة المرور غير صحيحة','Wrong e-mail or password','E-Mail oder Passwort falsch'],weakPass:['كلمة المرور قصيرة (6 أحرف على الأقل)','Password too short (min. 6)','Passwort zu kurz (mind. 6)'],
+inUse:['لديك حساب بالفعل. استخدم «دخول» أو «نسيت كلمة المرور».','Account already exists. Use Sign in or Forgot password.','Konto existiert. Anmelden oder Passwort vergessen.'],badEmail:['صيغة البريد غير صحيحة','Invalid e-mail','Ungültige E-Mail'],
+tooMany:['محاولات كثيرة، حاول بعد قليل','Too many attempts, try later','Zu viele Versuche'],offlineNet:['لا يوجد اتصال بالإنترنت','No internet connection','Keine Internetverbindung'],
+restart:['إعادة تشغيل وتحديث','Restart & update','Neu starten & aktualisieren'],updating:['جارٍ التحديث…','Updating…','Aktualisiere…'],
+notifOn:['التنبيهات مفعّلة ✓','Notifications on ✓','Benachrichtigungen an ✓'],notifNo:['التنبيهات غير متاحة أو مرفوضة على هذا الجهاز','Notifications unavailable or blocked','Benachrichtigungen nicht verfügbar'],
+notifBtn:['🔔 تفعيل تنبيهات النظام','🔔 Enable system notifications','🔔 Systembenachrichtigungen aktivieren'],notifHint:['على الآيفون: أضف التطبيق للشاشة الرئيسية أولاً (iOS 16.4 أو أحدث).','iPhone: add the app to the home screen first (iOS 16.4+).','iPhone: App zuerst zum Home-Bildschirm hinzufügen (iOS 16.4+).'],
+account:['الحساب','Account','Konto'],invite:['📨 إرسال دعوة الدخول','📨 Send login invitation','📨 Einladung senden'],
+inviteTxt:['مرحباً {0}، تمت إضافتك إلى تطبيق الدوام.\n1) افتح الرابط: {1}\n2) اضغط «أول مرة؟ إنشاء كلمة مرور» واستخدم بريدك: {2}\n3) أكّد بريدك من الرسالة التي تصلك.','Hi {0}, you were added to the Timesheet app.\n1) Open: {1}\n2) Tap “First time? Create password” with your e-mail: {2}\n3) Confirm your e-mail from the message you receive.','Hallo {0}, du wurdest zur Arbeitszeit-App hinzugefügt.\n1) Öffnen: {1}\n2) „Erstes Mal? Passwort erstellen“ mit deiner E-Mail: {2}\n3) E-Mail über den Link bestätigen.'],
+backupT:['النسخ الاحتياطي','Backup','Sicherung'],backupHint:['البيانات محفوظة على السيرفر تلقائياً. للنسخة الإضافية: «تصدير» ثم اختر Google Drive من قائمة المشاركة.','Data is stored on the server automatically. For an extra copy: Export, then choose Google Drive in the share sheet.','Daten liegen automatisch auf dem Server. Zusätzlich: Exportieren und im Teilen-Menü Google Drive wählen.'],
+ownerLock:['المالك الأساسي – لا يمكن حذفه أو تغيير صلاحيته','Primary owner – cannot be removed or demoted','Haupteigentümer – nicht entfernbar'],superOnly:['إضافة الموظفين وبريدهم من صلاحية السوبر أدمن','Adding staff and e-mails is for the super admin','Mitarbeiter/E-Mails nur durch Super-Admin'],
 simTitle:['محاكاة الإجازة (نفس حساب التايم شيت)','Leave simulation (same engine as the timesheet)','Urlaubssimulation (gleiche Berechnung)'],
 simAfterAl:['السنوية بعدها','Annual left afterwards','Resturlaub danach'],simAfterBank:['المتراكم بعد الشهر','Overtime after the month','Überstunden danach'],
 simApply:['تنفيذ: إرسال كطلب إجازة','Apply: send as leave request','Als Antrag senden'],
@@ -222,7 +241,7 @@ b_today:['اليوم','Today','Heute'],b_month:['هذا الشهر','This month'
 b_sick:['المرضية','Sick days','Krankheitstage'],b_next:['إجازتي القادمة','My next leave','Nächster Urlaub'],b_pend:['بانتظار قرارك','Awaiting you','Wartet auf Sie'],b_ten:['مدة الخدمة','Service','Zugehörigkeit'],b_team:['المجازون اليوم','On leave today','Heute im Urlaub'],
 noneNext:['لا توجد إجازة قادمة','No upcoming leave','Kein geplanter Urlaub'],
 signIn:['الدخول بحساب Google','Sign in with Google','Mit Google anmelden'],offline:['متابعة بدون مزامنة (هذا الجهاز فقط)','Continue offline (this device only)','Offline fortfahren'],
-notAllowed:['البريد {0} غير مضاف. اطلب من الأدمن إضافتك.','{0} is not registered. Ask the admin.','{0} ist nicht registriert.'],
+notAllowed:['البريد {0} غير مضاف أو أُزيل. اطلب من السوبر أدمن إضافتك.','{0} is not registered or was removed. Ask the super admin to add you.','{0} ist nicht registriert oder wurde entfernt. Bitte den Super-Admin fragen.'],
 signOut:['تسجيل الخروج','Sign out','Abmelden'],noFile:['لم يُعثر على ملف البيانات المشترك.','Shared data file not found.','Gemeinsame Datei nicht gefunden.'],
 loginSub:['الدوام والإجازات والجداول','Time, leave and schedules','Zeit, Urlaub und Dienstpläne'],
 };
@@ -283,7 +302,7 @@ const dayMin=e=>Math.min(DAY(),Math.round(reqM(e)*3));/* leave/holiday day = mon
 const hConflict=(w,m)=>w>0&&m>0&&(m<w-1e-9||m>w*4+1e-9);
 /* annual leave is added automatically on every hire anniversary on/after the tracking start */
 function anniv(e,after){if(!e.hire)return'';const md=e.hire.slice(5);let y=+after.slice(0,4);for(let i=0;i<300;i++,y++){let d=y+'-'+md;if(md==='02-29'&&dim(y,2)<29)d=y+'-02-28';if(d>after)return d}return''}
-function accrue(){let ch=false;const T=today();S.emps.forEach(e=>{if(!e.hire||!e.trackFrom||!(e.alYear>0))return;let last=e.lastAcc||addD(tStart(e),-1),d;
+function accrue(ids){let ch=false;const T=today();S.emps.filter(e=>!ids||ids.includes(e.id)).forEach(e=>{if(!e.hire||!e.trackFrom||!(e.alYear>0))return;let last=e.lastAcc||addD(tStart(e),-1),d;
   while((d=anniv(e,last))&&d<=T){if(d>e.hire){e.al=Math.round((e.al+e.alYear)*100)/100;S.notes.push({id:uid(),to:e.id,k:'accNote',a:[e.alYear,d],at:Date.now(),read:false});ch=true}last=d}
   if(last!==e.lastAcc){e.lastAcc=last;ch=true}});return ch}
 
@@ -330,7 +349,7 @@ function dayInfo(id,d){const e=emp(id);if(tStart(e)&&d<tStart(e))return{k:'pre',
  if(pd){const min=span(pd.s,pd.e,pd.b);return{k:'work',min,src:'plan',a:pd,rv}}
  if(h&&!we)return{k:'hol',min:isPart(e)&&!pd?0:DM,h};
  if(we)return{k:'we',min:0,rv};
- if(!od&&!isPart(e)&&d<=today())return{k:'absent',min:0,rv,ra:a0};/* scheduled or part-time staff: unscheduled day = free */
+ if(!od&&!isPart(e)&&d<today())return{k:'absent',min:0,rv,ra:a0};/* scheduled or part-time staff: unscheduled day = free */
  return{k:'none',min:0,rv,ra:a0}}
 const MS={};
 function monthStat(id,m){const c=S.closed[m];if(c&&c.rows[id])return Object.assign({closed:true},c.rows[id]);
@@ -578,7 +597,8 @@ function planText(m){return`📅 ${t('tPlan')} — ${mtitle(m)}\n`+S.plans.filte
 function shareWA(txt){if(navigator.share){navigator.share({text:txt}).catch(()=>{});return}toast(t('waHint'));window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank')}
 
 /* ================= Reports ================= */
-function vRep(){const c=S.closed[ym],rows=S.emps.map(e=>({e,s:monthStat(e.id,ym)})).filter(r=>!r.s.pre);
+const repEmps=()=>canPlan()?S.emps:S.emps.filter(e=>e.id===S.me);
+function vRep(){const c=S.closed[ym],rows=repEmps().map(e=>({e,s:monthStat(e.id,ym)})).filter(r=>!r.s.pre);
  let h=nav()+`<div class="card"><div class="row" style="margin-bottom:8px"><b>${t('report')}</b>${stBadge(c?'🔒 '+t('closed'):t('openM'),c?'ok':'wt')}</div><div class="tw"><table class="t"><tr><th>${t('employee')}</th><th>${t('daysWorked')}</th><th>${t('worked')}</th><th>${t('req')}</th><th>${t('diff')}</th><th>${t('bankAfter')}</th><th>🌴</th></tr>
  ${rows.map(({e,s})=>`<tr><td><span class="dot" style="background:${e.color}"></span>${esc(e.short)}</td><td>${s.n.work+s.n.short}</td><td>${hm(s.cr)}</td><td>${hm(s.req)}</td><td class="${s.diff<0?'er':'ok'}">${sg(s.diff)}</td><td class="${s.bankAfter<0?'er':''}">${sg(s.bankAfter)}</td><td>${iso(s.al)}</td></tr>`).join('')}</table></div>
  <div class="mu" style="margin-top:8px">🌴/⏱/✕/🤒: ${rows.map(({e,s})=>`${esc(e.short)} ${s.n.annual}/${s.n.comp}/${s.n.unpaid||0}/${s.n.sick}`).join(' · ')}</div></div>
@@ -586,8 +606,8 @@ function vRep(){const c=S.closed[ym],rows=S.emps.map(e=>({e,s:monthStat(e.id,ym)
  if(isAdmin())h+=`<div class="btns">${c?`<button class="e" id="ro">${t('reopen')}</button>`:`<button class="p" id="cm">${t('closeMonth')}</button>`}</div>`;return h}
 function bRep(){bindNav();const cm=$('#cm');if(cm)cm.onclick=()=>{if(mLast(ym)>=today())return toast(t('notEnded'));if(!confirm(t('closeConfirm')))return;const rows={};S.emps.forEach(e=>{const s=monthStat(e.id,ym);if(s.pre)return;e.bank=s.bankAfter;rows[e.id]=Object.assign({},s,{bankAfter:e.bank,al:e.al,sick:e.sickUsed})});S.closed[ym]={at:Date.now(),by:S.me,rows};commit();render();toast(t('saved'))};
  const ro=$('#ro');if(ro)ro.onclick=()=>{if(!confirm(t('sure')))return;const c=S.closed[ym];S.emps.forEach(e=>{const r=c.rows[e.id];if(r)e.bank=r.bankBefore});delete S.closed[ym];commit();render()};
- $('#rp').onclick=()=>{const rows=S.emps.map(e=>({e,s:monthStat(e.id,ym)})).filter(r=>!r.s.pre);printHtml(`<h1>${t('report')} — ${mtitle(ym)}</h1><table><tr><th class="n">${t('employee')}</th><th>${t('daysWorked')}</th><th>${t('worked')}</th><th>${t('req')}</th><th>${t('diff')}</th><th>${t('bankAfter')}</th><th>🌴</th><th>⏱</th><th>✕</th><th>🤒</th><th>${t('alLeft')}</th></tr>${rows.map(({e,s})=>`<tr><td class="n">${esc(e.name)}</td><td>${s.n.work+s.n.short}</td><td>${clean(hm(s.cr))}</td><td>${clean(hm(s.req))}</td><td>${clean(sg(s.diff))}</td><td>${clean(sg(s.bankAfter))}</td><td>${s.n.annual}</td><td>${s.n.comp}</td><td>${s.n.unpaid||0}</td><td>${s.n.sick}</td><td>${s.al}</td></tr>`).join('')}</table>`)};
- $('#rw').onclick=()=>shareWA(`📊 ${t('report')} — ${mtitle(ym)}\n`+S.emps.map(e=>{const s=monthStat(e.id,ym);return s.pre?'':`• ${e.name}: ${clean(hm(s.cr))}/${clean(hm(s.req))} · ${t('diff')} ${clean(sg(s.diff))} · ${t('bank')} ${clean(sg(s.bankAfter))} · 🌴 ${s.al}`}).filter(Boolean).join('\n'))}
+ $('#rp').onclick=()=>{const rows=repEmps().map(e=>({e,s:monthStat(e.id,ym)})).filter(r=>!r.s.pre);printHtml(`<h1>${t('report')} — ${mtitle(ym)}</h1><table><tr><th class="n">${t('employee')}</th><th>${t('daysWorked')}</th><th>${t('worked')}</th><th>${t('req')}</th><th>${t('diff')}</th><th>${t('bankAfter')}</th><th>🌴</th><th>⏱</th><th>✕</th><th>🤒</th><th>${t('alLeft')}</th></tr>${rows.map(({e,s})=>`<tr><td class="n">${esc(e.name)}</td><td>${s.n.work+s.n.short}</td><td>${clean(hm(s.cr))}</td><td>${clean(hm(s.req))}</td><td>${clean(sg(s.diff))}</td><td>${clean(sg(s.bankAfter))}</td><td>${s.n.annual}</td><td>${s.n.comp}</td><td>${s.n.unpaid||0}</td><td>${s.n.sick}</td><td>${s.al}</td></tr>`).join('')}</table>`)};
+ $('#rw').onclick=()=>shareWA(`📊 ${t('report')} — ${mtitle(ym)}\n`+repEmps().map(e=>{const s=monthStat(e.id,ym);return s.pre?'':`• ${e.name}: ${clean(hm(s.cr))}/${clean(hm(s.req))} · ${t('diff')} ${clean(sg(s.diff))} · ${t('bank')} ${clean(sg(s.bankAfter))} · 🌴 ${s.al}`}).filter(Boolean).join('\n'))}
 
 /* ================= Simulator = the real engine ================= */
 let SIM={a:'2026-11-02',b:'2026-11-20',bank:32,al:10,w:140,b2:42};
@@ -622,23 +642,23 @@ function detectState(done){if(!navigator.geolocation)return toast(t('locFail'));
 
 /* ================= Settings ================= */
 const ROLES=['super','admin','planner','emp'];
-function vSet(){const A=isAdmin(),D=MODE==='drive';return`<div class="card"><h3>${t('lang')}</h3><div class="chips" style="padding:0">${[['ar','العربية'],['en','English'],['de','Deutsch']].map(([k,n])=>`<button data-lg="${k}" class="${lang===k?'on':''}">${n}</button>`).join('')}</div></div>
+function vSet(){const A=isAdmin(),D=MODE==='cloud',N='Notification' in window?Notification.permission:'na';return`<div class="card"><h3>${t('lang')}</h3><div class="chips" style="padding:0">${[['ar','العربية'],['en','English'],['de','Deutsch']].map(([k,n])=>`<button data-lg="${k}" class="${lang===k?'on':''}">${n}</button>`).join('')}</div></div>
+ <div class="card"><h3>${t('account')}</h3><div class="kv"><span>📧</span><b dir="ltr">${esc(me().email||'—')}</b></div><div class="kv"><span>${t('role')}</span><b>${t('r_'+me().role)}</b></div>
+ ${N!=='granted'&&N!=='na'?`<button class="full" id="nq" style="margin-top:10px">${t('notifBtn')}</button><p class="mu" style="margin:6px 0 0">${t('notifHint')}</p>`:''}<div class="btns two"><button id="rs3">⟳ ${t('restart')}</button><button class="e" id="so">${t('signOut')}</button></div></div>
  ${!D?`<div class="card">${fld(t('asUser'),`<select id="me">${S.emps.map(e=>`<option value="${e.id}" ${e.id===S.me?'selected':''}>${esc(e.name)} — ${t('r_'+e.role)}</option>`).join('')}</select>`)}</div>`:''}
  ${A?`<div class="card"><h3>${t('workSet')}</h3><div class="g2">${fld(t('dayStart'),tsel('cs',S.cfg.start))}${fld(t('dayEnd'),tsel('ce',S.cfg.end))}</div>
  <div class="g2">${fld(t('brk'),`<input type="number" id="cb" value="${S.cfg.brk}" inputmode="numeric">`)}${fld(t('monthly'),`<input type="number" id="cm" value="${S.cfg.monthly}" inputmode="decimal">`)}</div>
  ${fld(t('state'),`<select id="cst">${Object.entries(STATES).map(([k,v])=>`<option value="${k}" ${S.cfg.state===k?'selected':''}>${v}</option>`).join('')}</select>`)}<button class="full" id="loc2" style="margin-bottom:12px">${t('detectLoc')}</button>
  <div class="fld"><span>${t('dedTitle')}</span>${Object.keys(ORDER).map(k=>`<label class="opt ${S.cfg.ded===k?'on':''}"><input type="radio" name="ded" value="${k}" ${S.cfg.ded===k?'checked':''}>${t('ded_'+k)}</label>`).join('')}</div>
  <p class="mu">${t('calcNote')}</p><button class="p full" id="csv">${t('publish')}</button></div>
- <div class="card"><div class="row" style="margin-bottom:4px"><h3 style="margin:0">${t('employees')} (${S.emps.length})</h3><button class="sm p" id="ae">${t('addEmp')}</button></div>${S.emps.map(e=>`<div class="emp" data-ee="${e.id}">${avatar(e)}<div class="nm"><b>${esc(e.name)}</b><span class="mu">${t('pos_'+e.pos)} · ${t('r_'+e.role)} · ${reqM(e)}h/${t('month')}${e.wH?' · '+e.wH+'h/W':''}</span></div><span class="mu" style="text-align:end">🌴 ${e.al}/${e.alYear}<br>⏱ ${clean(hm(e.bank))}</span></div>`).join('')}</div>`:''}
- ${isSuper()?`<div class="card"><h3>☁️ ${t('backup')}</h3><div class="kv"><span>📁</span><b>${esc((S.cfg.folder||{}).name||t('driveNone'))}</b></div>${D?`<div class="kv"><span>👤</span><b dir="ltr">${esc(LS_EMAIL())}</b></div>`:''}
- <div class="btns${D?' two':''}">${D?`<button id="pf">${t('pickFolder')}</button><button id="sn">${t('syncNow')}</button>`:`<button class="p" id="gl">${t('signIn')}</button>`}</div></div>`:''}
- <div class="card"><div class="btns${isSuper()?' two':''}" style="margin-top:0"><button id="ex">${t('exportJ')}</button>${isSuper()?`<button id="im">${t('importJ')}</button>`:''}</div><input type="file" id="imf" accept="application/json" hidden>
- <div class="btns"><button class="e" id="so">${t('signOut')}</button></div></div><p class="mu" style="text-align:center">AFS Timesheet · ts-v4</p>`}
+ <div class="card"><div class="row" style="margin-bottom:4px"><h3 style="margin:0">${t('employees')} (${S.emps.length})</h3>${isSuper()?`<button class="sm p" id="ae">${t('addEmp')}</button>`:''}</div>${S.emps.map(e=>`<div class="emp" data-ee="${e.id}">${avatar(e)}<div class="nm"><b>${esc(e.name)}</b><span class="mu">${t('pos_'+e.pos)} · ${t('r_'+e.role)} · ${reqM(e)}h/${t('month')}${e.wH?' · '+e.wH+'h/W':''}</span></div><span class="mu" style="text-align:end">🌴 ${e.al}/${e.alYear}<br>⏱ ${clean(hm(e.bank))}</span></div>`).join('')}</div>`:''}
+ ${A?`<div class="card"><h3>💾 ${t('backupT')}</h3><p class="mu" style="margin-top:0">${t('backupHint')}</p><div class="btns${isSuper()?' two':''}" style="margin-top:0"><button id="ex">${t('exportJ')}</button>${isSuper()?`<button id="im">${t('importJ')}</button>`:''}</div><input type="file" id="imf" accept="application/json" hidden></div>`:''}
+ <p class="mu" style="text-align:center">AFS Timesheet · ts-v5</p>`}
 function empForm(id){const e=id?emp(id):{id:uid(),name:'',short:'',phone:'',email:'',hire:'',color:PAL[S.emps.length%PAL.length],role:'emp',pos:'assist',wH:0,mH:0,al:'',bank:0,alYear:'',trackFrom:today().slice(0,7),sickMax:0,sickUsed:0,banners:BANNERS.slice()},sup=isSuper();
  const o=sheet(id?esc(e.name):t('addEmp'),`<h3>${t('secBasic')}</h3>${fld(t('name')+' *',`<input id="n" value="${esc(e.name)}" autocomplete="name">`)}
  <div class="g2">${fld(t('phone')+' *',`<input id="ph" type="tel" dir="ltr" value="${esc(e.phone)}">`)}${fld(t('short'),`<input id="s" maxlength="4" value="${esc(e.short)}">`)}</div>
- ${fld(t('email')+' *',`<input id="em" type="email" dir="ltr" autocapitalize="none" value="${esc(e.email)}">`)}
- <div class="g2">${fld(t('color'),`<input type="color" id="c" value="${e.color}">`)}${fld(t('role'),`<select id="r" ${sup?'':'disabled'}>${ROLES.map(r=>`<option value="${r}" ${e.role===r?'selected':''}>${t('r_'+r)}</option>`).join('')}</select>`)}</div>
+ ${fld(t('email')+' *',`<input id="em" type="email" dir="ltr" autocapitalize="none" value="${esc(e.email)}" ${sup&&!isOwner(e.email)?'':'readonly'}>`)}${isOwner(e.email)?`<p class="mu" style="margin-top:-4px">🔒 ${t('ownerLock')}</p>`:!sup?`<p class="mu" style="margin-top:-4px">${t('superOnly')}</p>`:''}
+ <div class="g2">${fld(t('color'),`<input type="color" id="c" value="${e.color}">`)}${fld(t('role'),`<select id="r" ${sup&&!isOwner(e.email)?'':'disabled'}>${ROLES.map(r=>`<option value="${r}" ${e.role===r?'selected':''}>${t('r_'+r)}</option>`).join('')}</select>`)}</div>
  ${fld(t('pos'),`<select id="po">${POS.map(p=>`<option value="${p}" ${e.pos===p?'selected':''}>${t('pos_'+p)}</option>`).join('')}</select>`)}
  <div class="fld"><span>${t('hire')}</span><div class="card" id="hp" style="margin:0"></div></div>
  <h3>${t('secHours')}</h3>${fld(t('alYear')+' *',`<input type="number" id="ay" value="${e.alYear}" step="0.5" min="0" inputmode="decimal">`)}
@@ -646,25 +666,30 @@ function empForm(id){const e=id?emp(id):{id:uid(),name:'',short:'',phone:'',emai
  ${sup?`<h3>${t('secCalc')}</h3><div class="fld"><span>${t('trackFrom')}</span><div class="card" id="tp" style="margin:0"></div></div>
  <div class="g2">${fld(t('openBank'),`<input type="number" id="bk" value="${Math.round(e.bank/60*100)/100}" step="0.25" inputmode="decimal">`)}${fld(t('openAl'),`<input type="number" id="al" value="${e.al}" placeholder="= ${t('alYear')}" step="0.5" inputmode="decimal">`)}</div>
  <div class="g2">${fld(t('sickMax'),`<input type="number" id="sm" value="${e.sickMax}" inputmode="numeric">`)}${fld(t('sickUsed'),`<input type="number" id="su" value="${e.sickUsed}" inputmode="numeric">`)}</div><p class="mu">${t('trackHint')}</p>`:''}
- <div class="btns"><button class="p" id="sv">${t('save')}</button>${id&&id!==S.me&&sup?`<button class="e" id="dl">${t('del')}</button>`:''}</div>`),q=s=>o.querySelector(s);
+ <div class="btns"><button class="p" id="sv">${t('save')}</button>${id&&sup&&e.email&&MODE==='cloud'?`<button id="iv">${t('invite')}</button>`:''}${id&&id!==S.me&&sup&&!isOwner(e.email)?`<button class="e" id="dl">${t('del')}</button>`:''}</div>`),q=s=>o.querySelector(s);
  let hire=e.hire,tf=e.trackFrom;const hh=()=>{const w=+q('#wh').value||0,m=+q('#mh').value||0,x=q('#hh');
   if(hConflict(w,m)){x.className='hint er';x.textContent='⚠ '+t('hConflict',w,w*4,m);return}const f={wH:w,mH:m};x.className='hint';
   x.textContent=(!w&&!m?t('hHint',S.cfg.monthly)+' · ':'')+t('hOk',reqM(f),w?w:t('noCap'),clean(hm(dayMin(f))))};q('#wh').oninput=hh;q('#mh').oninput=hh;hh();rangePicker(q('#hp'),{single:1,years:1,a:e.hire||'',start:e.hire||today(),max:today(),on:d=>{hire=d}});if(sup)monthPicker(q('#tp'),{v:tf,on:v=>{tf=v}});
  q('#sv').onclick=async()=>{const n=q('#n').value.trim(),ph=q('#ph').value.trim(),em=q('#em').value.trim().toLowerCase(),ay=q('#ay').value,wh=+q('#wh').value||0,mh=+q('#mh').value||0;if(!n||!ph||!/^\S+@\S+\.\S+$/.test(em))return toast(t('needFields'));
   if(ay===''||+ay<0)return toast(t('alYearReq'));if(hConflict(wh,mh))return toast(t('hConflict',wh,wh*4,mh));
-  if(S.emps.some(x=>x.id!==e.id&&(x.email||'').toLowerCase()===em))return toast(t('dupEmail'));const was=e.email;
+  if(S.emps.some(x=>x.id!==e.id&&(x.email||'').toLowerCase()===em))return toast(t('dupEmail'));const was=(e.email||'').toLowerCase(),wasRole=e.role;
   Object.assign(e,{name:n,phone:ph,email:em,hire,short:(q('#s').value.trim()||n.slice(0,3)).toUpperCase(),color:q('#c').value,role:sup?q('#r').value:e.role,pos:q('#po').value,alYear:+ay,wH:wh,mH:mh});if(e.al==='')e.al=+ay;
   if(sup){const nb=Math.round((+q('#bk').value||0)*60),na=+q('#al').value||0,restart=tf!==e.trackFrom||!id;Object.assign(e,{bank:nb,al:q('#al').value===''?e.al:na,sickMax:+q('#sm').value||0,sickUsed:+q('#su').value||0,trackFrom:tf});if(restart)e.lastAcc=addD(mFirst(tf),-1)}
-  if(!id)S.emps.push(e);accrue();commit();o.remove();render();toast(t('saved'));if(MODE==='drive'&&em!==was){try{await driveShare(em)}catch(x){toast(t('syncFail')+x.message)}}};
- const d=q('#dl');if(d)d.onclick=async()=>{if(!confirm(t('sure')))return;S.emps=S.emps.filter(x=>x.id!==id);S.plans=S.plans.filter(p=>p.emp!==id);S.leaves=S.leaves.filter(l=>l.emp!==id);delete S.att[id];commit();o.remove();render();if(MODE==='drive'&&e.email){try{await driveUnshare(e.email)}catch(_){}}}}
+  if(isOwner(e.email))e.role='super';if(!id){e.ord=S.emps.length+1;S.emps.push(e)}accrue([e.id]);commit();o.remove();render();toast(t('saved'));
+  if(sup&&(em!==was||e.role!==wasRole||!id)){if(was&&em!==was)memberDel(was);memberSet(em,e.role,e.id)}if(!id&&MODE==='cloud')invite(e)};
+ const iv=q('#iv');if(iv)iv.onclick=()=>invite(e);
+ const d=q('#dl');if(d)d.onclick=async()=>{if(!confirm(t('sure')))return;S.emps=S.emps.filter(x=>x.id!==id);S.plans=S.plans.filter(p=>p.emp!==id);S.leaves=S.leaves.filter(l=>l.emp!==id);delete S.att[id];commit();o.remove();render();memberDel(e.email)}}
+function invite(e){shareWA(t('inviteTxt',e.name.split(' ')[0],inviteLink(e.email),e.email))}
 function bSet(){document.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{lang=b.dataset.lg;localStorage.tsLang=lang;render()});const ms=$('#me');if(ms)ms.onchange=e=>{S.me=e.target.value;localStorage.tsMe=S.me;calWho='';render()};
  const v=$('#v'),sv=$('#csv');if(sv)sv.onclick=()=>{Object.assign(S.cfg,{start:tval(v,'cs'),end:tval(v,'ce'),brk:+$('#cb').value||0,monthly:+$('#cm').value||160,state:$('#cst').value,ded:(document.querySelector('[name=ded]:checked')||{}).value||'bank_first'});notify(S.emps.map(e=>e.id),'n_cfg',me().name);commit();render();toast(t('saved'))};
  document.querySelectorAll('[name=ded]').forEach(r=>r.onchange=()=>document.querySelectorAll('label.opt').forEach(x=>x.classList.toggle('on',x.querySelector('input').checked)));
  const l2=$('#loc2');if(l2)l2.onclick=()=>detectState();const ae=$('#ae');if(ae)ae.onclick=()=>empForm();document.querySelectorAll('[data-ee]').forEach(r=>r.onclick=()=>empForm(r.dataset.ee));
- const gl=$('#gl');if(gl)gl.onclick=()=>googleLogin(true);const pf=$('#pf');if(pf)pf.onclick=pickFolder;const sn=$('#sn');if(sn)sn.onclick=()=>pushNow(true);
- $('#ex').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='AFS-Timesheet-'+today()+'.json';a.click()};
- const im=$('#im');if(im){im.onclick=()=>$('#imf').click();$('#imf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j.emps)throw 0;const keep=S.me;S=j;S.me=keep;norm();commit();render();toast(t('saved'))}catch(_){toast('JSON ✕')}}}
- $('#so').onclick=()=>{localStorage.removeItem('tsMode');localStorage.removeItem('tsTok');location.reload()}}
+ const nq=$('#nq');if(nq)nq.onclick=askNotif;$('#rs3').onclick=restartApp;
+ const ex=$('#ex');if(ex)ex.onclick=async()=>{const name='AFS-Timesheet-'+today()+'.json',blob=new Blob([JSON.stringify(Object.assign({},S,{notes:[]}),null,1)],{type:'application/json'});
+  try{const f=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(x){if(x&&x.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()};
+ const im=$('#im');if(im){im.onclick=()=>$('#imf').click();$('#imf').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j.emps)throw 0;if(!confirm(t('sure')))return;const keep=S.me,mine=me();S=j;S.notes=[];norm();if(!emp(keep))S.emps.unshift(mine);S.me=keep;commit();if(MODE==='cloud')S.emps.forEach(x=>x.email&&memberSet(x.email,x.role,x.id));render();toast(t('saved'))}catch(_){toast('JSON ✕')}}}
+ $('#so').onclick=()=>{if(MODE==='cloud')logout();else{localStorage.removeItem('tsMode');location.reload()}}}
 
 /* ================= leave-aware auto staffing ================= */
 /* compact list of a person's leave in a month, e.g. "1–15 Dez" ; pend=true → only pending requests */
@@ -718,85 +743,113 @@ function autoStaff(m0){if(!canPlan())return;let m=m0||ym,R=null;const need=Objec
   commit();o.remove();ym=m;tab='plan';render();toast(t('saved')+' · '+n)};
  q('#go').onclick=()=>{o.querySelectorAll('[data-nd]').forEach(i=>need[i.dataset.nd]=Math.max(0,+i.value||0));const s0=tval(o,'as');R=staffPlan(m,need,s0);R.s0=s0;draw();q('#res').scrollIntoView({behavior:'smooth'})}}
 
-/* ================= Google Drive sync ================= */
-const CLIENT_ID=''; /* ← put your OAuth Web Client ID here (see SETUP.md) */
-const FILE='afs-timesheet-data.json',SCOPE='https://www.googleapis.com/auth/drive email';
-let MODE=localStorage.tsMode||'',TOK=null,TOKexp=0,FID='',BASE=0,pushT=null,pullT=null,busy=false;
-const LS_EMAIL=()=>localStorage.tsEmail||'';
-let tokClient=null,tokWait=null;
-function gis(){return new Promise((ok,no)=>{let n=0;const w=()=>{if(window.google&&google.accounts&&google.accounts.oauth2)ok();else if(++n>100)no(new Error('GIS'));else setTimeout(w,100)};w()})}
-async function token(interactive){if(TOK&&Date.now()<TOKexp-60000)return TOK;await gis();
- if(!tokClient)tokClient=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPE,callback:r=>{const w=tokWait;tokWait=null;if(!w)return;if(r.error)w.no(new Error(r.error));else{TOK=r.access_token;TOKexp=Date.now()+(r.expires_in||3600)*1000;w.ok(TOK)}}});
- return new Promise((ok,no)=>{tokWait={ok,no};tokClient.requestAccessToken({prompt:interactive?'select_account':'',login_hint:LS_EMAIL()||undefined})})}
-async function api(path,o={}){const tk=await token(false),r=await fetch(path.startsWith('http')?path:'https://www.googleapis.com/drive/v3/'+path,Object.assign({},o,{headers:Object.assign({Authorization:'Bearer '+tk},o.headers||{})}));
- if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,120));return r.status===204?null:(o.raw?r.text():r.json())}
-async function findFile(){const q=encodeURIComponent(`name='${FILE}' and trashed=false`);const r=await api(`files?q=${q}&orderBy=modifiedTime desc&fields=files(id,parents)&supportsAllDrives=true&includeItemsFromAllDrives=true`);return r.files[0]||null}
-async function readFile(){return JSON.parse(await api(`files/${FID}?alt=media&supportsAllDrives=true`,{raw:1}))}
-async function writeFile(data){await api(`https://www.googleapis.com/upload/drive/v3/files/${FID}?uploadType=media&supportsAllDrives=true`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})}
-async function createFile(data,parent){const meta={name:FILE,mimeType:'application/json'};if(parent)meta.parents=[parent];const fd=new FormData();fd.append('m',new Blob([JSON.stringify(meta)],{type:'application/json'}));fd.append('f',new Blob([JSON.stringify(data)],{type:'application/json'}));
- const r=await api('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id&supportsAllDrives=true',{method:'POST',body:fd});return r.id}
-async function driveShare(email){if(!FID||!email)return;await api(`files/${FID}/permissions?sendNotificationEmail=false&supportsAllDrives=true`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'user',role:'writer',emailAddress:email})})}
-async function driveUnshare(email){if(!FID)return;const r=await api(`files/${FID}/permissions?fields=permissions(id,emailAddress,role)&supportsAllDrives=true`);const p=r.permissions.find(x=>(x.emailAddress||'').toLowerCase()===email.toLowerCase()&&x.role!=='owner');if(p)await api(`files/${FID}/permissions/${p.id}?supportsAllDrives=true`,{method:'DELETE'})}
-const STRIP=s=>{const c=JSON.parse(JSON.stringify(s));delete c.me;return c};
-/* merge remote changes into local edits (records keyed by id, attendance keyed by day) */
-function merge(R,L){const byId=(a,b)=>{const m=new Map((a||[]).map(x=>[x.id,x]));(b||[]).forEach(x=>m.set(x.id,x));return[...m.values()]};
- const att=JSON.parse(JSON.stringify(R.att||{}));Object.entries(L.att||{}).forEach(([e,ds])=>{att[e]=Object.assign(att[e]||{},ds)});
- const notes=byId(R.notes,L.notes).sort((a,b)=>a.at-b.at).slice(-400);
- return Object.assign({},R,{cfg:L.cfg,emps:byId(R.emps,L.emps),plans:byId(R.plans,L.plans),leaves:byId(R.leaves,L.leaves),att,notes,closed:Object.assign({},R.closed,L.closed),rev:Math.max(R.rev||0,L.rev||0)})}
-let DIRTY=false;
-async function pushNow(manual){if(MODE!=='drive'||!FID)return;if(busy){clearTimeout(pushT);pushT=setTimeout(pushNow,1500);return}busy=true;
- try{const R=await readFile();let out=STRIP(S);if((R.rev||0)!==BASE)out=merge(R,out);out.rev=Math.max(out.rev||0,R.rev||0)+1;await writeFile(out);BASE=out.rev;
-  if(out!==S){const keep=S.me;S=out;S.me=keep;norm();VER++;save()}DIRTY=false;if(manual)toast(t('synced'));render()}
- catch(x){toast(t('syncFail')+x.message)}finally{busy=false}}
-async function pull(){if(MODE!=='drive'||!FID||busy||DIRTY||document.hidden)return;busy=true;try{const R=await readFile();if((R.rev||0)>BASE){const keep=S.me;S=R;S.me=keep;norm();BASE=R.rev||0;VER++;
-  if(accrue())DIRTY=true;save();if(!document.querySelector('.ov'))render();if(DIRTY)schedPush()}}catch(_){}finally{busy=false}}
-const schedPush=()=>{DIRTY=true;clearTimeout(pushT);pushT=setTimeout(pushNow,1200)};
-async function pickFolder(){let o;try{const q=encodeURIComponent("mimeType='application/vnd.google-apps.folder' and trashed=false");const r=await api(`files?q=${q}&orderBy=name&pageSize=200&fields=files(id,name)&supportsAllDrives=true&includeItemsFromAllDrives=true`);
-  o=sheet(t('pickFolder'),`${r.files.length?r.files.map(f=>`<div class="opt" data-fd="${f.id}">📁 ${esc(f.name)}</div>`).join(''):`<p class="mu">${t('none')}</p>`}`);
-  o.querySelectorAll('[data-fd]').forEach(b=>b.onclick=async()=>{const id=b.dataset.fd,f=await api(`files/${FID}?fields=parents&supportsAllDrives=true`);
-   await api(`files/${FID}?addParents=${id}&removeParents=${(f.parents||[]).join(',')}&supportsAllDrives=true`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:'{}'});
-   S.cfg.folder={id,name:b.textContent.replace('📁','').trim()};commit();o.remove();render();toast(t('saved'))})}catch(x){if(o)o.remove();toast(t('syncFail')+x.message)}}
-async function googleLogin(interactive){const box=$('#lmsg');try{if(box)box.textContent='…';await token(interactive);
- const u=await (await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+TOK}})).json(),email=(u.email||'').toLowerCase();localStorage.tsEmail=email;
- const f=await findFile();let R;
- if(f){FID=f.id;R=await readFile()}else{/* first run: the signing-in user becomes the super admin */
-  if(S.emps.some(e=>e.role==='super'&&e.email&&e.email!==email))throw new Error(t('noFile'));
-  const su=S.emps.find(e=>e.role==='super');if(su){su.email=email;if(!su.name||su.name==='Ali Al-Sarraf')su.name=u.name||su.name}R=STRIP(S);R.rev=1;FID=await createFile(R)}
- const mine=R.emps.find(e=>(e.email||'').toLowerCase()===email);if(!mine){TOK=null;throw new Error(t('notAllowed',email))}
- S=R;S.me=mine.id;norm();BASE=R.rev||0;MODE='drive';localStorage.tsMode='drive';VER++;if(accrue())schedPush();save();start()}
- catch(x){if(!interactive||!$('#lmsg')){login()}const b=$('#lmsg');if(b)b.textContent=x.message}}
+/* ================= Cloud: Firebase e-mail login (any provider) + Firestore realtime ================= */
+const OWNERS=['ali.fadhil.alsarraf@gmail.com'];          /* permanent super admin(s) – cannot be removed */
+const FB_CONFIG=null;                                     /* optional: paste the firebaseConfig object here (see SETUP.md) */
+const FB_SDK='https://www.gstatic.com/firebasejs/10.12.2/';
+let MODE='',FA=null,FS=null,AU=null,DB=null,USER=null,UNSUB=[],NUNSUB=null,RD=null,BASE=new Map(),READY=false,PEND=false,BOOT=Date.now();
+const isOwner=em=>OWNERS.includes(String(em||'').trim().toLowerCase());
+const fbCfg=()=>{if(FB_CONFIG)return FB_CONFIG;try{return JSON.parse(localStorage.tsFB||'null')}catch(_){return null}};
+const stable=v=>Array.isArray(v)?'['+v.map(stable).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}':JSON.stringify(v===undefined?null:v);
+const clone=v=>JSON.parse(JSON.stringify(v));
+async function fbInit(){if(AU)return;const c=fbCfg();if(!c)throw new Error(t('fbMissing'));
+ const[A,Au,F]=await Promise.all([import(FB_SDK+'firebase-app.js'),import(FB_SDK+'firebase-auth.js'),import(FB_SDK+'firebase-firestore.js')]);
+ const app=A.initializeApp(c);FA=Au;FS=F;AU=Au.getAuth(app);
+ try{DB=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(_){DB=F.getFirestore(app)}}
+/* the whole state is split into small documents → only what changed is written; every device gets changes in real time */
+const COLS=['core','emps','photos','plans','leaves','att'];
+function docsOf(s){const m=new Map();m.set('core/main',{cfg:s.cfg,closed:s.closed});
+ s.emps.forEach(e=>{const{photo,...r}=e;m.set('emps/'+e.id,r);if(photo)m.set('photos/'+e.id,{p:photo})});
+ s.plans.forEach(p=>m.set('plans/'+p.id,p));s.leaves.forEach(l=>m.set('leaves/'+l.id,l));Object.entries(s.att).forEach(([k,v])=>{if(Object.keys(v||{}).length)m.set('att/'+k,{d:v})});
+ m.forEach((v,k)=>m.set(k,clone(v)));return m}
+function fromRD(){const keepMe=S.me,notes=S.notes||[],c=RD.core.main||{};
+ S={rev:0,cfg:c.cfg||DEF().cfg,closed:c.closed||{},emps:Object.values(RD.emps).map(e=>Object.assign(clone(e),RD.photos[e.id]?{photo:RD.photos[e.id].p}:{})).sort((a,b)=>(a.ord||0)-(b.ord||0)||a.name.localeCompare(b.name)),
+  plans:Object.values(RD.plans).map(clone).sort((a,b)=>a.at-b.at),leaves:Object.values(RD.leaves).map(clone).sort((a,b)=>a.at-b.at),att:Object.fromEntries(Object.entries(RD.att).map(([k,v])=>[k,clone(v.d||{})])),notes,me:keepMe};
+ norm();BASE=new Map();COLS.forEach(c=>Object.entries(RD[c]).forEach(([id,v])=>BASE.set(c+'/'+id,stable(v))));VER++;for(const k in MS)delete MS[k]}
+function push(){if(MODE!=='cloud'||!READY)return;const D=docsOf(S),ops=[];
+ D.forEach((v,k)=>{const j=stable(v);if(BASE.get(k)!==j){ops.push(['set',k,v]);BASE.set(k,j)}});
+ [...BASE.keys()].forEach(k=>{if(!D.has(k)){ops.push(['del',k]);BASE.delete(k)}});
+ S.notes.forEach(n=>{if(!n._s){n._s=1;const{_s,_r,...o}=n;ops.push(['set','notes/'+n.id,clone(o)])}else if(n.read&&!n._r&&n.to===S.me){n._r=1;ops.push(['upd','notes/'+n.id,{read:true}])}});
+ S.notes=S.notes.filter(n=>n.to===S.me);
+ for(let i=0;i<ops.length;i+=400){const b=FS.writeBatch(DB);ops.slice(i,i+400).forEach(([o,k,v])=>{const r=FS.doc(DB,...k.split('/'));o==='set'?b.set(r,v):o==='upd'?b.update(r,v):b.delete(r)});b.commit().catch(x=>toast(t('syncFail')+x.message))}}
+const memberSet=(em,role,id)=>MODE==='cloud'&&em?FS.setDoc(FS.doc(DB,'members',em.toLowerCase()),{role:role==='super'?'super':'member',emp:id,at:Date.now()}).catch(x=>toast(t('syncFail')+x.message)):null;
+const memberDel=em=>MODE==='cloud'&&em&&!isOwner(em)?FS.deleteDoc(FS.doc(DB,'members',em.toLowerCase())).catch(()=>{}):null;
+function listen(){UNSUB.forEach(f=>f());UNSUB=[];RD={};COLS.forEach(c=>RD[c]={});const got=new Set();READY=false;
+ COLS.forEach(c=>UNSUB.push(FS.onSnapshot(FS.collection(DB,c),s=>{s.docChanges().forEach(ch=>{if(ch.type==='removed')delete RD[c][ch.doc.id];else RD[c][ch.doc.id]=ch.doc.data()});got.add(c);if(got.size===COLS.length)changed()},err=>fail(err))))}
+function fail(err){if(/permission/i.test(err.code||err.message||'')){UNSUB.forEach(f=>f());UNSUB=[];gate(t('notAllowed',USER?USER.email:''))}else toast(t('syncFail')+(err.message||err))}
+function changed(){if(!READY)return boot2();if(document.querySelector('.ov')){PEND=true;return}fromRD();render()}
+setInterval(()=>{if(PEND&&!document.querySelector('.ov')){PEND=false;fromRD();render()}},600);
+function boot2(){const em=USER.email.toLowerCase();
+ if(!RD.core.main){if(!isOwner(em))return gate(t('notAllowed',em));/* first start: the owner creates the shared data */
+  S=DEF();S.emps[0].email=em;S.emps[0].ord=1;norm();S.me=S.emps[0].id;READY=true;BASE=new Map();push();memberSet(em,'super',S.me);startNotes();start();return}
+ fromRD();let m=S.emps.find(e=>(e.email||'').toLowerCase()===em);
+ if(!m){if(!isOwner(em))return gate(t('notAllowed',em));m=Object.assign(DEF().emps[0],{id:uid(),email:em,ord:0});S.emps.unshift(m)}
+ if(isOwner(em)&&m.role!=='super')m.role='super';S.me=m.id;READY=true;if(accrue(isAdmin()?null:[S.me])||!BASE.has('emps/'+m.id)||isOwner(em))push();startNotes();start()}
+/* notifications: own inbox in real time → toast + system notification + app badge */
+function startNotes(){if(NUNSUB)NUNSUB();const q=FS.query(FS.collection(DB,'notes'),FS.where('to','==',S.me));
+ NUNSUB=FS.onSnapshot(q,s=>{const fresh=[];s.docChanges().forEach(ch=>{const n=Object.assign(ch.doc.data(),{_s:1});n._r=n.read;if(ch.type==='added'&&!n.read&&n.at>BOOT-3000)fresh.push(n)});
+  const mine=s.docs.map(d=>Object.assign(d.data(),{_s:1,_r:d.data().read})).sort((a,b)=>a.at-b.at),old=mine.filter(n=>n.at<Date.now()-90*864e5);
+  S.notes=mine.filter(n=>!old.includes(n)).concat(S.notes.filter(n=>!n._s));if(old.length){const b=FS.writeBatch(DB);old.slice(0,400).forEach(n=>b.delete(FS.doc(DB,'notes',n.id)));b.commit().catch(()=>{})}
+  fresh.forEach(alertNote);badge()},err=>fail(err))}
+function noteText(n){return t(n.k,...(n.a||[]).map(noteArg))}
+function alertNote(n){const txt=noteText(n);toast('🔔 '+txt);try{navigator.vibrate&&navigator.vibrate(120)}catch(_){}
+ if(document.visibilityState!=='visible'&&'Notification' in window&&Notification.permission==='granted')navigator.serviceWorker.getRegistration().then(r=>r?r.showNotification(t('app'),{body:txt,icon:'icon-192.png',badge:'icon-192.png',tag:n.id}):new Notification(t('app'),{body:txt,icon:'icon-192.png'})).catch(()=>{})}
+function badge(){const u=unread(),b=$('#bell');if(b){const s=b.querySelector('sup');if(s)s.remove();if(u)b.insertAdjacentHTML('beforeend',`<sup class="bd">${u}</sup>`)}try{u?navigator.setAppBadge&&navigator.setAppBadge(u):navigator.clearAppBadge&&navigator.clearAppBadge()}catch(_){}}
+async function askNotif(){if(!('Notification' in window))return toast(t('notifNo'));const p=await Notification.requestPermission();toast(p==='granted'?t('notifOn'):t('notifNo'));render()}
 
 /* ================= shell ================= */
-function save(){try{localStorage.afsTS=JSON.stringify(S);localStorage.tsMe=S.me}catch(_){toast('Storage ✕')}}
-function commit(){S.rev=(S.rev||0);VER++;for(const k in MS)delete MS[k];save();if(MODE==='drive')schedPush()}
+function save(){if(MODE==='cloud')return;try{localStorage.afsTS=JSON.stringify(S);localStorage.tsMe=S.me}catch(_){toast('Storage ✕')}}
+function commit(){VER++;for(const k in MS)delete MS[k];if(MODE==='cloud')push();else save()}
 const TABS=[['home','🏠','tHome'],['cal','📅','tCal'],['lv','🌴','tLv'],['plan','🗓','tPlan'],['rep','📊','tRep'],['sim','🧮','tSim'],['set','⚙️','tSet']];
 const VIEWS={home:[()=>vHome(),()=>bHome()],cal:[()=>vCal(),()=>bCal()],lv:[()=>vLv(),()=>bLv()],plan:[()=>vPlan(),()=>bPlan()],rep:[()=>vRep(),()=>bRep()],sim:[()=>vSim(),()=>bSim()],set:[()=>vSet(),()=>bSet()]};
 const unread=()=>S.notes.filter(n=>n.to===S.me&&!n.read).length;
 const noteArg=x=>typeof x!=='string'?x:x[0]==='#'?t(x.slice(1)):/^\d{4}-\d{2}-\d{2}$/.test(x)?clean(dfull(x)):/^\d{4}-\d{2}$/.test(x)?mtitle(x):x;
-function bell(){const L=S.notes.filter(n=>n.to===S.me).sort((a,b)=>b.at-a.at).slice(0,80);const o=sheet(t('notifs'),L.length?L.map(n=>`<div class="kv" style="${n.read?'':'font-weight:600'}"><span>${esc(t(n.k,...(n.a||[]).map(noteArg)))}</span><b class="mu" style="font-weight:400">${dtime(n.at)}</b></div>`).join(''):`<p class="mu">${t('noNotifs')}</p>`);
- if(L.some(n=>!n.read)){L.forEach(n=>n.read=true);commit();const b=$('#bell sup');if(b)b.remove()}}
+function bell(){const L=S.notes.filter(n=>n.to===S.me).sort((a,b)=>b.at-a.at).slice(0,100);sheet(t('notifs'),L.length?L.map(n=>`<div class="nt ${n.read?'':'new'}"><span>${esc(noteText(n))}</span><b class="mu">${dtime(n.at)}</b></div>`).join(''):`<p class="mu">${t('noNotifs')}</p>`);
+ if(L.some(n=>!n.read)){L.forEach(n=>n.read=true);commit();badge()}}
+async function restartApp(){toast('⟳ '+t('updating'));try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.update().catch(()=>{});if(r.waiting)r.waiting.postMessage('skip')}const k=await caches.keys();await Promise.all(k.map(x=>caches.delete(x)))}catch(_){}setTimeout(()=>location.reload(),350)}
 let rq=0;
 function render(){cancelAnimationFrame(rq);rq=requestAnimationFrame(draw0)}
-function draw0(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=t('app');if(!VIEWS[tab])tab='home';
- const u=unread(),pc=pendCount(),sy=$('#v')?$('#v').scrollTop:0;
- $('#app').innerHTML=`<header><div class="row st0" style="gap:10px;min-width:0">${avatar(me())}<div style="min-width:0"><h1>${t(TABS.find(x=>x[0]===tab)[2])}</h1><div class="mu" style="font-size:12px">${esc(me().name)}${MODE==='drive'?' · ☁️':''}</div></div></div><button id="bell" class="sm" aria-label="${t('notifs')}" style="position:relative">🔔${u?`<sup style="position:absolute;top:-4px;inset-inline-end:-4px;background:var(--er);color:#fff;border-radius:9px;font-size:10px;padding:0 5px">${u}</sup>`:''}</button></header>
- <main id="v">${VIEWS[tab][0]()}</main><nav class="tabs">${TABS.map(([k,i,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}"><span style="font-size:20px;display:block">${i}</span>${t(l)}${k==='lv'&&pc?`<sup>${pc}</sup>`:''}</button>`).join('')}</nav>`;
- VIEWS[tab][1]();$('#bell').onclick=bell;document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(tab===b.dataset.tab)return;tab=b.dataset.tab;render();scrollTo(0,0)});void sy}
-function login(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
- $('#app').innerHTML=`<div class="login"><img src="icon-192.png" alt=""><h1 style="color:var(--pr);margin:14px 0 4px">${t('app')}</h1><p class="mu">${t('loginSub')}</p>
- <div class="chips" style="justify-content:center;padding:6px 0 14px">${[['ar','العربية'],['en','English'],['de','Deutsch']].map(([k,n])=>`<button data-lg="${k}" class="${lang===k?'on':''}">${n}</button>`).join('')}</div>
- <div class="card" style="text-align:start">${CLIENT_ID?`<button class="p full" id="gl">${t('signIn')}</button>`:''}<button class="full" id="off" style="margin-top:10px">${t('offline')}</button><p class="mu" id="lmsg" style="margin:10px 0 0"></p></div></div>`;
- document.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{lang=b.dataset.lg;localStorage.tsLang=lang;login()});
- const g=$('#gl');if(g)g.onclick=()=>googleLogin(true);$('#off').onclick=()=>{MODE='local';localStorage.tsMode='local';if(accrue())save();start()}}
-function start(){render();clearInterval(pullT);if(MODE==='drive'){pullT=setInterval(pull,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()})}
- setInterval(()=>{if(accrue())commit()},3600000)}
+function draw0(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=t('app');if(!VIEWS[tab])tab='home';const u=unread(),pc=pendCount();
+ $('#app').innerHTML=`<header><div class="row st0" style="gap:10px;min-width:0">${avatar(me())}<div style="min-width:0"><h1>${t(TABS.find(x=>x[0]===tab)[2])}</h1><div class="mu hs">${esc(me().name)}${MODE==='cloud'?' · ☁️':' · 📱'}</div></div></div>
+ <div class="row st0" style="gap:6px"><button id="rs" class="ib" aria-label="${t('restart')}" title="${t('restart')}">⟳</button><button id="bell" class="ib" aria-label="${t('notifs')}">🔔${u?`<sup class="bd">${u}</sup>`:''}</button></div></header>
+ <main id="v">${VIEWS[tab][0]()}</main><nav class="tabs">${TABS.map(([k,i,l])=>`<button data-tab="${k}" class="${tab===k?'on':''}"><span class="ti">${i}</span>${t(l)}${k==='lv'&&pc?`<sup>${pc}</sup>`:''}</button>`).join('')}</nav>`;
+ VIEWS[tab][1]();$('#bell').onclick=bell;$('#rs').onclick=restartApp;document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(tab===b.dataset.tab)return;tab=b.dataset.tab;render();scrollTo(0,0)})}
+const langChips=()=>`<div class="chips" style="justify-content:center;padding:6px 0 14px">${[['ar','العربية'],['en','English'],['de','Deutsch']].map(([k,n])=>`<button data-lg="${k}" class="${lang===k?'on':''}">${n}</button>`).join('')}</div>`;
+function shell(inner){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ $('#app').innerHTML=`<div class="login"><img src="icon-192.png" alt=""><h1 style="color:var(--pr);margin:14px 0 4px">${t('app')}</h1><p class="mu">${t('loginSub')}</p>${langChips()}<div class="card" style="text-align:start">${inner}</div><button class="ib" id="rs2" style="margin:8px auto">⟳</button></div>`;
+ document.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{lang=b.dataset.lg;localStorage.tsLang=lang;(shell.last||login)()});$('#rs2').onclick=restartApp}
+/* login: e-mail + password; first time → create password (only if the super admin registered the e-mail) */
+function login(msg){shell.last=login;const c=fbCfg();
+ if(!c){shell(`<p class="mu">${t('fbMissing')}</p><button class="p full" id="off">${t('offline')}</button>
+  <details style="margin-top:12px"><summary class="mu">⚙️ Firebase config</summary><textarea id="fbc" rows="6" dir="ltr" style="width:100%;margin-top:8px" placeholder='{"apiKey":"…","authDomain":"…","projectId":"…","appId":"…"}'></textarea><button class="full" id="fbs">${t('save')}</button></details>`);
+  $('#off').onclick=()=>{MODE='local';localStorage.tsMode='local';if(localStorage.tsMe&&emp(localStorage.tsMe))S.me=localStorage.tsMe;if(accrue())save();start()};
+  $('#fbs').onclick=()=>{try{const v=$('#fbc').value.trim(),j=JSON.parse(v.slice(v.indexOf('{'),v.lastIndexOf('}')+1).replace(/(\w+)\s*:/g,'"$1":').replace(/""/g,'"').replace(/'/g,'"'));if(!j.apiKey||!j.projectId)throw 0;localStorage.tsFB=JSON.stringify(j);location.reload()}catch(_){toast('Config ✕')}};return}
+ shell(`${fld(t('emailL'),`<input id="le" type="email" dir="ltr" autocomplete="username" autocapitalize="none" value="${esc(localStorage.tsEmail||'')}">`)}${fld(t('pass'),`<input id="lp" type="password" dir="ltr" autocomplete="current-password">`)}
+ <button class="p full" id="li">${t('signInE')}</button><div class="btns two"><button id="lf">${t('firstTime')}</button><button id="lr">${t('forgot')}</button></div><p class="mu" id="lmsg" style="margin:10px 0 0">${msg||''}</p>`);
+ const E=()=>$('#le').value.trim().toLowerCase(),P=()=>$('#lp').value,M=x=>{$('#lmsg').textContent=x},busy=(b,on)=>{b.disabled=on};
+ $('#li').onclick=async e=>{if(!E()||!P())return M(t('needFields'));busy(e.target,1);localStorage.tsEmail=E();try{await fbInit();await FA.signInWithEmailAndPassword(AU,E(),P())}catch(x){M(authErr(x))}busy(e.target,0)};
+ $('#lf').onclick=async e=>{if(!E())return M(t('emailL'));if(P().length<6)return M(t('weakPass'));busy(e.target,1);localStorage.tsEmail=E();
+  try{await fbInit();if(!isOwner(E())){const d=await FS.getDoc(FS.doc(DB,'members',E()));if(!d.exists())throw{code:'not-member'}}
+   const u=await FA.createUserWithEmailAndPassword(AU,E(),P());await FA.sendEmailVerification(u.user)}catch(x){M(authErr(x))}busy(e.target,0)};
+ $('#lr').onclick=async()=>{if(!E())return M(t('emailL'));try{await fbInit();await FA.sendPasswordResetEmail(AU,E());M(t('resetSent',E()))}catch(x){M(authErr(x))}}}
+function authErr(x){const c=String(x.code||x.message||x);return/not-member/.test(c)?t('notMember'):/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)?t('wrongPass'):/weak-password/.test(c)?t('weakPass'):/email-already-in-use/.test(c)?t('inUse'):/invalid-email/.test(c)?t('badEmail'):/too-many/.test(c)?t('tooMany'):/network/.test(c)?t('offlineNet'):c}
+function verify(){shell.last=verify;shell(`<p>📧 ${t('verifySent',esc(USER.email))}</p><button class="p full" id="vd">${t('verified')}</button><div class="btns two"><button id="vr">${t('resend')}</button><button id="vo">${t('signOut')}</button></div><p class="mu" id="lmsg"></p>`);
+ $('#vd').onclick=async()=>{await USER.reload();if(AU.currentUser.emailVerified){await AU.currentUser.getIdToken(true);USER=AU.currentUser;enter()}else $('#lmsg').textContent=t('notYet')};
+ $('#vr').onclick=async()=>{try{await FA.sendEmailVerification(USER);$('#lmsg').textContent=t('verifySent',USER.email)}catch(x){$('#lmsg').textContent=authErr(x)}};$('#vo').onclick=logout}
+function gate(msg){shell.last=()=>gate(msg);shell(`<p class="er">${esc(msg)}</p><button class="full" id="vo">${t('signOut')}</button>`);$('#vo').onclick=logout}
+function enter(){MODE='cloud';localStorage.tsMode='cloud';shell.last=null;$('#app').innerHTML='<div class="login"><img src="icon-192.png" alt=""><p class="mu">…</p></div>';listen()}
+async function logout(){UNSUB.forEach(f=>f());UNSUB=[];if(NUNSUB)NUNSUB();NUNSUB=null;READY=false;localStorage.removeItem('tsMode');try{if(AU)await FA.signOut(AU)}catch(_){}location.reload()}
+let started=false;
+function start(){render();if(started)return;started=true;setInterval(()=>{if(accrue(MODE==='cloud'&&!isAdmin()?[S.me]:null))commit()},3600000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()})}
 /* block double-tap zoom on iOS (pinch-zoom stays available) */
-let lastTap=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTap<320&&!e.target.closest('input,select,textarea')){e.preventDefault()}lastTap=n},{passive:false});
+let lastTap=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lastTap<320&&!e.target.closest('input,select,textarea'))e.preventDefault();lastTap=n},{passive:false});
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 /* boot */
-if(localStorage.tsMe&&emp(localStorage.tsMe))S.me=localStorage.tsMe;
-if(MODE==='drive'&&CLIENT_ID){$('#app').innerHTML='<div class="login"><img src="icon-192.png" alt=""><p class="mu" id="lmsg">…</p></div>';googleLogin(false).catch(()=>{})}
-else if(MODE==='local'){if(accrue())save();start()}else login();
+(function(){const h=location.hash.match(/^#fb=([\w+/=-]+)(?:&e=([^&]*))?/);if(h){try{const j=JSON.parse(atob(h[1].replace(/-/g,'+').replace(/_/g,'/')));if(j.apiKey){localStorage.tsFB=JSON.stringify(j);if(h[2])localStorage.tsEmail=decodeURIComponent(h[2])}}catch(_){}history.replaceState(null,'',location.pathname)}})();
+const inviteLink=em=>{const c=fbCfg();return location.origin+location.pathname+(c?'#fb='+btoa(JSON.stringify(c)).replace(/\+/g,'-').replace(/\//g,'_')+'&e='+encodeURIComponent(em||''):'')};
+if(fbCfg()){$('#app').innerHTML='<div class="login"><img src="icon-192.png" alt=""><p class="mu">…</p></div>';
+ fbInit().then(()=>FA.onAuthStateChanged(AU,u=>{USER=u;if(!u){if(!READY)login();return}if(!u.emailVerified)return verify();if(!READY)enter()})).catch(x=>{login(x.message)})}
+else if(localStorage.tsMode==='local'){MODE='local';if(localStorage.tsMe&&emp(localStorage.tsMe))S.me=localStorage.tsMe;if(accrue())save();start()}else login();
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 </script>
