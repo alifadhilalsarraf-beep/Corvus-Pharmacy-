@@ -62,7 +62,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 4px;t
 // Client ID عام (لا يُضاف Client Secret هنا أبداً)
 const CLIENT_ID='765083597836-45587hperaj86u0atou2itt0skkjbngr.apps.googleusercontent.com';
 // رابط خادم Apps Script (Web app URL المنتهي بـ /exec). ضعه هنا ليعمل لجميع الموظفين مباشرة.
-const SCRIPT_URL_DEFAULT='';
+const SCRIPT_URL_DEFAULT='https://script.google.com/macros/s/AKfycbwtphn-1d_sn5DNI1LaR8YkBubi_hR0odjfedq4C5MgY_yPyXk3fraxHEyFEXk5UJODmw/exec';
 const SCOPES='openid email profile';
 const URL_RE=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_\-]+\/exec$/;
 const LS_DEV='afs-ts-device-v4',LS_PENDING='afs-ts-pending-v4';
@@ -210,7 +210,7 @@ function applyBrand(){const b=brand(),c=/^#[0-9a-f]{6}$/i.test(b.color)?b.color:
   $('#themecolor').content=c;document.title=b.name;$('#bname').textContent=b.name;$('#logo').innerHTML=logoHtml();
   if(b.logo){$('#favicon').href=b.logo;$('#favicon').type='image/png';$('#touchicon').href=b.logo}
   $('#who').textContent=me?(person(me)?`${person(me).name} • ${ROLE_LABEL[person(me).role]}`:me):'AFS • WORKSPACE';
-  $('#foot').textContent=b.name+' • v4'}
+  $('#foot').textContent=b.name+' • v4.1'}
 function showModal(html){$('#modalhost').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="spread"><span class="muted">${esc(brand().name)}</span><button class="btn secondary small" onclick="closeModal()">إغلاق ✕</button></div>${html}</div></div>`}
 function closeModal(){$('#modalhost').innerHTML=''}
 function go(p){ui.page=p;render();scrollTo({top:0})}
