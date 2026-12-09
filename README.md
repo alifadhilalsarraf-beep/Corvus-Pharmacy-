@@ -1,4 +1,4 @@
-# AFS Timesheet v4 - خادم Apps Script
+# AFS Timesheet v4.2 - خادم Apps Script (v5)
 
 البيانات محفوظة في ملف واحد على Google Drive الخاص بالمطوّر. التطبيق يتصل بخادم Apps Script يعمل بحساب المطوّر،
 فلا يحتاج الموظفون إلى مشاركة الملف ولا إلى API Key. الخادم يتحقق من هوية كل مستخدم وصلاحياته قبل أي حفظ.
@@ -34,3 +34,8 @@ Deploy > Manage deployments > ✏️ > Version: New version > Deploy.
 - الخادم يرفض أي تعديل خارج الصلاحية (مثلاً موظف يعتمد شهره، أو يعدّل شهراً مُرسَلاً).
 - التحقق من كفاية الرصيد عند الموافقة على الإجازة يتم في التطبيق وليس في الخادم.
 - قواعد الحساب كما في v3 (الساعات الإضافية من الأشهر المعتمدة فقط، 8 ساعات = يوم تعويضي).
+
+## v4.2
+- الخادم v5: يجب تحديث كود Code.gs ثم Deploy > Manage deployments > ✏️ > New version (الرابط لا يتغير).
+- عند كل إصدار جديد للتطبيق: غيّر APP_VERSION في index.html و version.json بالقيمة نفسها، فيظهر للمستخدمين شريط «تحديث الآن».
+- الملفات المرفوعة إلى GitHub: index.html, manifest.json, sw.js, version.json, icon.svg, icon-192.png, icon-512.png, apple-touch-icon.png

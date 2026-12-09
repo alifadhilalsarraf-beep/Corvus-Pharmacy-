@@ -1,5 +1,5 @@
 /**
- * AFS Timesheet API — Google Apps Script (v4)
+ * AFS Timesheet API — Google Apps Script (v5)
  * يعمل بحساب المطوّر ويحفظ كل البيانات في ملف واحد على Google Drive الخاص به.
  * الموظفون لا يحتاجون الوصول إلى الملف؛ الخادم يتحقق من هوية كل مستخدم وصلاحياته.
  * النشر: Deploy > New deployment > Web app | Execute as: Me | Who has access: Anyone
@@ -31,7 +31,12 @@ function setup() {
 }
 
 /* ---------- نقاط الدخول ---------- */
-function doGet() { return out_({ok: true, service: 'AFS Timesheet API', version: 4}); }
+// عام (بدون تسجيل دخول): يعيد اسم التطبيق وشعاره فقط لعرضهما في شاشة الدخول وعند الحفظ على الشاشة الرئيسية
+function doGet() {
+  let brand = null;
+  try { brand = read_().settings.brand; } catch (e) {}
+  return out_({ok: true, service: 'AFS Timesheet API', version: 5, brand: brand});
+}
 
 function doPost(e) {
   try {
@@ -54,6 +59,16 @@ function doPost(e) {
         });
         if (errors.length < req.ops.length) write_(db);
         return out_({ok: true, me: email, errors: errors, db: view_(db, email)});
+      } finally { lock.releaseLock(); }
+    }
+    if (req.action === 'fileInfo' || req.action === 'setFile') {
+      if (email !== DEVELOPER_EMAIL.toLowerCase()) throw err_('perm', 'إدارة ملف البيانات للمطوّر فقط');
+      if (req.action === 'fileInfo') return out_({ok: true, me: email, file: fileInfo_()});
+      const lock = LockService.getScriptLock();
+      if (!lock.tryLock(20000)) throw err_('busy', 'الخادم مشغول، أعد المحاولة بعد لحظات');
+      try {
+        const db = setFile_(req);
+        return out_({ok: true, me: email, file: fileInfo_(), db: view_(db, email)});
       } finally { lock.releaseLock(); }
     }
     throw err_('bad', 'إجراء غير معروف');
@@ -85,6 +100,46 @@ function file_() {
   if (!id) throw err_('setup', 'الخادم غير مهيأ: شغّل الدالة setup من محرر Apps Script');
   return DriveApp.getFileById(id);
 }
+function fileInfo_() {
+  const f = file_();
+  return {id: f.getId(), name: f.getName(), url: f.getUrl(), updated: f.getLastUpdated().toISOString(), size: f.getSize()};
+}
+function fileIdFrom_(ref) {
+  const s = String(ref || '').trim();
+  const m = s.match(/\/d\/([A-Za-z0-9_\-]{20,})/) || s.match(/[?&]id=([A-Za-z0-9_\-]{20,})/) || s.match(/^([A-Za-z0-9_\-]{20,})$/);
+  if (!m) throw err_('bad', 'رابط أو معرّف الملف غير صالح');
+  return m[1];
+}
+// المطوّر يختار ملف قاعدة البيانات: ملف موجود في Drive الخاص به، أو ملف جديد (فارغ أو نسخة من الحالي)
+function setFile_(req) {
+  const props = PropertiesService.getScriptProperties();
+  if (req.mode === 'existing') {
+    const id = fileIdFrom_(req.ref);
+    let f;
+    try { f = DriveApp.getFileById(id); } catch (e) { throw err_('bad', 'الملف غير موجود أو لا يمكن الوصول إليه من حسابك'); }
+    if (String(f.getMimeType()).indexOf('application/vnd.google-apps') === 0) throw err_('bad', 'اختر ملف JSON وليس مستند Google');
+    const txt = f.getBlob().getDataAsString('UTF-8').trim();
+    let x = {};
+    if (txt) {
+      try { x = JSON.parse(txt); } catch (e) { throw err_('bad', 'الملف ليس JSON صالحاً'); }
+      if (!x || typeof x !== 'object' || !Array.isArray(x.people)) throw err_('bad', 'الملف ليس ملف بيانات AFS Timesheet');
+    }
+    const db = norm_(x);
+    f.setContent(JSON.stringify(db));
+    props.setProperty('FILE_ID', id);
+    return db;
+  }
+  if (req.mode === 'new') {
+    const base = req.copy ? JSON.parse(JSON.stringify(read_())) : {};
+    let name = str_(req.name, 100) || FILE_NAME;
+    if (!/\.json$/i.test(name)) name += '.json';
+    const db = norm_(base);
+    const f = DriveApp.createFile(name, JSON.stringify(db), 'application/json');
+    props.setProperty('FILE_ID', f.getId());
+    return db;
+  }
+  throw err_('bad', 'طريقة غير معروفة');
+}
 function read_() { return norm_(JSON.parse(file_().getBlob().getDataAsString('UTF-8') || '{}')); }
 function write_(db) { file_().setContent(JSON.stringify(db)); }
 
@@ -113,7 +168,11 @@ function roleOf_(db, e) { const p = personOf_(db, e); return (!p || p.active ===
 function can_(db, e, perm) {
   const r = roleOf_(db, e);
   if (r === 'developer') return true;
-  if (r === 'admin') return !!db.settings.perms.admin[perm];
+  if (r === 'admin') {
+    const p = personOf_(db, e);
+    const src = (p.perms && typeof p.perms === 'object') ? p.perms : db.settings.perms.admin; // صلاحيات خاصة بهذا الـ Admin أو الافتراضية
+    return !!src[perm];
+  }
   return false;
 }
 function canOn_(db, e, target, perm) { return can_(db, e, perm) && (target !== e || roleOf_(db, e) === 'developer'); }
@@ -163,7 +222,12 @@ function person_(db, e, rec, old) {
   if (!next.name) throw err_('bad', 'الاسم مطلوب');
   if (!next.start) throw err_('bad', 'تاريخ المباشرة مطلوب');
   if (tgtRole === 'developer') { next.role = 'developer'; next.active = true; }
-  else { next.role = (isDev && rec.role === 'admin') ? 'admin' : 'employee'; next.active = rec.active !== false; }
+  else { next.role = (isDev && rec.role === 'admin') ? 'admin' : (old && old.role === 'admin' && !isDev ? 'admin' : 'employee'); next.active = rec.active !== false; }
+  if (next.role === 'admin' && isDev && rec.perms !== undefined) {
+    if (rec.perms === null) delete next.perms;
+    else { const a = {}; Object.keys(ADMIN_DEFAULT).forEach(function (k) { a[k] = !!(rec.perms && rec.perms[k]); }); next.perms = a; }
+  }
+  if (next.role !== 'admin') delete next.perms;
   delete next.del;
   return next;
 }

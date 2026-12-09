@@ -6,7 +6,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" id="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" id="apptitle" content="AFS Timesheet">
+<meta name="application-name" id="appname" content="AFS Timesheet">
 <link rel="icon" id="favicon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" id="touchicon" href="apple-touch-icon.png">
 <title>AFS Timesheet</title>
@@ -40,7 +42,7 @@
 .pill{display:inline-block;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:750;background:#edf3f4;color:#4d6b73}.pill.ok{background:#dff5e9;color:#26744c}.pill.wait{background:#fff0d4;color:#8e641e}.pill.no{background:#ffe6e6;color:#a63f46}
 .item{padding:12px 0;border-bottom:1px solid #e8eef0}.item:last-child{border-bottom:0}.item strong{display:block;margin-bottom:3px}.item small{color:#70848b}
 .tabs{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e0eaed;display:flex;justify-content:center;padding:7px 6px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -5px 22px #123a4b12}
-.tabs button{width:min(20%,160px);border:0;background:transparent;border-radius:13px;padding:7px 1px;color:#72838a;font-size:11px;position:relative}.tabs button span{display:block;font-size:21px;margin-bottom:2px}
+.tabs button{flex:1;max-width:160px;border:0;background:transparent;border-radius:13px;padding:7px 1px;color:#72838a;font-size:11px;position:relative}.tabs button span{display:block;font-size:21px;margin-bottom:2px}
 .tabs button.active{background:#e2f3f0;color:var(--brand);font-weight:850}.tabs i{position:absolute;top:2px;inset-inline-end:16%;background:#d6455d;color:#fff;font-style:normal;border-radius:10px;font-size:10px;padding:1px 6px}
 .modalback{position:fixed;inset:0;z-index:30;background:#102b38a6;display:flex;align-items:flex-end;justify-content:center}
 .modal{background:#f7fbfc;border-radius:25px 25px 0 0;width:min(100%,680px);max-height:93vh;overflow:auto;padding:20px 18px calc(25px + env(safe-area-inset-bottom))}
@@ -49,6 +51,10 @@
 .footer{color:#83959c;text-align:center;font-size:11px;margin:22px 0}.empty{text-align:center;color:#84949c;padding:22px 10px}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:6px 4px;text-align:start;border-bottom:1px solid #e8eef0}td input[type=time],td input[type=number]{width:100%;min-width:78px;border:1px solid #dce7eb;border-radius:8px;padding:6px}
 .chk{display:flex;align-items:center;gap:9px;margin:9px 0;font-size:14px}.chk input{width:20px;height:20px}
+.opt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.opt button{border:2px solid #dce7eb;background:#fff;border-radius:14px;padding:12px 6px;color:#284651}.opt button b{display:block;font-size:15px}.opt button small{color:#70848b;font-size:11px}.opt button.on{border-color:var(--brand2);background:#e2f3f0}
+.upd{position:fixed;z-index:20;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));background:#173e49;color:#fff;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 8px 24px #0004}
+details{margin-top:10px}summary{cursor:pointer;font-weight:700;color:#245763}.warn{color:#9b333d}.good{color:#26744c}td.n,th.n{text-align:center}
+.simbar{background:#fff5de;border:1px dashed #d3a044;border-radius:12px;padding:10px;font-size:12px;margin-bottom:10px}
 @media(max-width:520px){.shell{padding-inline:11px}.top{margin-inline:-11px}.card{padding:14px}.formgrid{grid-template-columns:1fr}.day{min-height:62px}.day .sub{font-size:9px}}
 @media(min-width:700px){.grid.stats{grid-template-columns:repeat(4,1fr)}}
 </style></head>
@@ -66,6 +72,9 @@ const SCRIPT_URL_DEFAULT='https://script.google.com/macros/s/AKfycbwtphn-1d_sn5D
 const SCOPES='openid email profile';
 const URL_RE=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_\-]+\/exec$/;
 const LS_DEV='afs-ts-device-v4',LS_PENDING='afs-ts-pending-v4';
+const APP_VERSION='4.2';
+// خيارات التايم شيت السريع
+const PRESETS={full:{label:'دوام كامل',start:'08:00',end:'19:00',break:30},normal:{label:'دوام اعتيادي',start:'08:00',end:'16:30',break:30}};
 
 /* ================= أدوات عامة ================= */
 const $=s=>document.querySelector(s);
@@ -74,7 +83,7 @@ const NF=new Intl.NumberFormat('en-US',{maximumFractionDigits:1});
 const fmt=n=>{n=Math.round((+n||0)*10)/10;return NF.format(Object.is(n,-0)?0:n)};
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const today=()=>iso(new Date());
+let TODAY_OVR='';const today=()=>TODAY_OVR||iso(new Date());
 const mkDate=s=>new Date(s+'T12:00:00');
 const rangeDays=(a,b)=>{const o=[];for(let d=mkDate(a),e=mkDate(b);d<=e;d.setDate(d.getDate()+1))o.push(iso(d));return o};
 const monthEnd=m=>m+'-'+pad(new Date(+m.slice(0,4),+m.slice(5,7),0).getDate());
@@ -114,11 +123,12 @@ function normalize(x){
 const act=l=>db&&Array.isArray(db[l])?db[l].filter(x=>!x.del):[];
 const person=e=>db&&Array.isArray(db.people)?db.people.find(p=>p.id===e&&!p.del):undefined;
 const role=()=>person(me)?.role;
-const can=perm=>{const r=role();if(r==='developer')return true;if(r==='admin')return !!db.settings.perms.admin[perm];return false};
+const permsOf=p=>(p&&p.perms&&typeof p.perms==='object')?p.perms:db.settings.perms.admin;
+const can=perm=>{const r=role();if(r==='developer')return true;if(r==='admin')return !!permsOf(person(me))[perm];return false};
 const canOn=(email,perm)=>can(perm)&&(email!==me||role()==='developer');
 const D=()=>+db.settings.defaults.daily||8;
 const nm=e=>person(e)?.name||e;
-const brand=()=>db?db.settings.brand:{name:'AFS Timesheet',logo:'',color:'#103c47'};
+const brand=()=>db?db.settings.brand:(dev.brand||{name:'AFS Timesheet',logo:'',color:'#103c47'});
 const isOff=s=>[0,6].includes(mkDate(s).getDay())||db.settings.holidays.some(h=>h.date===s);
 const reqDays=r=>rangeDays(r.from,r.to).filter(d=>!isOff(d));
 const entryOf=(e,d)=>db.entries.find(x=>x.id===e+'|'+d&&!x.del);
@@ -134,9 +144,9 @@ function calcStart(e){const ds=[];for(const x of act('entries'))if(x.email===e)d
 function otBalance(e){const p=person(e);let b=+p.openingOT||0;for(const r of act('months'))if(r.email===e&&r.status==='approved')b+=monthTotals(e,r.month).total-(+p.monthly||0);return b-leaveDays(e,'comp')*D()}
 const compAvail=e=>Math.max(0,Math.floor((otBalance(e)-leaveDays(e,'comp','pending')*D())/D()+1e-9));
 // الإجازة السنوية = المرحّل + (الاستحقاق × عدد السنوات التقويمية منذ أقدم إدخال) - المأخوذ المعتمد
-function annualBal(e){const p=person(e),y=Math.max(1,new Date().getFullYear()-(+calcStart(e).slice(0,4))+1);return (+p.carry||0)+(+p.annual||0)*y-leaveDays(e,'annual')}
+function annualBal(e){const p=person(e),y=Math.max(1,+today().slice(0,4)-(+calcStart(e).slice(0,4))+1);return (+p.carry||0)+(+p.annual||0)*y-leaveDays(e,'annual')}
 const annualAvail=e=>annualBal(e)-leaveDays(e,'annual','pending');
-function sickYear(e){const y=String(new Date().getFullYear());return act('requests').filter(r=>r.email===e&&r.type==='sick'&&r.status==='approved').reduce((n,r)=>n+reqDays(r).filter(d=>d.startsWith(y)).length,0)}
+function sickYear(e){const y=today().slice(0,4);return act('requests').filter(r=>r.email===e&&r.type==='sick'&&r.status==='approved').reduce((n,r)=>n+reqDays(r).filter(d=>d.startsWith(y)).length,0)}
 function leaveOk(e,type,n){if(type==='annual'&&annualBal(e)-n<0)return 'الرصيد السنوي غير كافٍ ('+fmt(annualBal(e))+' يوم)';if(type==='comp'&&otBalance(e)-n*D()<0)return 'رصيد الساعات الإضافية لا يكفي لأيام التعويض';return ''}
 
 /* ================= الاتصال بالخادم (Apps Script) ================= */
@@ -165,7 +175,7 @@ async function api(action,extra={}){
   let j;try{j=await r.json()}catch{throw apiErr('رد غير متوقع من الخادم ('+r.status+'). تحقق من رابط /exec ومن نشره بصلاحية «Anyone».','net')}
   if(!j.ok){if(j.code==='auth')tok={v:'',exp:0};throw apiErr(j.error||'خطأ في الخادم',j.code||'server')}
   return j}
-async function loadDb(){setSync('loading');loadError='';denied=false;
+async function loadDb(){sim=null;setSync('loading');loadError='';denied=false;
   try{const j=await api('get');db=normalize(j.db)}
   catch(e){db=null;if(e.code==='denied')denied=true;else loadError=e.message;setSync('idle');throw e}
   try{const p=JSON.parse(localStorage.getItem(LS_PENDING)||'null');if(p&&p.url===scriptUrl()&&p.email===me&&Array.isArray(p.ops)&&p.ops.length){ops=p.ops;ops.forEach(applyLocal)}}catch{}
@@ -205,12 +215,25 @@ function clearUrl(){if(!confirm('حذف رابط الخادم المحفوظ ع�
 /* ================= الهوية والعرض العام ================= */
 function lighten(hex){const n=parseInt(hex.slice(1),16);const f=c=>Math.round(c+(255-c)*.28);return '#'+[(n>>16)&255,(n>>8)&255,n&255].map(f).map(v=>pad(v.toString(16))).join('')}
 function logoHtml(cls=''){const b=brand();return b.logo?`<img class="logo" src="${b.logo}" alt="">`:`<span class="logo">⏱</span>`}
+let lastManifestKey='';
 function applyBrand(){const b=brand(),c=/^#[0-9a-f]{6}$/i.test(b.color)?b.color:'#103c47';
   document.documentElement.style.setProperty('--brand',c);document.documentElement.style.setProperty('--brand2',lighten(c));
   $('#themecolor').content=c;document.title=b.name;$('#bname').textContent=b.name;$('#logo').innerHTML=logoHtml();
-  if(b.logo){$('#favicon').href=b.logo;$('#favicon').type='image/png';$('#touchicon').href=b.logo}
+  $('#apptitle').content=b.name;$('#appname').content=b.name;
+  $('#favicon').href=b.logo||'icon.svg';$('#favicon').type=b.logo?'image/png':'image/svg+xml';$('#touchicon').href=b.logo||'apple-touch-icon.png';
   $('#who').textContent=me?(person(me)?`${person(me).name} • ${ROLE_LABEL[person(me).role]}`:me):'AFS • WORKSPACE';
-  $('#foot').textContent=b.name+' • v4.1'}
+  $('#foot').textContent=b.name+' • v'+APP_VERSION;
+  if(db){const k=JSON.stringify(b);if(k!==JSON.stringify(dev.brand||{})){dev.brand=b;saveDev()}}
+  updateManifest(b,c)}
+// manifest ديناميكي حتى يظهر الاسم والشعار الجديدان عند «إضافة إلى الشاشة الرئيسية»
+function updateManifest(b,c){const key=b.name+'|'+c+'|'+(b.logo||'').length;if(key===lastManifestKey)return;lastManifestKey=key;
+  try{const base=new URL('./',location.href).href;
+    const icons=b.logo?[{src:b.logo,sizes:'512x512',type:b.logo.startsWith('data:image/jpeg')?'image/jpeg':'image/png',purpose:'any'}]
+      :[{src:base+'icon-192.png',sizes:'192x192',type:'image/png'},{src:base+'icon-512.png',sizes:'512x512',type:'image/png'}];
+    const m={name:b.name,short_name:b.name.slice(0,12),description:'Timesheet and leave management',start_url:base,scope:base,id:base,display:'standalone',background_color:'#eef4f5',theme_color:c,lang:'ar',dir:'rtl',icons};
+    const el=$('#manifest'),old=el.href;el.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));
+    if(old.startsWith('blob:'))setTimeout(()=>URL.revokeObjectURL(old),5000)}catch{}}
+async function loadPublicBrand(){const u=scriptUrl();if(!u||db)return;try{const r=await fetch(u,{cache:'no-store'});const j=await r.json();if(j&&j.brand&&!db){dev.brand=j.brand;saveDev();applyBrand()}}catch{}}
 function showModal(html){$('#modalhost').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="spread"><span class="muted">${esc(brand().name)}</span><button class="btn secondary small" onclick="closeModal()">إغلاق ✕</button></div>${html}</div></div>`}
 function closeModal(){$('#modalhost').innerHTML=''}
 function go(p){ui.page=p;render();scrollTo({top:0})}
@@ -222,8 +245,8 @@ function render(){
   if(!scriptUrl()){nav.innerHTML='';app.innerHTML=setupView();return}
   if(!db){nav.innerHTML='';app.innerHTML=denied?deniedView():loadErrView();return}
   const p=person(me);if(!p||p.active===false){nav.innerHTML='';app.innerHTML=deniedView();return}
-  setSync(syncSt.state,syncSt.msg);drawNav();app.innerHTML=({home:homeView,time:timeView,leave:leaveView,approvals:approvalsView,settings:settingsView})[ui.page]()}
-function drawNav(){const n=pendingForMe().total;const a=[['home','⌂','الرئيسية'],['time','▦','التايم شيت'],['leave','☀','الإجازات'],['approvals','✓','الموافقات'],['settings','⚙','الإعدادات']];
+  setSync(syncSt.state,syncSt.msg);drawNav();if(ui.page==='sim'&&!canSim())ui.page='home';app.innerHTML=({home:homeView,time:timeView,leave:leaveView,approvals:approvalsView,sim:simView,settings:settingsView})[ui.page]()}
+function drawNav(){const n=pendingForMe().total;const a=[['home','⌂','الرئيسية'],['time','▦','التايم شيت'],['leave','☀','الإجازات'],['approvals','✓','الموافقات'],...(canSim()?[['sim','⚗','المحاكاة']]:[]),['settings','⚙','الإعدادات']];
   $('#nav').innerHTML=a.map(([k,i,t])=>`<button class="${ui.page===k?'active':''}" onclick="go('${k}')"><span>${i}</span>${t}${k==='approvals'&&n?`<i>${n}</i>`:''}</button>`).join('')}
 function loginView(){return `<div class="card center section"><div class="biglogo">${logoHtml()}</div><h2>${esc(brand().name)}</h2>
   <p class="muted">سجّل الدخول بحساب Google (Gmail) الخاص بك. الدخول متاح فقط للبريد الذي أضافه المطوّر أو المسؤول.</p>
@@ -254,10 +277,21 @@ function homeView(){const p=person(me),m=today().slice(0,7),t=monthTotals(me,m),
   <div class="grid stats">${ws.map(k=>{const [ic,l,c,pg]=WIDGETS[k];return `<button class="card banner ${c}" onclick="go('${pg}')"><span class="icon">${ic}</span><span class="num">${esc(widgetVal(k))}</span><small>${l}</small></button>`}).join('')||'<div class="empty">لا توجد بانرات</div>'}</div>
   <section class="card section"><div class="spread"><b>تقدم ساعات الشهر</b><span class="muted">${fmt(t.total)} من ${fmt(p.monthly)} ساعة</span></div><div class="chart" style="margin-top:10px"><b style="width:${Math.min(100,t.total/(p.monthly||1)*100)}%"></b></div></section>
   ${can('approveTime')||can('approveLeave')?'':''}`}
+function presetOf(en){if(!en)return 'normal';for(const k in PRESETS){const p=PRESETS[k];if(en.start===p.start&&en.end===p.end&&+en.break===p.break)return k}return 'other'}
+function presetButtons(sel,fn){return `<div class="opt">${Object.entries(PRESETS).map(([k,p])=>`<button class="${sel===k?'on':''}" onclick="${fn}('${k}')"><b>${p.label}</b><small>${p.start} - ${p.end}<br>${fmt(entryHours(p))} ساعة</small></button>`).join('')}<button class="${sel==='other'?'on':''}" onclick="${fn}('other')"><b>أخرى</b><small>اختر وقت<br>الدخول والخروج</small></button></div>`}
+function arbzgNote(st,en,br){const h=entryHours({start:st,end:en,break:br});const w=[];if(h>10)w.push('يتجاوز 10 ساعات عمل في اليوم');if(h>9&&br<45)w.push('الاستراحة أقل من 45 دقيقة لعمل يتجاوز 9 ساعات');else if(h>6&&br<30)w.push('الاستراحة أقل من 30 دقيقة لعمل يتجاوز 6 ساعات');return w.length?`<div class="notice">⚠ تنبيه قانون ساعات العمل الألماني (ArbZG): ${w.join('، ')}.</div>`:''}
+let quickSel='normal';
 function openQuick(){const d=today(),m=d.slice(0,7),en=entryOf(me,d);
   if(locked(me,m))return alert('تايم شيت هذا الشهر مُرسَل أو معتمد ولا يمكن تعديله.');
   if(leaveMap(me)[d])return alert('اليوم مسجّل كإجازة معتمدة.');
-  showModal(`<h2>تايم شيت سريع</h2><p class="muted">${d}</p><div class="formgrid"><label class="field">وقت الحضور<input type="time" id="qs" value="${esc(en?.start||'08:00')}"></label><label class="field">وقت المغادرة<input type="time" id="qe" value="${esc(en?.end||'16:30')}"></label></div><label class="field">الاستراحة (دقائق)<input type="number" id="qb" min="0" max="600" value="${en?.break??30}"></label><button class="btn block" onclick="saveQuick()">حفظ</button>`)}
+  quickSel=presetOf(en);drawQuick(en)}
+function drawQuick(en){const p=PRESETS[quickSel],st=p?p.start:(en?.start||'08:00'),ed=p?p.end:(en?.end||'16:30'),br=p?p.break:(en?.break??30);
+  showModal(`<h2>تايم شيت سريع لليوم</h2><p class="muted">${today()}${en?' • مسجّل حالياً: '+esc(en.start)+' - '+esc(en.end):''}</p>${presetButtons(quickSel,'setQuick')}
+  <div ${p?'hidden':''}><div class="formgrid"><label class="field">وقت الدخول<input type="time" id="qs" value="${esc(st)}" oninput="qPrev()"></label><label class="field">وقت الخروج<input type="time" id="qe" value="${esc(ed)}" oninput="qPrev()"></label></div><label class="field">الاستراحة (دقائق)<input type="number" id="qb" min="0" max="600" value="${br}" oninput="qPrev()"></label></div>
+  <p class="center"><b id="qh">${fmt(entryHours({start:st,end:ed,break:br}))} ساعة عمل</b></p><div id="qw">${arbzgNote(st,ed,br)}</div>
+  <button class="btn block" onclick="saveQuick()">حفظ</button>`);if(p){$('#qs').value=st;$('#qe').value=ed;$('#qb').value=br}}
+function setQuick(k){quickSel=k;drawQuick(entryOf(me,today()))}
+function qPrev(){const st=$('#qs').value,ed=$('#qe').value,br=+$('#qb').value;$('#qh').textContent=fmt(entryHours({start:st,end:ed,break:br}))+' ساعة عمل';$('#qw').innerHTML=arbzgNote(st,ed,br)}
 function saveQuick(){const err=writeEntry(today(),$('#qs').value,$('#qe').value,+$('#qb').value,entryOf(me,today())?.note||'');if(err)return alert(err);closeModal();render()}
 function editWidgets(){const p=person(me);const cur=(Array.isArray(p.widgets)?p.widgets:WIDGET_DEFAULT).filter(k=>WIDGETS[k]);const order=[...cur,...Object.keys(WIDGETS).filter(k=>!cur.includes(k))];
   window._wo=order;window._wc=new Set(cur);drawWidgetModal()}
@@ -290,19 +324,22 @@ function openDay(d){const e=ui.view||me;if(e!==me)return reviewMonth(e,d.slice(0
   if(locked(me,m))return alert('تايم شيت هذا الشهر مُرسَل أو معتمد. اطلب من المسؤول إعادة فتحه إذا لزم التعديل.');
   if(leaveMap(me)[d])return alert('هذا اليوم مسجّل كإجازة ('+T_LABEL[leaveMap(me)[d]]+').');
   const en=entryOf(me,d);showModal(`<h2>دوام ${d}</h2>${isOff(d)?'<div class="notice">هذا اليوم عطلة (نهاية أسبوع/رسمية). ما تسجّله يُحتسب ساعات إضافية.</div>':''}
+  <div class="row"><button class="btn secondary small" onclick="dayPreset('full')">دوام كامل ${fmt(entryHours(PRESETS.full))} س</button><button class="btn secondary small" onclick="dayPreset('normal')">دوام اعتيادي ${fmt(entryHours(PRESETS.normal))} س</button></div>
   <div class="formgrid"><label class="field">وقت الحضور<input type="time" id="ds" value="${esc(en?.start||'08:00')}"></label><label class="field">وقت المغادرة<input type="time" id="de" value="${esc(en?.end||'16:30')}"></label></div>
   <label class="field">الاستراحة (دقائق)<input type="number" id="db" min="0" max="600" value="${en?.break??30}"></label><label class="field">ملاحظات<textarea id="dn">${esc(en?.note||'')}</textarea></label>
   <div class="row"><button class="btn" onclick="saveDay('${d}')">حفظ</button>${en?`<button class="btn danger" onclick="delDay('${d}')">حذف اليوم</button>`:''}</div>`)}
+function dayPreset(k){const p=PRESETS[k];$('#ds').value=p.start;$('#de').value=p.end;$('#db').value=p.break}
 function saveDay(d){const err=writeEntry(d,$('#ds').value,$('#de').value,+$('#db').value,$('#dn').value);if(err)return alert(err);closeModal();render()}
 function delDay(d){if(locked(me,d.slice(0,7)))return;if(!confirm('حذف دوام هذا اليوم؟'))return;const en=entryOf(me,d);if(en){en.del=true;put('entries',en)}closeModal();render()}
 function openBulk(){const m=ui.month,p=person(me),lm=leaveMap(me),days=rangeDays(m+'-01',monthEnd(m)).filter(d=>d<=today()&&(!p.start||d>=p.start)&&!lm[d]);
   if(!days.length)return alert('لا توجد أيام قابلة للإدخال في هذا الشهر.');
   const rows=days.map(d=>{const en=entryOf(me,d);return `<tr data-d="${d}"><td><input type="checkbox" class="bx" ${en?'checked':''}></td><td>${d.slice(8)}${isOff(d)?' <small class="muted">(عطلة)</small>':''}</td><td><input type="time" class="bs" value="${esc(en?.start||'08:00')}"></td><td><input type="time" class="be" value="${esc(en?.end||'16:30')}"></td><td><input type="number" class="bb" min="0" max="600" value="${en?.break??30}"></td></tr>`}).join('');
   showModal(`<h2>إدخال ${esc(monthName(m))} كجدول</h2><p class="muted">حدّد الأيام المراد تسجيلها. الأيام غير المحددة لا تتغير (للحذف استخدم نافذة اليوم).</p>
-  <div class="row"><button class="btn secondary small" onclick="bulkWorkdays()">تحديد أيام العمل</button><button class="btn secondary small" onclick="bulkApplyAll()">تطبيق أول سطر على المحدد</button></div>
+  <div class="row"><button class="btn secondary small" onclick="bulkWorkdays()">تحديد أيام العمل</button><button class="btn secondary small" onclick="bulkApplyAll()">تطبيق أول سطر على المحدد</button><button class="btn secondary small" onclick="bulkPreset('full')">كامل للمحدد</button><button class="btn secondary small" onclick="bulkPreset('normal')">اعتيادي للمحدد</button></div>
   <div style="overflow:auto"><table><thead><tr><th></th><th>اليوم</th><th>حضور</th><th>مغادرة</th><th>راحة</th></tr></thead><tbody id="bt">${rows}</tbody></table></div><button class="btn block" style="margin-top:12px" onclick="saveBulk()">حفظ الأيام المحددة</button>`)}
 function bulkWorkdays(){document.querySelectorAll('#bt tr').forEach(tr=>{tr.querySelector('.bx').checked=!isOff(tr.dataset.d)})}
 function bulkApplyAll(){const f=document.querySelector('#bt tr');const [s,e,b]=[f.querySelector('.bs').value,f.querySelector('.be').value,f.querySelector('.bb').value];document.querySelectorAll('#bt tr').forEach(tr=>{if(tr.querySelector('.bx').checked){tr.querySelector('.bs').value=s;tr.querySelector('.be').value=e;tr.querySelector('.bb').value=b}})}
+function bulkPreset(k){const p=PRESETS[k];document.querySelectorAll('#bt tr').forEach(tr=>{if(tr.querySelector('.bx').checked){tr.querySelector('.bs').value=p.start;tr.querySelector('.be').value=p.end;tr.querySelector('.bb').value=p.break}})}
 function saveBulk(){const rows=[...document.querySelectorAll('#bt tr')].filter(tr=>tr.querySelector('.bx').checked);
   for(const tr of rows){const en={start:tr.querySelector('.bs').value,end:tr.querySelector('.be').value,break:+tr.querySelector('.bb').value};const h=entryHours(en);if(!en.start||!en.end||h<=0||h>24||!(en.break>=0))return alert('راجع يوم '+tr.dataset.d)}
   for(const tr of rows){const d=tr.dataset.d,old=entryOf(me,d);const err=writeEntry(d,tr.querySelector('.bs').value,tr.querySelector('.be').value,+tr.querySelector('.bb').value,old?.note||'');if(err)return alert(d+': '+err)}closeModal();render()}
@@ -372,14 +409,15 @@ function saveProp(id){const r=db.requests.find(x=>x.id===id);const a=$('#pf').va
 
 /* ---- الإعدادات ---- */
 function settingsView(){const p=person(me),dv=role()==='developer';let h=`<div class="pagehead"><h2>الإعدادات</h2><span class="pill">${ROLE_LABEL[p.role]}</span></div>
-  <div class="card"><b>حسابي</b><p class="muted"><span dir="ltr">${esc(me)}</span><br>${esc(p.title||'')} • ساعات شهرية ${fmt(p.monthly)} • سنوية ${fmt(p.annual)} يوم • مباشرة ${esc(p.start||'-')}</p><button class="btn danger small" onclick="signOut()">تسجيل الخروج</button></div>
-  <div class="card section"><b>الخادم والمزامنة</b><p class="muted">${{ok:'متصل ومحفوظ',dirty:'توجد تغييرات بانتظار الإرسال',saving:'جارٍ الحفظ',error:'تعذّر الحفظ',expired:'انتهت الجلسة'}[syncSt.state]||esc(syncSt.state)}</p><div class="row"><button class="btn secondary" onclick="manualSync()">مزامنة الآن</button>${dv&&!SCRIPT_URL_DEFAULT?'<button class="btn secondary" onclick="askUrl()">رابط الخادم</button>':''}</div>${dv?'<p class="muted">البيانات في ملف AFS_Timesheet_Data.json على Google Drive الخاص بك، ولا تحتاج مشاركته مع أحد.</p>':''}</div>`;
-  if(can('manageUsers'))h+=`<div class="card section"><div class="spread"><b>الأشخاص</b><button class="btn small" onclick="openPerson('')">+ إضافة</button></div>${db.people.filter(x=>!x.del).map(x=>`<div class="item"><div class="spread"><div><strong>${esc(x.name)} ${x.active===false?'<span class="pill no">موقوف</span>':''}</strong><small>${esc(x.title||'')} • <span dir="ltr">${esc(x.email)}</span><br>${ROLE_LABEL[x.role]} • ${fmt(x.monthly)} س/شهر • ${fmt(x.annual)} يوم/سنة</small></div>${x.role==='developer'&&!dv?'':`<button class="btn secondary small" onclick="openPerson('${esc(x.id)}')">تعديل</button>`}</div></div>`).join('')}</div>`;
+  <div class="card"><b>حسابي</b><p class="muted"><span dir="ltr">${esc(me)}</span><br>${esc(p.title||'')} • ساعات شهرية ${fmt(p.monthly)} • سنوية ${fmt(p.annual)} يوم • مباشرة ${esc(p.start||'-')}</p><div class="row"><button class="btn secondary small" onclick="reopenApp()">↻ إعادة فتح التطبيق (تحديث)</button><button class="btn danger small" onclick="signOut()">تسجيل الخروج</button></div><p class="muted">الإصدار v${APP_VERSION}</p></div>
+  <div class="card section"><b>الخادم والمزامنة</b><p class="muted">${{ok:'متصل ومحفوظ',dirty:'توجد تغييرات بانتظار الإرسال',saving:'جارٍ الحفظ',error:'تعذّر الحفظ',expired:'انتهت الجلسة'}[syncSt.state]||esc(syncSt.state)}</p><div class="row"><button class="btn secondary" onclick="manualSync()">مزامنة الآن</button>${dv&&!SCRIPT_URL_DEFAULT?'<button class="btn secondary" onclick="askUrl()">رابط الخادم</button>':''}</div></div>`;
+  if(dv)h+=`<div class="card section"><b>ملف قاعدة البيانات</b><div id="fileinfo" class="muted" style="margin:8px 0">${fileInfoHtml()}</div><div class="row"><button class="btn secondary small" onclick="loadFileInfo()">عرض الملف الحالي</button><button class="btn secondary small" onclick="openFileChoose()">تغيير الملف</button></div><p class="muted">الملف في Google Drive الخاص بك، ولا يحتاج مشاركته مع أحد.</p></div>`;
+  if(can('manageUsers'))h+=`<div class="card section"><div class="spread"><b>الأشخاص</b><button class="btn small" onclick="openPerson('')">+ إضافة</button></div>${db.people.filter(x=>!x.del).map(x=>`<div class="item"><div class="spread"><div><strong>${esc(x.name)} ${x.active===false?'<span class="pill no">موقوف</span>':''}</strong><small>${esc(x.title||'')} • <span dir="ltr">${esc(x.email)}</span><br>${ROLE_LABEL[x.role]}${x.role==='admin'&&x.perms?' (صلاحيات خاصة)':''} • ${fmt(x.monthly)} س/شهر • ${fmt(x.annual)} يوم/سنة</small></div>${x.role==='developer'&&!dv?'':`<button class="btn secondary small" onclick="openPerson('${esc(x.id)}')">تعديل</button>`}</div></div>`).join('')}</div>`;
   if(can('editSettings')){const s=db.settings;h+=`<div class="card section"><b>القواعد والعطل الرسمية</b><div class="formgrid"><label class="field">ساعات اليوم المدفوع<input id="sd" type="number" step="0.5" min="1" value="${s.defaults.daily}"></label><label class="field">الساعات الشهرية الافتراضية للموظف الجديد<input id="sm" type="number" min="1" value="${s.defaults.monthly}"></label><label class="field">الإجازة السنوية الافتراضية (أيام)<input id="sa" type="number" min="0" step="0.5" value="${s.defaults.annual}"></label></div><button class="btn small" onclick="saveRules()">حفظ القواعد</button>
    <p><b>العطل الرسمية</b></p>${s.holidays.sort((a,b)=>a.date.localeCompare(b.date)).map((x,i)=>`<div class="spread item"><span>${x.date} - ${esc(x.name)}</span><button class="btn danger small" onclick="delHoliday(${i})">حذف</button></div>`).join('')||'<p class="muted">لا توجد عطل مضافة (تُستثنى السبت والأحد فقط).</p>'}
    <div class="formgrid"><label class="field">التاريخ<input type="date" id="hd"></label><label class="field">الاسم<input id="hn"></label></div><button class="btn secondary small" onclick="addHoliday()">+ إضافة عطلة</button></div>`}
   if(can('editBrand'))h+=`<div class="card section"><b>هوية التطبيق</b><div class="row" style="margin:10px 0">${logoHtml()}<span>${esc(brand().name)}</span></div><button class="btn secondary" onclick="openBrand()">تغيير الشعار والاسم واللون</button></div>`;
-  if(dv){h+=`<div class="card section"><b>صلاحيات Admin</b><p class="muted">المطوّر يملك كل الصلاحيات دائماً. فعّل أو عطّل ما يستطيع الـ Admin فعله:</p>${Object.entries(PERMS).map(([k,l])=>`<label class="chk"><input type="checkbox" ${db.settings.perms.admin[k]?'checked':''} onchange="setPerm('${k}',this.checked)">${l}</label>`).join('')}</div>
+  if(dv){h+=`<div class="card section"><b>الصلاحيات الافتراضية لـ Admin</b><p class="muted">تُطبَّق على كل Admin ليست له صلاحيات خاصة. لنقل صلاحيات محددة إلى Admin معيّن: الأشخاص ← تعديل.</p>${Object.entries(PERMS).map(([k,l])=>`<label class="chk"><input type="checkbox" ${db.settings.perms.admin[k]?'checked':''} onchange="setPerm('${k}',this.checked)">${l}</label>`).join('')}</div>
    <div class="card section"><b>نسخة احتياطية</b><button class="btn secondary" onclick="download(JSON.stringify(db,null,2),'afs-timesheet-backup-'+today()+'.json','application/json')">تصدير JSON</button></div>`}
   h+=`<div class="notice section">الصلاحيات يتحقق منها الخادم قبل حفظ أي تعديل، والموظف يستلم بياناته فقط. لا تشارك ملف البيانات في Drive مع أحد.</div>`;return h}
 function setPerm(k,v){if(role()!=='developer')return;putSettings('perms',{admin:{...db.settings.perms.admin,[k]:v}})}
@@ -393,8 +431,9 @@ function openPerson(id){const x=id?person(id):null,dv=role()==='developer',d=db.
   <div class="formgrid"><label class="field">الساعات الشهرية<input id="pm" type="number" min="1" value="${x?.monthly??d.monthly}"></label><label class="field">الإجازة السنوية (أيام/سنة)<input id="pa" type="number" min="0" step="0.5" value="${x?.annual??d.annual}"></label>
   <label class="field">تاريخ المباشرة<input id="ps" type="date" value="${esc(x?.start||'')}"></label><label class="field">إجازات متراكمة قبل التفعيل (أيام)<input id="pc2" type="number" step="0.5" value="${x?.carry??0}"></label>
   <label class="field">ساعات إضافية متراكمة قبل التفعيل<input id="po" type="number" step="0.5" value="${x?.openingOT??0}"></label>
-  <label class="field">الدور<select id="pr" ${!dv||x?.role==='developer'?'disabled':''}><option value="employee" ${x?.role!=='admin'?'selected':''}>موظف</option><option value="admin" ${x?.role==='admin'?'selected':''}>Admin</option></select></label></div>
+  <label class="field">الدور<select id="pr" ${!dv||x?.role==='developer'?'disabled':''} onchange="const b=$('#pperms');if(b)b.hidden=this.value!=='admin'"><option value="employee" ${x?.role!=='admin'?'selected':''}>موظف</option><option value="admin" ${x?.role==='admin'?'selected':''}>Admin</option></select></label></div>
   ${x&&x.role!=='developer'?`<label class="chk"><input type="checkbox" id="pact" ${x.active===false?'':'checked'}>الحساب مفعّل</label>`:''}
+  ${dv&&x?.role!=='developer'?`<div id="pperms" class="card section" ${x?.role==='admin'?'':'hidden'}><b>صلاحيات هذا الـ Admin</b><label class="chk"><input type="checkbox" id="pcustom" ${x?.perms?'checked':''} onchange="document.querySelectorAll('.pp').forEach(c=>c.disabled=!this.checked)">صلاحيات خاصة (بدلاً من الافتراضية)</label>${Object.entries(PERMS).map(([k,l])=>`<label class="chk"><input type="checkbox" class="pp" data-k="${k}" ${(x?.perms||db.settings.perms.admin)[k]?'checked':''} ${x?.perms?'':'disabled'}>${l}</label>`).join('')}<button class="btn secondary small" onclick="$('#pcustom').checked=true;document.querySelectorAll('.pp').forEach(c=>{c.disabled=false;c.checked=true})">منح جميع الصلاحيات</button></div>`:''}
   <div class="notice">الأرصدة الافتتاحية تُضاف إلى الحساب ابتداءً من أقدم تاريخ يدخله الموظف في التايم شيت.</div><button class="btn block" style="margin-top:12px" onclick="savePerson('${x?esc(x.id):''}')">حفظ</button>`)}
 function savePerson(id){const x=id?person(id):null,dv=role()==='developer';const name=$('#pn').value.trim(),email=(x?x.email:$('#pe').value.trim().toLowerCase()),m=+$('#pm').value,a=+$('#pa').value,c=+$('#pc2').value,o=+$('#po').value;
   if(!name)return alert('أدخل الاسم');if(!EMAIL_RE.test(email))return alert('بريد Gmail غير صالح');if(!x&&person(email))return alert('هذا البريد مضاف مسبقاً');
@@ -402,14 +441,119 @@ function savePerson(id){const x=id?person(id):null,dv=role()==='developer';const
   const rec=x?{...x}:{id:email,email,widgets:WIDGET_DEFAULT.slice(),active:true,role:'employee'};
   Object.assign(rec,{name,title:$('#pt2').value.trim(),monthly:m,annual:a,start:s,carry:c,openingOT:o});
   if(dv&&rec.role!=='developer')rec.role=$('#pr').value;const ac=$('#pact');if(ac&&rec.role!=='developer')rec.active=ac.checked;
-  if(!x&&!dv)rec.role='employee';put('people',rec);closeModal();render()}
+  if(!x&&!dv)rec.role='employee';
+  if(dv&&rec.role==='admin'&&$('#pcustom')){if($('#pcustom').checked){rec.perms={};document.querySelectorAll('.pp').forEach(c=>rec.perms[c.dataset.k]=c.checked)}else rec.perms=null}
+  if(rec.role!=='admin')delete rec.perms;put('people',rec);closeModal();render()}
 function openBrand(){tmpLogo=null;const b=brand();showModal(`<h2>هوية التطبيق</h2><label class="field">اسم التطبيق<input id="bn" value="${esc(b.name)}" maxlength="40"></label><label class="field">اللون الأساسي<input id="bc" type="color" value="${esc(b.color)}"></label>
   <div class="row" style="margin:10px 0"><img id="lp" class="logo" ${b.logo?`src="${b.logo}"`:''} style="${b.logo?'':'display:none'}"><label class="btn secondary">اختيار شعار<input type="file" accept="image/*" hidden onchange="pickLogo(event)"></label><button class="btn danger small" onclick="tmpLogo='';$('#lp').style.display='none'">إزالة الشعار</button></div>
-  <div class="notice">يظهر الشعار داخل التطبيق وفي تبويب المتصفح. أيقونة الشاشة الرئيسية للهاتف تُحدَّد عند «إضافة إلى الشاشة الرئيسية» وقد تحتاج إلى إعادة إضافتها.</div><button class="btn block" style="margin-top:12px" onclick="saveBrand()">حفظ</button>`)}
-function pickLogo(ev){const f=ev.target.files[0];if(!f)return;const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=192;const s=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,192,192);tmpLogo=c.toDataURL('image/png');URL.revokeObjectURL(u);const p=$('#lp');p.src=tmpLogo;p.style.display=''};img.onerror=()=>alert('تعذّر قراءة الصورة');img.src=u}
+  <div class="notice">الاسم والشعار يظهران داخل التطبيق وفي شاشة الدخول، ويُستخدمان عند «إضافة إلى الشاشة الرئيسية». الأيقونة المضافة مسبقاً على الهاتف لا تتغير تلقائياً: احذفها وأضفها من جديد.</div><button class="btn block" style="margin-top:12px" onclick="saveBrand()">حفظ</button>`)}
+function pickLogo(ev){const f=ev.target.files[0];if(!f)return;const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=512;const s=Math.min(img.width,img.height);const g=c.getContext('2d');g.fillStyle='#ffffff';g.fillRect(0,0,512,512);g.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,512,512);tmpLogo=c.toDataURL('image/png');if(tmpLogo.length>380000)tmpLogo=c.toDataURL('image/jpeg',0.85);URL.revokeObjectURL(u);const p=$('#lp');p.src=tmpLogo;p.style.display=''};img.onerror=()=>alert('تعذّر قراءة الصورة');img.src=u}
 function saveBrand(){const n=$('#bn').value.trim();if(!n)return alert('أدخل اسم التطبيق');if(!can('editBrand'))return;const b={...db.settings.brand,name:n,color:$('#bc').value};if(tmpLogo!==null)b.logo=tmpLogo;putSettings('brand',b);closeModal();render()}
 
+/* ================= ملف قاعدة البيانات (المطوّر) ================= */
+let fileInfo=null;
+function fileInfoHtml(){if(!fileInfo)return 'اضغط «عرض الملف الحالي» لعرض تفاصيله.';const f=fileInfo;return `<b>${esc(f.name)}</b><br>آخر تعديل: ${esc(new Date(f.updated).toLocaleString('en-GB'))} • الحجم: ${fmt(f.size/1024)} KB<br><a href="${esc(f.url)}" target="_blank" rel="noopener">فتح في Google Drive</a>`}
+async function loadFileInfo(){try{await getToken(true);fileInfo=(await api('fileInfo')).file;const el=$('#fileinfo');if(el)el.innerHTML=fileInfoHtml()}catch(e){alert(e.message)}}
+function openFileChoose(){showModal(`<h2>تغيير ملف قاعدة البيانات</h2>
+  <div class="item"><strong>استخدام ملف موجود في Drive الخاص بك</strong><small>الصق رابط الملف (Share link) أو معرّفه. يجب أن يكون ملف JSON بصيغة AFS Timesheet أو ملفاً فارغاً.</small>
+  <label class="field">رابط أو معرّف الملف<input id="fref" dir="ltr" style="text-align:left" placeholder="https://drive.google.com/file/d/…" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn" onclick="chooseFile('existing')">استخدام هذا الملف</button></div>
+  <div class="item"><strong>إنشاء ملف جديد</strong><label class="field">اسم الملف<input id="fname" value="AFS_Timesheet_Data_${today()}.json"></label><label class="chk"><input type="checkbox" id="fcopy" checked>نسخ البيانات الحالية إلى الملف الجديد</label><button class="btn secondary" onclick="chooseFile('new')">إنشاء واستخدام</button></div>
+  <div class="notice">الملف السابق لا يُحذف ولا يتغير. بعد التغيير يقرأ جميع المستخدمين من الملف الجديد فوراً.</div>`)}
+async function chooseFile(mode){const body={mode};if(mode==='existing'){body.ref=$('#fref').value.trim();if(!body.ref)return alert('أدخل رابط الملف')}else{body.name=$('#fname').value.trim();body.copy=$('#fcopy').checked;if(!body.copy&&!confirm('سيبدأ الملف الجديد فارغاً (أنت فقط كمطوّر). متابعة؟'))return}
+  try{await getToken(true);if(ops.length)await pushNow();if(ops.length)return alert('أرسل التغييرات المعلّقة أولاً (مزامنة الآن)');
+    const j=await api('setFile',body);db=normalize(j.db);fileInfo=j.file;closeModal();render();alert('تم التحويل إلى الملف: '+j.file.name)}catch(e){alert(e.message)}}
+
+/* ================= المحاكاة ================= */
+// نسخة منفصلة من كل البيانات لتجربة الأيام والحالات وفهم الحسابات. لا تُحفظ على الخادم.
+const canSim=()=>role()==='developer'||can('viewAll');
+let sim=null;
+function simInit(){sim={db:JSON.parse(JSON.stringify(db)),email:sim?.email||me,date:'',projected:true,log:[]};const ok=sim.db.people.some(p=>p.id===sim.email&&!p.del);if(!ok)sim.email=me}
+function withSim(fn){const real=db,rt=TODAY_OVR;db=sim.db;TODAY_OVR=sim.date||'';try{return fn()}finally{db=real;TODAY_OVR=rt}}
+const mAdd=(m,n)=>{const [y,mo]=m.split('-').map(Number),d=new Date(y,mo-1+n,1);return `${d.getFullYear()}-${pad(d.getMonth()+1)}`};
+function simLedger(e){const p=person(e),lm=leaveMap(e),first=[calcStart(e).slice(0,7),...(p.start?[p.start.slice(0,7)]:[])].sort()[0];
+  let last=today().slice(0,7);for(const x of act('entries'))if(x.email===e&&x.date.slice(0,7)>last)last=x.date.slice(0,7);for(const d in lm)if(d.slice(0,7)>last)last=d.slice(0,7);
+  const rows=[];let off=+p.openingOT||0,proj=off;
+  for(let m=first,i=0;m<=last&&i<240;m=mAdd(m,1),i++){const t=monthTotals(e,m),st=mstat(e,m),req=+p.monthly||0;
+    const comp=Object.entries(lm).filter(([d,ty])=>ty==='comp'&&d.startsWith(m)).length*D();
+    const has=t.total>0||!!mrec(e,m);const diff=t.total-req;
+    if(st==='approved')off+=diff;off-=comp;if(st==='approved'||(has&&m<=today().slice(0,7)))proj+=diff;proj-=comp;
+    rows.push({m,st,req,work:t.work,paid:t.paid,total:t.total,diff,comp,off,proj,has,
+      days:{annual:Object.entries(lm).filter(([d,ty])=>ty==='annual'&&d.startsWith(m)).length,sick:Object.entries(lm).filter(([d,ty])=>ty==='sick'&&d.startsWith(m)).length}})}
+  return rows}
+function simChecks(e){const p=person(e),lm=leaveMap(e),w=[];
+  for(const x of act('entries'))if(x.email===e){const h=entryHours(x);
+    if(p.start&&x.date<p.start)w.push(`${x.date}: دوام قبل تاريخ المباشرة (${p.start})`);
+    if(lm[x.date])w.push(`${x.date}: دوام مسجّل في يوم إجازة معتمدة (يُهمل الدوام ويُحتسب ${fmt(D())} س إجازة)`);
+    if(h>10)w.push(`${x.date}: ${fmt(h)} ساعة عمل - يتجاوز حد 10 ساعات يومياً (ArbZG §3)`);
+    if(h>9&&(+x.break||0)<45)w.push(`${x.date}: استراحة ${x.break||0} دقيقة لعمل ${fmt(h)} ساعة - المطلوب 45 دقيقة (ArbZG §4)`);
+    else if(h>6&&(+x.break||0)<30)w.push(`${x.date}: استراحة ${x.break||0} دقيقة لعمل ${fmt(h)} ساعة - المطلوب 30 دقيقة (ArbZG §4)`)}
+  const rs=act('requests').filter(r=>r.email===e&&['pending','approved','proposed'].includes(r.status));
+  for(let i=0;i<rs.length;i++)for(let j=i+1;j<rs.length;j++){const a=new Set(reqDays(rs[i]));if(reqDays(rs[j]).some(d=>a.has(d)))w.push(`تداخل بين إجازتين: ${rs[i].from} و ${rs[j].from}`)}
+  if(annualBal(e)<0)w.push('رصيد الإجازة السنوية سالب: '+fmt(annualBal(e))+' يوم');
+  if(otBalance(e)<0)w.push('رصيد الساعات الإضافية الرسمي سالب: '+fmt(otBalance(e))+' ساعة');
+  for(const r of simLedger(e))if(r.has&&r.st==='draft'&&r.m<today().slice(0,7))w.push(`${monthName(r.m)}: فيه بيانات لكنه غير مُرسَل للموافقة (لا يدخل في الرصيد الرسمي)`);
+  return w}
+function simView(){if(!sim)simInit();return withSim(()=>{const e=sim.email,p=person(e),led=simLedger(e),last=led[led.length-1],chk=simChecks(e);
+  const years={};const y0=+calcStart(e).slice(0,4),yN=+today().slice(0,4);for(let y=y0;y<=yN;y++)years[y]={ent:(+p.annual||0)+(y===y0?(+p.carry||0):0),taken:0};
+  for(const r of act('requests'))if(r.email===e&&r.type==='annual'&&r.status==='approved')for(const d of reqDays(r)){const y=+d.slice(0,4);if(years[y])years[y].taken++;else years[y]={ent:0,taken:1}}
+  let cum=0;const yRows=Object.keys(years).sort().map(y=>{cum+=years[y].ent-years[y].taken;return `<tr><td>${y}</td><td class="n">${fmt(years[y].ent)}</td><td class="n">${fmt(years[y].taken)}</td><td class="n"><b>${fmt(cum)}</b></td></tr>`}).join('');
+  const projDays=Math.max(0,Math.floor(((last?.proj)||0)/D()+1e-9));
+  return `<div class="pagehead"><div><h2>المحاكاة</h2><span class="muted">نسخة تجريبية من كل البيانات - لا يُحفظ أي شيء على الخادم</span></div><button class="btn secondary small" onclick="simInit();render()">↺ إعادة من البيانات الحقيقية</button></div>
+  <div class="simbar">${sim.log.length?`تعديلات المحاكاة (${sim.log.length}): ${sim.log.slice(-3).map(esc).join(' • ')}${sim.log.length>3?' …':''}`:'لا توجد تعديلات تجريبية بعد. ما تراه مطابق للبيانات الحقيقية.'}</div>
+  <div class="card"><div class="formgrid"><label class="field">الشخص<select onchange="sim.email=this.value;render()">${act('people').map(x=>`<option value="${esc(x.id)}" ${x.id===e?'selected':''}>${esc(x.name)} - ${ROLE_LABEL[x.role]}</option>`).join('')}</select></label>
+   <label class="field">تاريخ المحاكاة (اليوم الافتراضي)<input type="date" value="${esc(sim.date||iso(new Date()))}" onchange="sim.date=this.value===iso(new Date())?'':this.value;sim.log.push('تاريخ '+this.value);render()"></label></div>
+   <p class="muted">${esc(p.title||'')} • ${fmt(p.monthly)} س/شهر • ${fmt(p.annual)} يوم سنوية • مباشرة ${esc(p.start||'-')} • مرحّل ${fmt(p.carry)} يوم • إضافي افتتاحي ${fmt(p.openingOT)} س • بداية الحساب ${calcStart(e)}</p>
+   <button class="btn secondary small" onclick="simEditPerson()">تعديل بيانات الشخص في المحاكاة</button></div>
+  <div class="grid stats section">
+   <div class="card banner sand"><span class="icon">↗</span><span class="num">${fmt(otBalance(e))} س</span><small>الرصيد الإضافي الرسمي (أشهر معتمدة)</small></div>
+   <div class="card banner aqua"><span class="icon">≈</span><span class="num">${fmt(last?.proj||0)} س</span><small>الرصيد المتوقع لو اعتُمدت كل الأشهر</small></div>
+   <div class="card banner lav"><span class="icon">⇄</span><span class="num">${compAvail(e)} / ${projDays}</span><small>أيام تعويض: رسمي / متوقع</small></div>
+   <div class="card banner blue"><span class="icon">☀</span><span class="num">${fmt(annualBal(e))} يوم</span><small>السنوية المتبقية • مرضية هذا العام ${fmt(sickYear(e))}</small></div></div>
+  <div class="card section"><b>تطبيق أيام في المحاكاة</b><div class="formgrid"><label class="field">من<input type="date" id="sf" value="${today().slice(0,8)}01"></label><label class="field">إلى<input type="date" id="st" value="${today()}"></label></div>
+   <label class="field">النوع<select id="sk" onchange="$('#scustom').hidden=this.value!=='other'"><option value="normal">دوام اعتيادي (${fmt(entryHours(PRESETS.normal))} س)</option><option value="full">دوام كامل (${fmt(entryHours(PRESETS.full))} س)</option><option value="other">دوام بأوقات أخرى</option><option value="annual">إجازة سنوية (معتمدة)</option><option value="comp">إجازة تعويضية (معتمدة)</option><option value="sick">إجازة مرضية (معتمدة)</option><option value="clear">مسح الدوام في الفترة</option></select></label>
+   <div id="scustom" hidden class="formgrid"><label class="field">دخول<input type="time" id="ss" value="08:00"></label><label class="field">خروج<input type="time" id="se" value="17:00"></label><label class="field">استراحة<input type="number" id="sb" value="30" min="0"></label></div>
+   <label class="chk"><input type="checkbox" id="swd" checked>أيام العمل فقط (تخطي السبت والأحد والعطل)</label>
+   <div class="row"><button class="btn" onclick="simApply()">تطبيق</button><button class="btn secondary" onclick="simApproveAll()">اعتماد كل الأشهر</button></div></div>
+  <div class="card section"><b>كشف الساعات الشهري</b><p class="muted">المطلوب ${fmt(p.monthly)} س/شهر. الرصيد الرسمي يتغير فقط عند اعتماد الشهر؛ أيام التعويض تُخصم ${fmt(D())} س لكل يوم.</p>
+   <div style="overflow:auto"><table><thead><tr><th>الشهر</th><th>الحالة</th><th class="n">دوام</th><th class="n">إجازات</th><th class="n">المجموع</th><th class="n">الفرق</th><th class="n">تعويض</th><th class="n">رسمي</th><th class="n">متوقع</th></tr></thead><tbody>
+   ${led.map(r=>`<tr${r.has?'':' style="opacity:.5"'}><td>${r.m}</td><td><select style="font-size:11px" onchange="simSetMonth('${r.m}',this.value)">${['draft','pending','approved','rejected'].map(x=>`<option value="${x}" ${r.st===x?'selected':''}>${M_LABEL[x]}</option>`).join('')}</select></td><td class="n">${fmt(r.work)}</td><td class="n">${fmt(r.paid)}</td><td class="n">${fmt(r.total)}</td><td class="n ${r.diff<0?'warn':'good'}">${r.diff>=0?'+':''}${fmt(r.diff)}</td><td class="n">${r.comp?'-'+fmt(r.comp):''}</td><td class="n"><b>${fmt(r.off)}</b></td><td class="n">${fmt(r.proj)}</td></tr>`).join('')||'<tr><td colspan="9" class="empty">لا توجد بيانات</td></tr>'}</tbody></table></div></div>
+  <div class="card section"><b>كشف الإجازة السنوية</b><div style="overflow:auto"><table><thead><tr><th>السنة</th><th class="n">الاستحقاق</th><th class="n">المأخوذ</th><th class="n">المتبقي التراكمي</th></tr></thead><tbody>${yRows}</tbody></table></div><p class="muted">السنة الأولى تشمل الرصيد المرحّل (${fmt(p.carry)} يوم).</p></div>
+  <div class="card section"><b>فحص صحة البيانات</b>${chk.length?chk.map(x=>`<div class="item warn">⚠ ${esc(x)}</div>`).join(''):'<p class="good">✓ لا توجد ملاحظات</p>'}</div>
+  <div class="card section"><b>كل البيانات</b>
+   <details><summary>الدوام (${act('entries').filter(x=>x.email===e).length} يوم)</summary><div style="overflow:auto"><table><thead><tr><th>التاريخ</th><th>دخول</th><th>خروج</th><th class="n">راحة</th><th class="n">ساعات</th></tr></thead><tbody>${act('entries').filter(x=>x.email===e).sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`<tr><td>${x.date}</td><td>${esc(x.start)}</td><td>${esc(x.end)}</td><td class="n">${x.break||0}</td><td class="n">${fmt(entryHours(x))}</td></tr>`).join('')}</tbody></table></div></details>
+   <details><summary>الإجازات (${act('requests').filter(x=>x.email===e).length})</summary>${act('requests').filter(x=>x.email===e).map(r=>`<div class="item"><b>${T_LABEL[r.type]}</b> ${r.from} ← ${r.to} • ${reqDays(r).length} يوم • <span class="pill ${pcls(r.status)}">${R_LABEL[r.status]}</span></div>`).join('')||'<p class="muted">لا يوجد</p>'}</details>
+   <details><summary>العطل الرسمية (${db.settings.holidays.length})</summary>${db.settings.holidays.map(h=>`<div>${h.date} - ${esc(h.name)}</div>`).join('')||'<p class="muted">لا يوجد</p>'}</details>
+   <details><summary>البيانات الخام JSON</summary><pre dir="ltr" style="white-space:pre-wrap;font-size:11px;max-height:300px;overflow:auto">${esc(JSON.stringify({person:p,months:db.months.filter(x=>x.email===e)},null,1))}</pre></details>
+   <div class="row" style="margin-top:10px"><button class="btn secondary small" onclick="download(JSON.stringify(sim.db,null,2),'afs-simulation-'+today()+'.json','application/json')">تصدير المحاكاة JSON</button><label class="btn secondary small">استيراد JSON للمحاكاة<input type="file" accept=".json,application/json" hidden onchange="simImport(event)"></label></div></div>
+  <div class="notice section"><b>طريقة الحساب:</b> الرصيد الإضافي = الافتتاحي + مجموع (ساعات الأشهر المعتمدة − المطلوب الشهري) − أيام التعويض × ${fmt(D())}. الإجازة المعتمدة تُحتسب ${fmt(D())} ساعات مدفوعة. الإجازة السنوية = المرحّل + الاستحقاق السنوي × عدد السنوات منذ بداية الحساب − المأخوذ.</div>`})}
+function simApply(){const f=$('#sf').value,t=$('#st').value,k=$('#sk').value,wd=$('#swd').checked;if(!f||!t||f>t)return alert('الفترة غير صالحة');if(rangeDays(f,t).length>370)return alert('الحد الأقصى سنة');
+  withSim(()=>{const e=sim.email,days=rangeDays(f,t).filter(d=>!wd||!isOff(d));if(!days.length)return alert('لا توجد أيام في الفترة');
+    if(['annual','comp','sick'].includes(k)){db.requests.push({id:'sim-'+uid(),email:e,type:k,from:f,to:t,note:'محاكاة',status:'approved',created:new Date().toISOString(),u:Date.now()});sim.log.push(`${T_LABEL[k]} ${f}→${t}`);return}
+    const p=k==='other'?{start:$('#ss').value,end:$('#se').value,break:+$('#sb').value}:PRESETS[k];
+    if(k!=='clear'&&entryHours(p)<=0)return alert('أوقات غير صالحة');
+    for(const d of days){const id=e+'|'+d,i=db.entries.findIndex(x=>x.id===id);
+      if(k==='clear'){if(i>=0)db.entries[i].del=true;continue}
+      const en={id,email:e,date:d,start:p.start,end:p.end,break:p.break,note:'محاكاة',u:Date.now()};if(i<0)db.entries.push(en);else db.entries[i]=en}
+    sim.log.push(k==='clear'?`مسح ${f}→${t}`:`${days.length} يوم ${k==='other'?p.start+'-'+p.end:PRESETS[k].label}`)});render()}
+function simSetMonth(m,st){withSim(()=>{const e=sim.email,id=e+'|'+m,i=db.months.findIndex(x=>x.id===id);const r={id,email:e,month:m,status:st,note:'محاكاة',u:Date.now()};if(i<0)db.months.push(r);else db.months[i]=r});sim.log.push(`${m}: ${M_LABEL[st]}`);render()}
+function simApproveAll(){withSim(()=>{const e=sim.email;for(const r of simLedger(e))if(r.has&&r.m<=today().slice(0,7)){const id=e+'|'+r.m,i=db.months.findIndex(x=>x.id===id);const x={id,email:e,month:r.m,status:'approved',note:'محاكاة',u:Date.now()};if(i<0)db.months.push(x);else db.months[i]=x}});sim.log.push('اعتماد كل الأشهر');render()}
+function simEditPerson(){const p=withSim(()=>person(sim.email));showModal(`<h2>بيانات ${esc(p.name)} في المحاكاة</h2><div class="formgrid"><label class="field">الساعات الشهرية<input id="xm" type="number" value="${p.monthly}"></label><label class="field">السنوية (أيام/سنة)<input id="xa" type="number" step="0.5" value="${p.annual}"></label><label class="field">تاريخ المباشرة<input id="xs" type="date" value="${esc(p.start||'')}"></label><label class="field">مرحّل (أيام)<input id="xc" type="number" step="0.5" value="${p.carry||0}"></label><label class="field">إضافي افتتاحي (ساعات)<input id="xo" type="number" step="0.5" value="${p.openingOT||0}"></label></div><button class="btn block" onclick="simSavePerson()">تطبيق في المحاكاة</button>`)}
+function simSavePerson(){const v={monthly:+$('#xm').value,annual:+$('#xa').value,start:$('#xs').value,carry:+$('#xc').value,openingOT:+$('#xo').value};if(!(v.monthly>0)||!(v.annual>=0)||!Number.isFinite(v.carry)||!Number.isFinite(v.openingOT))return alert('قيم غير صالحة');withSim(()=>Object.assign(person(sim.email),v));sim.log.push('تعديل بيانات الشخص');closeModal();render()}
+async function simImport(ev){const f=ev.target.files[0];if(!f)return;try{const x=normalize(JSON.parse(await f.text()));sim.db=x;if(!x.people.some(p=>p.id===sim.email))sim.email=x.people[0]?.id||me;sim.log.push('استيراد '+f.name);render()}catch(e){alert('ملف غير صالح: '+e.message)}}
+
+/* ================= التحديث وإعادة الفتح ================= */
+async function checkVersion(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=(await r.json()).version;
+  if(v&&v!==APP_VERSION&&!$('#updbar')){const d=document.createElement('div');d.id='updbar';d.className='upd';d.innerHTML=`<span>يتوفر إصدار جديد (v${esc(v)})</span><button class="btn small" onclick="reopenApp()">تحديث الآن</button>`;document.body.appendChild(d)}}catch{}}
+async function reopenApp(){
+  if(ops.length){try{await pushNow()}catch{}if(ops.length&&!confirm('توجد تغييرات لم تُرسل للخادم بعد، وستبقى محفوظة على هذا الجهاز. متابعة إعادة الفتح؟'))return}
+  try{if('caches'in window)for(const k of await caches.keys())await caches.delete(k)}catch{}
+  try{const regs=await navigator.serviceWorker?.getRegistrations?.()||[];for(const r of regs)await r.unregister()}catch{}
+  location.replace(location.pathname+'?r='+Date.now())}
+
 /* ================= التشغيل ================= */
-function boot(){render();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+function boot(){if(/[?&]r=\d+/.test(location.search))history.replaceState(null,'',location.pathname);
+  render();loadPublicBrand();checkVersion();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVersion()});
+  if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{}))}
 /*BOOT*/boot();
 </script></body></html>
